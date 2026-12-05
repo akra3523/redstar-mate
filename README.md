@@ -3,11 +3,11 @@
 把朝鲜 **红星操作系统 3.0 服务器版（RSS3，2013-12-12 更新版）** 的 GNOME 2
 桌面外观，重做成现代 MATE 可用的用户级视觉复刻包。
 
-![RedStar-MATE 效果示意图](preview/redstar-mate-preview.png)
+![RedStar-MATE 实际 MATE 桌面截图](preview/redstar-mate-preview.png)
 
 > 这是视觉和桌面布局复刻，不是把原版 GNOME 2/Bonobo/GConf 二进制移植到 MATE。
 > 包内不包含红星服务器工具，也不能让普通 MATE 系统获得原发行版的管理功能。
-> 预览图是用包内原版素材合成的效果示意图，不是原机截图。
+> 预览图是在 MATE 会话中使用本包主题的实际截图。
 
 ## 复刻了什么
 
