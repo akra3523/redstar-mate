@@ -3,7 +3,7 @@
 把朝鲜 **红星操作系统 3.0 服务器版（RSS3，2013-12-12 更新版）** 的 GNOME 2
 桌面外观，重做成现代 MATE 可用的用户级视觉复刻包。
 
-![RedStar-MATE 实际 MATE 桌面截图](preview/redstar-mate-preview.png)
+![RedStar-MATE 实际 MATE 桌面截图](preview/redstar-mate-screenshot.png)
 
 > 这是视觉和桌面布局复刻，不是把原版 GNOME 2/Bonobo/GConf 二进制移植到 MATE。
 > 包内不包含红星服务器工具，也不能让普通 MATE 系统获得原发行版的管理功能。
@@ -230,7 +230,7 @@ redstar-mate-0.3.22/
 
 ## 来源与授权
 
-素材来自用户提供的 `rss3_32_key_gui_20131212.iso`。详见 [NOTICE.md](NOTICE.md)。
+素材来自互联网流传的 `rss3_32_key_gui_20131212.iso`。详见 [NOTICE.md](NOTICE.md)。
 
 - 项目新增脚本和 RSS3 专用覆盖代码：MIT
 - Clearlooks-Phenix CSS/图片骨架：GPL-3.0
