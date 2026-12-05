@@ -1,0 +1,19 @@
+[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name=RedStar-MATE
+Name[zh_CN]=红星 MATE 复刻
+Comment=Visual reconstruction of the Red Star OS 3.0 server GNOME 2 desktop
+Comment[zh_CN]=红星操作系统 3.0 服务器版 GNOME 2 桌面的 MATE 视觉复刻
+Encoding=UTF-8
+GtkTheme=RedStar-MATE
+MetacityTheme=RedStar-MATE
+IconTheme=rss3-oxygen
+CursorTheme=rss3-cursor
+ButtonLayout=close,minimize,maximize:menu
+
+[X-GNOME-Metatheme]
+GtkTheme=RedStar-MATE
+MetacityTheme=RedStar-MATE
+IconTheme=rss3-oxygen
+CursorTheme=rss3-cursor
+ButtonLayout=close,minimize,maximize:menu

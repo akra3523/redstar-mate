@@ -1,0 +1,554 @@
+/*
+ * RedStar-MATE user-priority panel overrides
+ * ==========================================
+ *
+ * This file is installed as ~/.config/gtk-3.0/redstar-mate-user.css.
+ * MATE Panel's wnck applet supplies an APPLICATION-priority rule that resets
+ * task-button margin and padding to zero.  GTK's USER provider is the only
+ * reliable layer above it, so the 32 px panel geometry is locked here.
+ */
+
+#PanelApplet > wnck-tasklist > button,
+#PanelApplet wnck-tasklist button,
+#PanelApplet button#tasklist-button,
+wnck-tasklist > button,
+button#tasklist-button {
+  min-height: 24px;
+  margin: 3px 1px;
+  padding: 0 5px;
+  color: #000000;
+  border: 1px solid #938a7f;
+  border-image: none;
+  border-radius: 3px;
+  background-color: #f9f4ee;
+  background-image: linear-gradient(
+    to bottom,
+    #fff9f2 0%,
+    #fff9f3 50%,
+    #f9f4ee 50%,
+    #fff9f3 100%);
+  background-clip: border-box;
+  box-shadow: none;
+  text-shadow: 0 1px rgba(255, 255, 255, 0.60);
+}
+
+#PanelApplet > wnck-tasklist > button:hover,
+#PanelApplet wnck-tasklist button:hover,
+#PanelApplet button#tasklist-button:hover,
+wnck-tasklist > button:hover,
+button#tasklist-button:hover,
+button#tasklist-button:active:hover,
+button#tasklist-button:checked:hover {
+  border-color: #62809d;
+  border-image: none;
+  background-color: #97bde0;
+  background-image: linear-gradient(
+    to bottom,
+    #9fd1ff 0%,
+    #9dc9f2 50%,
+    #97bde0 50%,
+    #9dc9f2 100%);
+  box-shadow: none;
+}
+
+#PanelApplet > wnck-tasklist > button:active,
+#PanelApplet > wnck-tasklist > button:checked,
+#PanelApplet wnck-tasklist button:active,
+#PanelApplet wnck-tasklist button:checked,
+#PanelApplet button#tasklist-button:active,
+#PanelApplet button#tasklist-button:checked,
+wnck-tasklist > button:active,
+wnck-tasklist > button:checked,
+button#tasklist-button:active,
+button#tasklist-button:checked,
+button#tasklist-button.flat:active,
+button#tasklist-button.flat:checked,
+button#tasklist-button.toggle:active,
+button#tasklist-button.toggle:checked {
+  border-color: #858481;
+  border-image: none;
+  background-color: #d5d2cd;
+  background-image:
+    linear-gradient(to right, rgba(126, 119, 112, 0.58), rgba(126, 119, 112, 0) 3px),
+    linear-gradient(to bottom, rgba(126, 119, 112, 0.58), rgba(126, 119, 112, 0) 3px),
+    linear-gradient(
+      to bottom,
+      #f7f3ec 0%,
+      #e6e3dd 50%,
+      #d5d2cd 50%,
+      #e6e3dd 100%);
+  box-shadow: none;
+  text-shadow: 0 -1px rgba(255, 255, 255, 0.42);
+}
+
+#PanelApplet > wnck-tasklist > button:disabled,
+#PanelApplet wnck-tasklist button:disabled,
+#PanelApplet button#tasklist-button:disabled,
+wnck-tasklist > button:disabled,
+button#tasklist-button:disabled {
+  color: #8d8984;
+  border-color: #b8b2aa;
+  border-image: none;
+  background-color: #ede9e3;
+  background-image: linear-gradient(
+    to bottom,
+    #f9f5ef 0%,
+    #f1ede7 50%,
+    #e7e3de 50%,
+    #f1ede7 100%);
+  box-shadow: none;
+  text-shadow: none;
+}
+
+/* 0.3.9 tasklist container reset.  The wnck applet container itself is not a
+ * button and must remain fully transparent at USER priority. */
+#PanelApplet > wnck-tasklist,
+#PanelApplet wnck-tasklist,
+wnck-tasklist,
+#PanelApplet .wnck-tasklist,
+.wnck-tasklist {
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  outline: none;
+  background-color: transparent;
+  background-image: none;
+  box-shadow: none;
+}
+
+#PanelApplet > wnck-tasklist > button,
+#PanelApplet wnck-tasklist button,
+#PanelApplet button#tasklist-button,
+wnck-tasklist > button,
+button#tasklist-button {
+  min-height: 24px;
+  margin: 3px 1px;
+  padding: 0 5px;
+  color: #000000;
+  border: 1px solid #857e71;
+  border-image: none;
+  border-radius: 3px;
+  outline: none;
+  background-color: #e9e3dc;
+  background-image: linear-gradient(
+    to bottom,
+    #f8f3ee 0%,
+    #f2ece6 48%,
+    #e9e3dc 50%,
+    #dfd8d0 100%);
+  background-clip: border-box;
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.72);
+  text-shadow: 0 1px rgba(255, 255, 255, 0.66);
+}
+
+#PanelApplet > wnck-tasklist > button:hover,
+#PanelApplet wnck-tasklist button:hover,
+#PanelApplet button#tasklist-button:hover,
+wnck-tasklist > button:hover,
+button#tasklist-button:hover,
+button#tasklist-button:active:hover,
+button#tasklist-button:checked:hover {
+  border-color: #62809d;
+  border-image: none;
+  background-color: #97bde0;
+  background-image: linear-gradient(
+    to bottom,
+    #a4d2fc 0%,
+    #9dc9f2 48%,
+    #97bde0 50%,
+    #91b8dc 100%);
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.62);
+}
+
+#PanelApplet > wnck-tasklist > button:active,
+#PanelApplet > wnck-tasklist > button:checked,
+#PanelApplet wnck-tasklist button:active,
+#PanelApplet wnck-tasklist button:checked,
+#PanelApplet button#tasklist-button:active,
+#PanelApplet button#tasklist-button:checked,
+wnck-tasklist > button:active,
+wnck-tasklist > button:checked,
+button#tasklist-button:active,
+button#tasklist-button:checked,
+button#tasklist-button.flat:active,
+button#tasklist-button.flat:checked,
+button#tasklist-button.toggle:active,
+button#tasklist-button.toggle:checked {
+  border-color: #817d77;
+  border-image: none;
+  background-color: #d5d2cd;
+  background-image:
+    linear-gradient(to right, rgba(111, 103, 95, 0.48), rgba(111, 103, 95, 0) 3px),
+    linear-gradient(to bottom, rgba(111, 103, 95, 0.55), rgba(111, 103, 95, 0) 3px),
+    linear-gradient(
+      to bottom,
+      #f3eee8 0%,
+      #e6e1da 48%,
+      #d9d4cd 50%,
+      #e1dcd5 100%);
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.48);
+  text-shadow: 0 1px rgba(255, 255, 255, 0.48);
+}
+
+#PanelApplet > wnck-tasklist > button:disabled,
+#PanelApplet wnck-tasklist button:disabled,
+#PanelApplet button#tasklist-button:disabled,
+wnck-tasklist > button:disabled,
+button#tasklist-button:disabled {
+  color: #8d8984;
+  border-color: #b8b2aa;
+  border-image: none;
+  background-color: #ede9e3;
+  background-image: linear-gradient(
+    to bottom,
+    #f9f5ef 0%,
+    #f1ede7 48%,
+    #e7e3de 50%,
+    #eeeae5 100%);
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.30);
+  text-shadow: none;
+}
+
+/* Lock the same box model at USER priority, above MATE Panel's wnck applet
+ * APPLICATION reset. */
+#PanelApplet > wnck-tasklist > button,
+#PanelApplet wnck-tasklist button,
+#PanelApplet button#tasklist-button,
+wnck-tasklist > button,
+button#tasklist-button {
+  min-height: 24px;
+  margin: 3px 1px;
+  padding: 0 5px;
+  border: 1px solid #857e71;
+  border-image: none;
+  border-radius: 3px;
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.72);
+}
+
+#PanelApplet > wnck-tasklist > button:hover,
+#PanelApplet wnck-tasklist button:hover,
+#PanelApplet button#tasklist-button:hover,
+wnck-tasklist > button:hover,
+button#tasklist-button:hover,
+button#tasklist-button:active:hover,
+button#tasklist-button:checked:hover {
+  border-radius: 3px;
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.62);
+}
+
+#PanelApplet > wnck-tasklist > button:active,
+#PanelApplet > wnck-tasklist > button:checked,
+#PanelApplet wnck-tasklist button:active,
+#PanelApplet wnck-tasklist button:checked,
+#PanelApplet button#tasklist-button:active,
+#PanelApplet button#tasklist-button:checked,
+wnck-tasklist > button:active,
+wnck-tasklist > button:checked,
+button#tasklist-button:active,
+button#tasklist-button:checked,
+button#tasklist-button.flat:active,
+button#tasklist-button.flat:checked,
+button#tasklist-button.toggle:active,
+button#tasklist-button.toggle:checked {
+  border-radius: 3px;
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.48);
+}
+
+#PanelApplet > wnck-tasklist > button:disabled,
+#PanelApplet wnck-tasklist button:disabled,
+#PanelApplet button#tasklist-button:disabled,
+wnck-tasklist > button:disabled,
+button#tasklist-button:disabled {
+  border-radius: 3px;
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.30);
+}
+
+/* 0.3.10 tasklist states: only hover and the active/checked window draw a
+ * frame.  An ordinary background window is a flat transparent task item. */
+#PanelApplet > wnck-tasklist > button,
+#PanelApplet wnck-tasklist button,
+#PanelApplet button#tasklist-button,
+wnck-tasklist > button,
+button#tasklist-button {
+  min-height: 24px;
+  margin: 3px 1px;
+  padding: 0 5px;
+  color: #000000;
+  border: 1px solid transparent;
+  border-image: none;
+  border-radius: 3px;
+  background-color: transparent;
+  background-image: none;
+  box-shadow: none;
+  text-shadow: 0 1px rgba(255, 255, 255, 0.60);
+}
+
+#PanelApplet > wnck-tasklist > button:hover,
+#PanelApplet wnck-tasklist button:hover,
+#PanelApplet button#tasklist-button:hover,
+wnck-tasklist > button:hover,
+button#tasklist-button:hover {
+  border-color: #62809d;
+  border-image: none;
+  border-radius: 3px;
+  background-color: #97bde0;
+  background-image: linear-gradient(
+    to bottom,
+    #a4d2fc 0%,
+    #9dc9f2 48%,
+    #97bde0 50%,
+    #91b8dc 100%);
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.62);
+  text-shadow: none;
+}
+
+#PanelApplet > wnck-tasklist > button:active,
+#PanelApplet > wnck-tasklist > button:checked,
+#PanelApplet > wnck-tasklist > button:active:hover,
+#PanelApplet > wnck-tasklist > button:checked:hover,
+#PanelApplet wnck-tasklist button:active,
+#PanelApplet wnck-tasklist button:checked,
+#PanelApplet wnck-tasklist button:active:hover,
+#PanelApplet wnck-tasklist button:checked:hover,
+#PanelApplet button#tasklist-button:active,
+#PanelApplet button#tasklist-button:checked,
+#PanelApplet button#tasklist-button:active:hover,
+#PanelApplet button#tasklist-button:checked:hover,
+wnck-tasklist > button:active,
+wnck-tasklist > button:checked,
+wnck-tasklist > button:active:hover,
+wnck-tasklist > button:checked:hover,
+button#tasklist-button:active,
+button#tasklist-button:checked,
+button#tasklist-button:active:hover,
+button#tasklist-button:checked:hover,
+button#tasklist-button.flat:active,
+button#tasklist-button.flat:checked,
+button#tasklist-button.flat:active:hover,
+button#tasklist-button.flat:checked:hover,
+button#tasklist-button.toggle:active,
+button#tasklist-button.toggle:checked,
+button#tasklist-button.toggle:active:hover,
+button#tasklist-button.toggle:checked:hover {
+  border-color: #857e71;
+  border-image: none;
+  border-radius: 3px;
+  background-color: #e9e3dc;
+  background-image: linear-gradient(
+    to bottom,
+    #f8f3ee 0%,
+    #f2ece6 48%,
+    #e9e3dc 50%,
+    #dfd8d0 100%);
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.72);
+  text-shadow: 0 1px rgba(255, 255, 255, 0.66);
+}
+
+#PanelApplet > wnck-tasklist > button:disabled,
+#PanelApplet wnck-tasklist button:disabled,
+#PanelApplet button#tasklist-button:disabled,
+wnck-tasklist > button:disabled,
+button#tasklist-button:disabled {
+  color: #8d8984;
+  border-color: transparent;
+  border-image: none;
+  border-radius: 3px;
+  background-color: transparent;
+  background-image: none;
+  box-shadow: none;
+  text-shadow: none;
+}
+
+/* PanelSeparator is also painted by MATE Panel at APPLICATION priority.  Keep
+ * the RSS3 dotted handle in the USER sheet so the panel background cannot
+ * replace it with a plain line or a solid strip. */
+PanelSeparator,
+#PanelApplet > PanelSeparator {
+  min-width: 2px;
+  min-height: 2px;
+  margin: 2px 3px;
+  color: transparent;
+  border: 0;
+  background-color: transparent;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 1px,
+    #4f5855 1px,
+    #4f5855 3px,
+    transparent 3px,
+    transparent 5px);
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: 2px 100%;
+  box-shadow: none;
+}
+
+/* 0.3.20 full-width blue thumb.  This USER-priority copy also overrides
+ * application sheets such as Caja's sidebar rule that requests 13 px. */
+scrollbar.vertical slider {
+  min-width: 17px;
+  min-height: 30px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background-color: #529ce2;
+  background-image: linear-gradient(
+    to right,
+    #43a3ff 0%,
+    #4ca2f4 50%,
+    #529ce2 50%,
+    #4ca2f4 100%);
+  box-shadow:
+    inset 0 0 0 1px #617e99,
+    inset 0 0 0 2px rgba(52, 156, 255, 0.50);
+}
+
+scrollbar.horizontal slider {
+  min-width: 30px;
+  min-height: 17px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background-color: #529ce2;
+  background-image: linear-gradient(
+    to bottom,
+    #43a3ff 0%,
+    #4ca2f4 50%,
+    #529ce2 50%,
+    #4ca2f4 100%);
+  box-shadow:
+    inset 0 0 0 1px #617e99,
+    inset 0 0 0 2px rgba(52, 156, 255, 0.50);
+}
+
+scrollbar.vertical slider:hover {
+  background-color: #4aa4f9;
+  background-image: linear-gradient(
+    to right,
+    #2f9aff 0%,
+    #3da1ff 50%,
+    #4aa4f9 50%,
+    #3da1ff 100%);
+  box-shadow:
+    inset 0 0 0 1px #5e81a3,
+    inset 0 0 0 2px rgba(31, 146, 255, 0.50);
+}
+
+scrollbar.horizontal slider:hover {
+  background-color: #4aa4f9;
+  background-image: linear-gradient(
+    to bottom,
+    #2f9aff 0%,
+    #3da1ff 50%,
+    #4aa4f9 50%,
+    #3da1ff 100%);
+  box-shadow:
+    inset 0 0 0 1px #5e81a3,
+    inset 0 0 0 2px rgba(31, 146, 255, 0.50);
+}
+
+/* 0.3.21 Caja insensitive toolbar icons.
+ * GTK 2's stock-icon renderer produced the pale, colourless ghost seen in
+ * the RSS3 reference screenshot.  GTK 3's :disabled state has no equivalent
+ * automatic desaturation, and this GTK 3.24 build does not implement the
+ * GTK 4 -gtk-icon-filter property.  Blending the icon heavily into the light
+ * toolbar is the closest portable GTK 3 equivalent; labels retain the normal
+ * insensitive foreground. */
+window.background.caja-window toolbar.primary-toolbar button:disabled image,
+window.background.caja-window toolbar.primary-toolbar toolbutton button:disabled image,
+window.background.caja-window toolbar.primary-toolbar toolbutton:disabled image,
+.caja-window toolbar.primary-toolbar button:disabled image,
+.caja-window toolbar.primary-toolbar toolbutton button:disabled image,
+.caja-window toolbar.primary-toolbar toolbutton:disabled image,
+toolbar.primary-toolbar button:disabled image,
+toolbar.primary-toolbar toolbutton button:disabled image,
+toolbar.primary-toolbar toolbutton:disabled image,
+toolbar.primary-toolbar button:disabled > image,
+toolbar.primary-toolbar toolbutton > button:disabled > image {
+  -gtk-icon-effect: dim;
+  opacity: 0.30;
+}
+
+/* 0.3.22 active-window task button: direct port of Clearlooks Glossy.
+ * The 0.3.21 rule used a broad dark-to-light gradient, which looked like a
+ * generic sunken well.  The RSS3 engine instead keeps bg[ACTIVE] =
+ * shade(0.9, bg) and its normal four-stop glossy fill, then overlays a 3 px
+ * top/left pressed shadow and 1 px bottom/right inset highlight. */
+#PanelApplet > wnck-tasklist > button:active,
+#PanelApplet > wnck-tasklist > button:checked,
+#PanelApplet > wnck-tasklist > button:active:hover,
+#PanelApplet > wnck-tasklist > button:checked:hover,
+#PanelApplet > wnck-tasklist > button:active:focus,
+#PanelApplet > wnck-tasklist > button:checked:focus,
+#PanelApplet > wnck-tasklist > button:active:backdrop,
+#PanelApplet > wnck-tasklist > button:checked:backdrop,
+#PanelApplet wnck-tasklist button:active,
+#PanelApplet wnck-tasklist button:checked,
+#PanelApplet wnck-tasklist button:active:hover,
+#PanelApplet wnck-tasklist button:checked:hover,
+#PanelApplet wnck-tasklist button:active:focus,
+#PanelApplet wnck-tasklist button:checked:focus,
+#PanelApplet wnck-tasklist button:active:backdrop,
+#PanelApplet wnck-tasklist button:checked:backdrop,
+#PanelApplet button#tasklist-button:active,
+#PanelApplet button#tasklist-button:checked,
+#PanelApplet button#tasklist-button:active:hover,
+#PanelApplet button#tasklist-button:checked:hover,
+#PanelApplet button#tasklist-button:active:focus,
+#PanelApplet button#tasklist-button:checked:focus,
+#PanelApplet button#tasklist-button:active:backdrop,
+#PanelApplet button#tasklist-button:checked:backdrop,
+wnck-tasklist > button:active,
+wnck-tasklist > button:checked,
+wnck-tasklist > button:active:hover,
+wnck-tasklist > button:checked:hover,
+wnck-tasklist > button:active:focus,
+wnck-tasklist > button:checked:focus,
+wnck-tasklist > button:active:backdrop,
+wnck-tasklist > button:checked:backdrop,
+button#tasklist-button:active,
+button#tasklist-button:checked,
+button#tasklist-button:active:hover,
+button#tasklist-button:checked:hover,
+button#tasklist-button:active:focus,
+button#tasklist-button:checked:focus,
+button#tasklist-button:active:backdrop,
+button#tasklist-button:checked:backdrop,
+button#tasklist-button.active,
+button#tasklist-button.toggle.active,
+button#tasklist-button.flat:active,
+button#tasklist-button.flat:checked,
+button#tasklist-button.flat:active:hover,
+button#tasklist-button.flat:checked:hover,
+button#tasklist-button.toggle:active,
+button#tasklist-button.toggle:checked,
+button#tasklist-button.toggle:active:hover,
+button#tasklist-button.toggle:checked:hover {
+  color: #000000;
+  border: 1px solid #817d77;
+  border-image: none;
+  border-radius: 3px;
+  outline: none;
+  background-color: #d5d2cd;
+  background-image:
+    linear-gradient(to right,
+      rgba(196, 193, 189, 0.58),
+      rgba(196, 193, 189, 0) 3px),
+    linear-gradient(to bottom,
+      rgba(196, 193, 189, 0.58),
+      rgba(196, 193, 189, 0) 3px),
+    linear-gradient(
+      to bottom,
+      #f7f3ee 0%,
+      #e6e3de 48%,
+      #d5d2cd 50%,
+      #e6e3de 100%);
+  box-shadow:
+    inset 0 -1px rgba(254, 249, 243, 0.82),
+    inset -1px 0 rgba(254, 249, 243, 0.70);
+  text-shadow: none;
+}

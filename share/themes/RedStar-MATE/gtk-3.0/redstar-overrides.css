@@ -1,0 +1,114 @@
+/*
+ * RedStar-MATE RSS3 base corrections
+ * ==================================
+ *
+ * This file is loaded before redstar-glossy.css.  It intentionally contains
+ * only surface colours and application-specific corrections.  Widget frames,
+ * Glossy gradients, inset bevels and pressed overlays live in
+ * redstar-glossy.css so that they have one owner and one final cascade.
+ *
+ * Palette source: RSS3 Glossy/gtk-2.0/gtkrc
+ *   bg #ede9e3, base #ffffff, selection #5598d7, tooltip #ffffbf
+ */
+
+/***********
+ * Surfaces *
+ ***********/
+
+.background,
+window,
+dialog,
+dialog.background {
+  background-color: #ede9e3;
+  color: #000000;
+}
+
+.view,
+iconview,
+treeview.view,
+textview text {
+  background-color: #ffffff;
+  color: #000000;
+}
+
+.view:selected,
+iconview:selected,
+treeview.view:selected {
+  background-color: #5598d7;
+  color: #ffffff;
+}
+
+/**********
+ * Tooltip *
+ **********/
+
+tooltip,
+tooltip.background {
+  padding: 3px 5px;
+  color: #000000;
+  border: 1px solid #a9a36d;
+  border-radius: 2px;
+  background-color: #ffffbf;
+  background-image: none;
+  box-shadow: 1px 2px 3px rgba(0, 0, 0, 0.20);
+}
+
+/****************************
+ * CSD titlebar compatibility *
+ ****************************/
+
+/* Marco/Mac4Lin draws the original server-side frame.  This rule only keeps
+ * GTK 3 client-side header bars from falling back to another theme. */
+headerbar,
+.titlebar {
+  min-height: 22px;
+  padding: 2px 5px;
+  color: #111111;
+  border-bottom: 1px solid #9f9991;
+  border-radius: 3px 3px 0 0;
+  background-color: #e8e3dc;
+  background-image: linear-gradient(
+    to bottom,
+    #fbfaf8 0%,
+    #eeeae4 48%,
+    #ded9d2 52%,
+    #ebe7e1 100%);
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.84);
+}
+
+headerbar button.titlebutton,
+.titlebar button.titlebutton {
+  min-width: 17px;
+  min-height: 17px;
+  padding: 1px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  background-color: transparent;
+  background-image: none;
+  box-shadow: none;
+}
+
+headerbar button.titlebutton:hover,
+.titlebar button.titlebutton:hover {
+  border-color: #719cbe;
+  background-image: linear-gradient(to bottom, #f8fcff, #cce2f3);
+}
+
+/*************************
+ * Caja and Pluma polish *
+ *************************/
+
+.caja-navigation-window .view.caja-canvas-item:selected {
+  color: #ffffff;
+}
+
+.caja-side-pane treeview.view,
+.caja-side-pane viewport.frame,
+.pluma-window textview {
+  background-color: #ffffff;
+}
+
+.pluma-window paned.horizontal box.vertical notebook.frame {
+  border: 1px solid #aaa49c;
+  border-radius: 0;
+}

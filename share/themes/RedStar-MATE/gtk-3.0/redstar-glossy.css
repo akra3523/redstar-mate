@@ -1,0 +1,3446 @@
+/*
+ * RedStar-MATE Glossy engine layer
+ * ================================
+ *
+ * The 2013 theme used GTK 2 Clearlooks with style = GLOSSY.  Clearlooks is a
+ * drawing engine, not a set of flat colours: every widget is assembled from
+ * an outer frame, an inset bevel, a four-stop gloss fill and optional pressed
+ * top/left shading.  GTK 3.24 cannot load GTK 2 engines, so this file maps the
+ * same passes onto GTK 3 CSS:
+ *
+ *   1. transparent-centre SVG frame -> border-image
+ *   2. native GTK 3 background       -> Glossy four-stop fill
+ *   3. border-box background clip  -> fill continues beneath the frame
+ *   4. extra background layers       -> active top/left shading
+ *
+ * Sources:
+ *   clearlooks_draw_glossy.c
+ *     clearlooks_draw_glossy_gradient()
+ *     clearlooks_glossy_draw_button()
+ *     clearlooks_glossy_draw_menuitem()
+ *   clearlooks_draw.c
+ *     clearlooks_draw_entry(), clearlooks_draw_menubar2()
+ *   RSS3 Glossy/gtk-2.0/gtkrc
+ *
+ * The frame assets must never contain fill="url(...)" or the "fill" keyword in
+ * border-image.  Otherwise GTK stretches a baked centre and creates the white
+ * cores and doubled inner frames seen in 0.3.0.
+ */
+
+/***********
+ * Buttons *
+ ***********/
+
+button {
+  min-height: 20px;
+  padding: 3px 8px;
+  color: #000000;
+  border: 3px solid transparent;
+  border-image: url("img/redstar/button-normal-frame.svg") 3 / 3px repeat;
+  border-radius: 3px;
+  background-color: #f9f4ee;
+  background-image: linear-gradient(
+    to bottom,
+    #fff9f2 0%,
+    #fff9f3 50%,
+    #f9f4ee 50%,
+    #fff9f3 100%);
+  background-clip: border-box;
+  box-shadow: none;
+  text-shadow: 0 1px rgba(255, 255, 255, 0.72);
+}
+
+button:hover,
+button:hover:focus {
+  border-image: url("img/redstar/button-hover-frame.svg") 3 / 3px repeat;
+  background-color: #97bde0;
+  background-image: linear-gradient(
+    to bottom,
+    #9fd1ff 0%,
+    #9dc9f2 50%,
+    #97bde0 50%,
+    #9dc9f2 100%);
+  box-shadow: none;
+}
+
+button:active,
+button:checked,
+button:active:hover,
+button:checked:hover {
+  border-image: url("img/redstar/button-active-frame.svg") 3 / 3px repeat;
+  background-color: #d5d2cd;
+  background-image:
+    linear-gradient(to right, rgba(126, 119, 112, 0.58), rgba(126, 119, 112, 0) 3px),
+    linear-gradient(to bottom, rgba(126, 119, 112, 0.58), rgba(126, 119, 112, 0) 3px),
+    linear-gradient(
+      to bottom,
+      #f7f3ec 0%,
+      #e6e3dd 50%,
+      #d5d2cd 50%,
+      #e6e3dd 100%);
+  box-shadow: none;
+  text-shadow: 0 -1px rgba(255, 255, 255, 0.42);
+}
+
+button:disabled,
+button:active:disabled,
+button:checked:disabled,
+button:hover:disabled {
+  color: #8d8984;
+  border-image: url("img/redstar/button-insensitive-frame.svg") 3 / 3px repeat;
+  background-color: #ede9e3;
+  background-image: linear-gradient(
+    to bottom,
+    #f9f5ef 0%,
+    #f1ede7 50%,
+    #e7e3de 50%,
+    #f1ede7 100%);
+  box-shadow: none;
+  text-shadow: none;
+}
+
+button:focus {
+  outline: 1px dotted #222222;
+  outline-offset: -5px;
+  -gtk-outline-radius: 2px;
+}
+
+/* Toolbar buttons are frameless until entered, matching reliefstyle = 1 and
+ * toolbarstyle = 1 in the original gtkrc. */
+button.flat,
+button.image-button.flat,
+button.text-button.flat,
+toolbar button,
+toolbar button.flat,
+toolbar button.image-button {
+  min-height: 18px;
+  padding: 2px 4px;
+  border: 3px solid transparent;
+  border-image: none;
+  border-radius: 3px;
+  background-color: transparent;
+  background-image: none;
+  background-clip: border-box;
+  box-shadow: none;
+  text-shadow: none;
+}
+
+button.flat:hover,
+button.image-button.flat:hover,
+button.text-button.flat:hover,
+toolbar button:hover,
+toolbar button.flat:hover,
+toolbar button.image-button:hover {
+  border-image: url("img/redstar/button-hover-frame.svg") 3 / 3px repeat;
+  background-color: #97bde0;
+  background-image: linear-gradient(
+    to bottom,
+    #9fd1ff 0%,
+    #9dc9f2 50%,
+    #97bde0 50%,
+    #9dc9f2 100%);
+  box-shadow: none;
+}
+
+button.flat:active,
+button.flat:checked,
+button.image-button.flat:active,
+button.text-button.flat:active,
+toolbar button:active,
+toolbar button:checked,
+toolbar button.flat:active,
+toolbar button.image-button:active {
+  border-image: url("img/redstar/button-active-frame.svg") 3 / 3px repeat;
+  background-color: #d5d2cd;
+  background-image:
+    linear-gradient(to right, rgba(126, 119, 112, 0.58), rgba(126, 119, 112, 0) 3px),
+    linear-gradient(to bottom, rgba(126, 119, 112, 0.58), rgba(126, 119, 112, 0) 3px),
+    linear-gradient(
+      to bottom,
+      #f7f3ec 0%,
+      #e6e3dd 50%,
+      #d5d2cd 50%,
+      #e6e3dd 100%);
+  box-shadow: none;
+}
+
+/* Embedded spin, clear and arrow buttons must not acquire a second frame. */
+entry button,
+searchentry button,
+spinbutton entry button,
+button.combo entry button {
+  min-height: 14px;
+  padding: 0 2px;
+  border: 0;
+  border-image: none;
+  background-color: transparent;
+  background-image: none;
+  box-shadow: none;
+  text-shadow: none;
+}
+
+/**********
+ * Entries *
+ **********/
+
+entry,
+spinbutton:not(.vertical) entry,
+searchentry {
+  min-height: 20px;
+  padding: 2px 4px;
+  color: #000000;
+  caret-color: #000000;
+  border: 3px solid transparent;
+  border-image: url("img/redstar/entry-normal-frame.svg") 3 / 3px repeat;
+  border-radius: 3px;
+  background-color: #ffffff;
+  background-image: none;
+  background-clip: border-box;
+  box-shadow: none;
+}
+
+entry:hover,
+spinbutton:not(.vertical) entry:hover,
+searchentry:hover {
+  border-image: url("img/redstar/entry-normal-frame.svg") 3 / 3px repeat;
+}
+
+entry:focus,
+spinbutton:not(.vertical) entry:focus,
+searchentry:focus {
+  border-image: url("img/redstar/entry-focus-frame.svg") 3 / 3px repeat;
+  background-color: #ffffff;
+  background-image: none;
+  box-shadow: none;
+}
+
+entry:disabled,
+spinbutton:not(.vertical) entry:disabled,
+searchentry:disabled {
+  color: #8d8984;
+  border-image: url("img/redstar/entry-normal-frame.svg") 3 / 3px repeat;
+  background-color: #e7e3de;
+  background-image: none;
+  box-shadow: none;
+}
+
+entry selection,
+entry selection:focus {
+  color: #ffffff;
+  background-color: #5598d7;
+}
+
+/********************
+ * Menus and menubar *
+ ********************/
+
+menubar,
+.menubar {
+  min-height: 24px;
+  padding: 0;
+  color: #000000;
+  border: 0;
+  border-image: none;
+  background-color: #ede9e3;
+  background-image: linear-gradient(to bottom, #ede9e3 0%, #e4e0da 100%);
+  /* clearlooks_draw_menubar2() strokes height - 0.5 instead of adding a
+   * real border. Keep that 1 px line inside the allocation. */
+  box-shadow: inset 0 -1px #c2c0bc;
+  text-shadow: none;
+}
+
+menubar > menuitem,
+.menubar > menuitem {
+  min-height: 18px;
+  padding: 3px 7px;
+  color: #000000;
+  border: 1px solid transparent;
+  border-image: none;
+  border-radius: 3px;
+  background-color: transparent;
+  background-image: none;
+  background-clip: border-box;
+  box-shadow: none;
+  text-shadow: none;
+}
+
+menubar > menuitem:hover,
+menubar > menuitem:active,
+menubar > menuitem:checked,
+.menubar > menuitem:hover,
+.menubar > menuitem:active,
+.menubar > menuitem:checked {
+  color: #ffffff;
+  border: 1px solid #55718c;
+  border-image: none;
+  border-radius: 3px;
+  background-color: #529ce2;
+  background-image: linear-gradient(
+    to bottom,
+    #4aa5f9 0%,
+    #519fe8 50%,
+    #529ce2 50%,
+    #519fe8 100%);
+  background-clip: border-box;
+  box-shadow: none;
+  text-shadow: none;
+}
+
+menu,
+.menu,
+.context-menu,
+popover.background {
+  padding: 2px;
+  color: #000000;
+  border: 1px solid #a19b93;
+  border-radius: 0;
+  background-color: #fffaf3;
+  background-image: none;
+  box-shadow: 2px 2px 3px rgba(0, 0, 0, 0.30);
+}
+
+menu menuitem,
+.menu menuitem,
+.context-menu menuitem {
+  min-height: 18px;
+  padding: 3px 7px;
+  color: #000000;
+  border: 1px solid transparent;
+  border-image: none;
+  border-radius: 3px;
+  background-color: transparent;
+  background-image: none;
+  background-clip: border-box;
+  box-shadow: none;
+  text-shadow: none;
+}
+
+menu menuitem:hover,
+menu menuitem:active,
+menu menuitem:checked,
+.menu menuitem:hover,
+.menu menuitem:active,
+.context-menu menuitem:hover,
+.context-menu menuitem:active {
+  color: #ffffff;
+  border: 1px solid #55718c;
+  border-image: none;
+  border-radius: 3px;
+  background-color: #529ce2;
+  background-image: linear-gradient(
+    to bottom,
+    #4aa5f9 0%,
+    #519fe8 50%,
+    #529ce2 50%,
+    #519fe8 100%);
+  background-clip: border-box;
+  box-shadow: none;
+  text-shadow: none;
+}
+
+menu menuitem:disabled,
+.menu menuitem:disabled,
+.context-menu menuitem:disabled {
+  color: #99938b;
+  background-color: transparent;
+  background-image: none;
+  text-shadow: none;
+}
+
+menuitem accelerator,
+menuitem:hover accelerator {
+  color: inherit;
+  text-shadow: inherit;
+}
+
+menu separator,
+.menu separator,
+.context-menu separator,
+menuitem separator {
+  min-height: 1px;
+  margin: 3px 5px;
+  background-color: #aaa49d;
+  box-shadow: 0 1px rgba(255, 255, 255, 0.72);
+}
+
+/***********
+ * Toolbar *
+ ***********/
+
+toolbar,
+.primary-toolbar,
+toolbar.primary-toolbar,
+.caja-navigation-window toolbar,
+.pluma-window toolbar {
+  padding: 2px;
+  color: #000000;
+  border: 0;
+  border-image: none;
+  background-color: #ede9e3;
+  /* clearlooks_glossy_draw_toolbar(): 1.08*background, 1.04*background,
+   * background, 1.04*background, followed by shade[3] at height - 0.5.
+   * A runtime gradient follows arbitrary toolbar heights; the old 32 px
+   * SVG was vertically stretched when the toolbar allocated a different
+   * height. */
+  background-image: linear-gradient(
+    to bottom,
+    #fffaf3 0%,
+    #f6f2ec 50%,
+    #ede9e3 50%,
+    #f6f2ec 100%);
+  box-shadow: inset 0 -1px #c2c0bc;
+  text-shadow: none;
+}
+
+toolbar separator,
+.primary-toolbar separator {
+  margin: 3px 4px;
+  background-color: #b0aaa2;
+  box-shadow: 1px 0 rgba(255, 255, 255, 0.68);
+}
+
+/*****************
+ * Tree headings *
+ *****************/
+
+treeview.view header button,
+treeview.view header button:hover,
+column-header button,
+column-header button:hover {
+  min-height: 17px;
+  padding: 2px 5px;
+  color: #000000;
+  border: 1px solid transparent;
+  border-image: url("img/redstar/tree-header-frame.svg") 1 / 1px repeat;
+  border-radius: 0;
+  background-color: #eee9e2;
+  background-image: linear-gradient(
+    to bottom,
+    #faf8f4 0%,
+    #f1ede7 50%,
+    #e7e2db 50%,
+    #f0ece6 100%);
+  background-clip: border-box;
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.78);
+  text-shadow: 0 1px rgba(255, 255, 255, 0.65);
+}
+
+treeview.view header button:active,
+column-header button:active {
+  border-image: url("img/redstar/button-active-frame.svg") 3 / 1px repeat;
+  background-color: #d5d2cd;
+  background-image: linear-gradient(
+    to bottom,
+    #f7f3ec 0%,
+    #e6e3dd 50%,
+    #d5d2cd 50%,
+    #e6e3dd 100%);
+}
+
+/*************
+ * Scrollbar *
+ *************/
+
+scrollbar {
+  background-color: #d8d4ce;
+  border: 0;
+  box-shadow: none;
+}
+
+scrollbar trough {
+  border: 1px solid #a9a49d;
+  border-radius: 2px;
+  background-color: #d8d4ce;
+  background-image: linear-gradient(
+    to right,
+    #c9c4bd 0%,
+    #e1ddd7 35%,
+    #d3cec7 65%,
+    #bdb8b0 100%);
+  box-shadow: inset 1px 0 rgba(96, 91, 85, 0.22);
+}
+
+scrollbar.horizontal trough {
+  background-image: linear-gradient(
+    to bottom,
+    #c9c4bd 0%,
+    #e1ddd7 35%,
+    #d3cec7 65%,
+    #bdb8b0 100%);
+  box-shadow: inset 0 1px rgba(96, 91, 85, 0.22);
+}
+
+scrollbar slider {
+  min-width: 14px;
+  min-height: 14px;
+  margin: 1px;
+  border: 0;
+  border-radius: 0;
+  background-color: transparent;
+  box-shadow: none;
+}
+
+scrollbar.horizontal slider {
+  min-width: 30px;
+  min-height: 13px;
+  background-image: url("img/redstar/scrollbar-slider-horizontal.svg");
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}
+
+scrollbar.vertical slider {
+  min-width: 13px;
+  min-height: 30px;
+  background-image: url("img/redstar/scrollbar-slider-vertical.svg");
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}
+
+scrollbar slider:hover {
+  background-color: transparent;
+}
+
+/*************************
+ * Check and radio buttons *
+ *************************/
+
+check {
+  min-width: 14px;
+  min-height: 14px;
+  -gtk-icon-source: url("img/redstar/checkbox-unchecked.svg");
+}
+
+check:hover {
+  -gtk-icon-source: url("img/redstar/checkbox-unchecked-hover.svg");
+}
+
+check:disabled {
+  -gtk-icon-source: url("img/redstar/checkbox-insensitive.svg");
+}
+
+check:checked,
+check:active {
+  -gtk-icon-source: url("img/redstar/checkbox-checked.svg");
+}
+
+check:checked:hover,
+check:active:hover {
+  -gtk-icon-source: url("img/redstar/checkbox-checked-hover.svg");
+}
+
+check:checked:disabled,
+check:active:disabled {
+  -gtk-icon-source: url("img/redstar/checkbox-checked-insensitive.svg");
+}
+
+check:indeterminate {
+  -gtk-icon-source: url("img/redstar/checkbox-mixed.svg");
+}
+
+check:indeterminate:hover {
+  -gtk-icon-source: url("img/redstar/checkbox-mixed-hover.svg");
+}
+
+check:indeterminate:disabled {
+  -gtk-icon-source: url("img/redstar/checkbox-mixed-insensitive.svg");
+}
+
+radio {
+  min-width: 14px;
+  min-height: 14px;
+  -gtk-icon-source: url("img/redstar/radio-unchecked.svg");
+}
+
+radio:hover {
+  -gtk-icon-source: url("img/redstar/radio-unchecked-hover.svg");
+}
+
+radio:disabled {
+  -gtk-icon-source: url("img/redstar/radio-insensitive.svg");
+}
+
+radio:checked,
+radio:active {
+  -gtk-icon-source: url("img/redstar/radio-checked.svg");
+}
+
+radio:checked:hover,
+radio:active:hover {
+  -gtk-icon-source: url("img/redstar/radio-checked-hover.svg");
+}
+
+radio:checked:disabled,
+radio:active:disabled {
+  -gtk-icon-source: url("img/redstar/radio-checked-insensitive.svg");
+}
+
+radio:indeterminate {
+  -gtk-icon-source: url("img/redstar/radio-mixed.svg");
+}
+
+radio:indeterminate:hover {
+  -gtk-icon-source: url("img/redstar/radio-mixed-hover.svg");
+}
+
+radio:indeterminate:disabled {
+  -gtk-icon-source: url("img/redstar/radio-mixed-insensitive.svg");
+}
+
+/* The legacy Clearlooks-Phenix menu rules in gtk-widgets-img.css use
+ * "menu menuitem check" and therefore outrank the generic check/radio rules.
+ * Repeat the full state matrix with the same-or-higher specificity after all
+ * imports so the 14 px Glossy engine reconstruction wins in menus too. */
+menu menuitem check,
+menu menuitem radio,
+menu menuitem .check,
+menu menuitem .radio,
+.menu menuitem check,
+.menu menuitem radio,
+.menu menuitem .check,
+.menu menuitem .radio,
+.context-menu menuitem check,
+.context-menu menuitem radio,
+.context-menu menuitem .check,
+.context-menu menuitem .radio {
+  min-width: 14px;
+  min-height: 14px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-image: none;
+  background-color: transparent;
+  background-image: none;
+  box-shadow: none;
+}
+
+menu menuitem check,
+menu menuitem .check,
+.menu menuitem check,
+.menu menuitem .check,
+.context-menu menuitem check,
+.context-menu menuitem .check {
+  -gtk-icon-source: url("img/redstar/checkbox-unchecked.svg");
+}
+
+menu menuitem check:hover,
+menu menuitem .check:hover,
+.menu menuitem check:hover,
+.menu menuitem .check:hover,
+.context-menu menuitem check:hover,
+.context-menu menuitem .check:hover {
+  -gtk-icon-source: url("img/redstar/checkbox-unchecked-hover.svg");
+}
+
+menu menuitem check:disabled,
+menu menuitem .check:disabled,
+.menu menuitem check:disabled,
+.menu menuitem .check:disabled,
+.context-menu menuitem check:disabled,
+.context-menu menuitem .check:disabled {
+  -gtk-icon-source: url("img/redstar/checkbox-insensitive.svg");
+}
+
+menu menuitem check:checked,
+menu menuitem check:active,
+menu menuitem .check:checked,
+menu menuitem .check:active,
+.menu menuitem check:checked,
+.menu menuitem check:active,
+.menu menuitem .check:checked,
+.menu menuitem .check:active,
+.context-menu menuitem check:checked,
+.context-menu menuitem check:active,
+.context-menu menuitem .check:checked,
+.context-menu menuitem .check:active {
+  -gtk-icon-source: url("img/redstar/checkbox-checked.svg");
+}
+
+menu menuitem check:checked:hover,
+menu menuitem check:active:hover,
+menu menuitem .check:checked:hover,
+menu menuitem .check:active:hover,
+.menu menuitem check:checked:hover,
+.menu menuitem check:active:hover,
+.menu menuitem .check:checked:hover,
+.menu menuitem .check:active:hover,
+.context-menu menuitem check:checked:hover,
+.context-menu menuitem check:active:hover,
+.context-menu menuitem .check:checked:hover,
+.context-menu menuitem .check:active:hover {
+  -gtk-icon-source: url("img/redstar/checkbox-checked-hover.svg");
+}
+
+menu menuitem check:checked:disabled,
+menu menuitem check:active:disabled,
+menu menuitem .check:checked:disabled,
+menu menuitem .check:active:disabled,
+.menu menuitem check:checked:disabled,
+.menu menuitem check:active:disabled,
+.menu menuitem .check:checked:disabled,
+.menu menuitem .check:active:disabled,
+.context-menu menuitem check:checked:disabled,
+.context-menu menuitem check:active:disabled,
+.context-menu menuitem .check:checked:disabled,
+.context-menu menuitem .check:active:disabled {
+  -gtk-icon-source: url("img/redstar/checkbox-checked-insensitive.svg");
+}
+
+menu menuitem check:indeterminate,
+menu menuitem .check:indeterminate,
+.menu menuitem check:indeterminate,
+.menu menuitem .check:indeterminate,
+.context-menu menuitem check:indeterminate,
+.context-menu menuitem .check:indeterminate {
+  -gtk-icon-source: url("img/redstar/checkbox-mixed.svg");
+}
+
+menu menuitem check:indeterminate:hover,
+menu menuitem .check:indeterminate:hover,
+.menu menuitem check:indeterminate:hover,
+.menu menuitem .check:indeterminate:hover,
+.context-menu menuitem check:indeterminate:hover,
+.context-menu menuitem .check:indeterminate:hover {
+  -gtk-icon-source: url("img/redstar/checkbox-mixed-hover.svg");
+}
+
+menu menuitem check:indeterminate:disabled,
+menu menuitem .check:indeterminate:disabled,
+.menu menuitem check:indeterminate:disabled,
+.menu menuitem .check:indeterminate:disabled,
+.context-menu menuitem check:indeterminate:disabled,
+.context-menu menuitem .check:indeterminate:disabled {
+  -gtk-icon-source: url("img/redstar/checkbox-mixed-insensitive.svg");
+}
+
+menu menuitem radio,
+menu menuitem .radio,
+.menu menuitem radio,
+.menu menuitem .radio,
+.context-menu menuitem radio,
+.context-menu menuitem .radio {
+  -gtk-icon-source: url("img/redstar/radio-unchecked.svg");
+}
+
+menu menuitem radio:hover,
+menu menuitem .radio:hover,
+.menu menuitem radio:hover,
+.menu menuitem .radio:hover,
+.context-menu menuitem radio:hover,
+.context-menu menuitem .radio:hover {
+  -gtk-icon-source: url("img/redstar/radio-unchecked-hover.svg");
+}
+
+menu menuitem radio:disabled,
+menu menuitem .radio:disabled,
+.menu menuitem radio:disabled,
+.menu menuitem .radio:disabled,
+.context-menu menuitem radio:disabled,
+.context-menu menuitem .radio:disabled {
+  -gtk-icon-source: url("img/redstar/radio-insensitive.svg");
+}
+
+menu menuitem radio:checked,
+menu menuitem radio:active,
+menu menuitem .radio:checked,
+menu menuitem .radio:active,
+.menu menuitem radio:checked,
+.menu menuitem radio:active,
+.menu menuitem .radio:checked,
+.menu menuitem .radio:active,
+.context-menu menuitem radio:checked,
+.context-menu menuitem radio:active,
+.context-menu menuitem .radio:checked,
+.context-menu menuitem .radio:active {
+  -gtk-icon-source: url("img/redstar/radio-checked.svg");
+}
+
+menu menuitem radio:checked:hover,
+menu menuitem radio:active:hover,
+menu menuitem .radio:checked:hover,
+menu menuitem .radio:active:hover,
+.menu menuitem radio:checked:hover,
+.menu menuitem radio:active:hover,
+.menu menuitem .radio:checked:hover,
+.menu menuitem .radio:active:hover,
+.context-menu menuitem radio:checked:hover,
+.context-menu menuitem radio:active:hover,
+.context-menu menuitem .radio:checked:hover,
+.context-menu menuitem .radio:active:hover {
+  -gtk-icon-source: url("img/redstar/radio-checked-hover.svg");
+}
+
+menu menuitem radio:checked:disabled,
+menu menuitem radio:active:disabled,
+menu menuitem .radio:checked:disabled,
+menu menuitem .radio:active:disabled,
+.menu menuitem radio:checked:disabled,
+.menu menuitem radio:active:disabled,
+.menu menuitem .radio:checked:disabled,
+.menu menuitem .radio:active:disabled,
+.context-menu menuitem radio:checked:disabled,
+.context-menu menuitem radio:active:disabled,
+.context-menu menuitem .radio:checked:disabled,
+.context-menu menuitem .radio:active:disabled {
+  -gtk-icon-source: url("img/redstar/radio-checked-insensitive.svg");
+}
+
+menu menuitem radio:indeterminate,
+menu menuitem .radio:indeterminate,
+.menu menuitem radio:indeterminate,
+.menu menuitem .radio:indeterminate,
+.context-menu menuitem radio:indeterminate,
+.context-menu menuitem .radio:indeterminate {
+  -gtk-icon-source: url("img/redstar/radio-mixed.svg");
+}
+
+menu menuitem radio:indeterminate:hover,
+menu menuitem .radio:indeterminate:hover,
+.menu menuitem radio:indeterminate:hover,
+.menu menuitem .radio:indeterminate:hover,
+.context-menu menuitem radio:indeterminate:hover,
+.context-menu menuitem .radio:indeterminate:hover {
+  -gtk-icon-source: url("img/redstar/radio-mixed-hover.svg");
+}
+
+menu menuitem radio:indeterminate:disabled,
+menu menuitem .radio:indeterminate:disabled,
+.menu menuitem radio:indeterminate:disabled,
+.menu menuitem .radio:indeterminate:disabled,
+.context-menu menuitem radio:indeterminate:disabled,
+.context-menu menuitem .radio:indeterminate:disabled {
+  -gtk-icon-source: url("img/redstar/radio-mixed-insensitive.svg");
+}
+
+/***********
+ * Notebook *
+ ***********/
+
+notebook > header {
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid #9d9891;
+  background-color: #ede9e3;
+  background-image: none;
+}
+
+notebook > header > tabs > tab {
+  min-height: 18px;
+  padding: 2px 8px;
+  margin: 0;
+  color: #000000;
+  border: 3px solid transparent;
+  border-image: url("img/redstar/notebook-tab-frame.svg") 3 / 3px repeat;
+  border-radius: 3px 3px 0 0;
+  background-color: #e2ddd6;
+  background-image: linear-gradient(to bottom, #f3efea 0%, #ded9d2 100%);
+  background-clip: border-box;
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.74);
+}
+
+notebook > header > tabs > tab:hover {
+  border-image: url("img/redstar/notebook-tab-active-frame.svg") 3 / 3px repeat;
+  background-image: linear-gradient(to bottom, #f7fbfe 0%, #d5e6f3 100%);
+}
+
+notebook > header > tabs > tab:checked {
+  color: #000000;
+  border-image: url("img/redstar/notebook-tab-active-frame.svg") 3 / 3px repeat;
+  background-color: #f6f2ed;
+  background-image: linear-gradient(to bottom, #ffffff 0%, #f3efe9 100%);
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.84);
+}
+
+notebook > header > tabs > tab:checked:focus {
+  outline: 1px dotted #222222;
+  outline-offset: -5px;
+  -gtk-outline-radius: 2px;
+}
+
+notebook > stack {
+  border: 1px solid #96918a;
+  background-color: #ffffff;
+}
+
+/********************
+ * MATE Panel shell *
+ ********************/
+
+/* Panel layout uses MATE's native background/type=image path. MATE adds
+ * the mate-custom-panel-background class and installs a transparent override
+ * at APPLICATION priority, so the original bitmap below the toplevel is what
+ * becomes visible. Keeping this CSS image is a useful fallback when the user
+ * installs the theme without applying the RSS3 panel layout. */
+PanelToplevel.horizontal.bottom,
+PanelToplevel.background.horizontal.bottom,
+PanelToplevel.mate-panel-menu-bar.horizontal.bottom {
+  border: 0;
+  border-radius: 0;
+  background-color: #a8ada9;
+  background-image: url("img/redstar/panel-rs-back.png");
+  background-repeat: repeat-x;
+  background-size: auto 100%;
+  box-shadow: none;
+}
+
+PanelToplevel.horizontal.top,
+PanelToplevel.background.horizontal.top,
+PanelToplevel.mate-panel-menu-bar.horizontal.top {
+  border: 0;
+  border-radius: 0;
+  background-color: #a8ada9;
+  /* The RSS3 layout only ships a bottom panel; keep the same fallback surface
+   * so a temporarily moved panel does not use a modern flat fill. */
+  background-image: url("img/redstar/panel-rs-back.png");
+  background-repeat: repeat-x;
+  background-size: auto 100%;
+  box-shadow: none;
+}
+
+PanelToplevel > grid,
+/* Equal specificity to mate-applications.css, imported later, so the legacy
+ * 1 px bottom-panel top border cannot make the 32 px native background bitmap
+ * start one row below the toplevel. */
+PanelToplevel.horizontal.bottom > grid,
+PanelToplevel.background.horizontal.bottom > grid,
+PanelToplevel.mate-panel-menu-bar > grid,
+PanelToplevel.mate-panel-menu-bar.horizontal.bottom > grid,
+#PanelPlug,
+PanelWidget,
+PanelApplet,
+MatePanelApplet,
+MatePanelAppletFrameDBus,
+MatePanelAppletFrameDBus > MatePanelAppletFrameDBus,
+na-tray-applet {
+  border: 0;
+  border-image: none;
+  border-radius: 0;
+  background-color: transparent;
+  background-image: none;
+  box-shadow: none;
+}
+
+.mate-panel-menu-bar {
+  padding: 0;
+  color: #000000;
+  background-color: transparent;
+  background-image: none;
+  box-shadow: none;
+  text-shadow: none;
+}
+
+/* Main-menu and show-desktop buttons are unboxed until entered. */
+PanelToplevel > grid > button,
+PanelToplevel.mate-panel-menu-bar > grid > button {
+  min-height: 16px;
+  padding: 0 4px;
+  color: #000000;
+  border: 3px solid transparent;
+  border-image: none;
+  border-radius: 3px;
+  background-color: transparent;
+  background-image: none;
+  box-shadow: none;
+  text-shadow: none;
+}
+
+PanelToplevel > grid > button:hover,
+PanelToplevel.mate-panel-menu-bar > grid > button:hover {
+  border-image: url("img/redstar/button-hover-frame.svg") 3 / 3px repeat;
+  background-color: #97bde0;
+  background-image: linear-gradient(
+    to bottom,
+    #9fd1ff 0%,
+    #9dc9f2 50%,
+    #97bde0 50%,
+    #9dc9f2 100%);
+}
+
+PanelToplevel > grid > button:active,
+PanelToplevel > grid > button:checked,
+PanelToplevel.mate-panel-menu-bar > grid > button:active,
+PanelToplevel.mate-panel-menu-bar > grid > button:checked {
+  border-image: url("img/redstar/button-active-frame.svg") 3 / 3px repeat;
+  background-color: #d5d2cd;
+  background-image: linear-gradient(
+    to bottom,
+    #f7f3ec 0%,
+    #e6e3dd 50%,
+    #d5d2cd 50%,
+    #e6e3dd 100%);
+}
+
+/* MATE window-list buttons use native GTK 3 borders.  The previous
+ * transparent-centre nine-slice frame was repeated along each button; in a
+ * 32 px panel its seams looked like a broken black rule.  Clearlooks draws one
+ * 1 px rounded frame, which GTK 3 can render directly without border-image. */
+#PanelApplet > wnck-tasklist > button,
+#PanelApplet wnck-tasklist button,
+#PanelApplet button#tasklist-button,
+wnck-tasklist > button,
+button#tasklist-button {
+  min-height: 24px;
+  margin: 3px 1px;
+  padding: 0 5px;
+  color: #000000;
+  border: 1px solid #938a7f;
+  border-image: none;
+  border-radius: 3px;
+  background-color: #f9f4ee;
+  background-image: linear-gradient(
+    to bottom,
+    #fff9f2 0%,
+    #fff9f3 50%,
+    #f9f4ee 50%,
+    #fff9f3 100%);
+  background-clip: border-box;
+  box-shadow: none;
+  text-shadow: 0 1px rgba(255, 255, 255, 0.60);
+}
+
+#PanelApplet > wnck-tasklist > button:hover,
+#PanelApplet wnck-tasklist button:hover,
+#PanelApplet button#tasklist-button:hover,
+wnck-tasklist > button:hover,
+button#tasklist-button:hover,
+button#tasklist-button:active:hover,
+button#tasklist-button:checked:hover {
+  border: 1px solid #62809d;
+  border-image: none;
+  border-radius: 3px;
+  background-color: #97bde0;
+  background-image: linear-gradient(
+    to bottom,
+    #9fd1ff 0%,
+    #9dc9f2 50%,
+    #97bde0 50%,
+    #9dc9f2 100%);
+  box-shadow: none;
+}
+
+#PanelApplet > wnck-tasklist > button:active,
+#PanelApplet > wnck-tasklist > button:checked,
+#PanelApplet wnck-tasklist button:active,
+#PanelApplet wnck-tasklist button:checked,
+#PanelApplet button#tasklist-button:active,
+#PanelApplet button#tasklist-button:checked,
+wnck-tasklist > button:active,
+wnck-tasklist > button:checked,
+button#tasklist-button:active,
+button#tasklist-button:checked,
+button#tasklist-button.flat:active,
+button#tasklist-button.flat:checked,
+button#tasklist-button.toggle:active,
+button#tasklist-button.toggle:checked {
+  border: 1px solid #858481;
+  border-image: none;
+  border-radius: 3px;
+  background-color: #d5d2cd;
+  background-image:
+    linear-gradient(to right, rgba(126, 119, 112, 0.58), rgba(126, 119, 112, 0) 3px),
+    linear-gradient(to bottom, rgba(126, 119, 112, 0.58), rgba(126, 119, 112, 0) 3px),
+    linear-gradient(
+      to bottom,
+      #f7f3ec 0%,
+      #e6e3dd 50%,
+      #d5d2cd 50%,
+      #e6e3dd 100%);
+  box-shadow: none;
+  text-shadow: 0 -1px rgba(255, 255, 255, 0.42);
+}
+
+#PanelApplet > wnck-tasklist > button:disabled,
+#PanelApplet wnck-tasklist button:disabled,
+#PanelApplet button#tasklist-button:disabled,
+wnck-tasklist > button:disabled,
+button#tasklist-button:disabled {
+  color: #8d8984;
+  border: 1px solid #b8b2aa;
+  border-image: none;
+  border-radius: 3px;
+  background-color: #ede9e3;
+  background-image: linear-gradient(
+    to bottom,
+    #f9f5ef 0%,
+    #f1ede7 50%,
+    #e7e3de 50%,
+    #f1ede7 100%);
+  box-shadow: none;
+  text-shadow: none;
+}
+
+/* The panel applet installs an APPLICATION-priority margin/padding reset.
+ * Keep the final geometry lock from replacing the 1 px border with the old
+ * 3 px transparent frame.  The managed ~/.config/gtk-3.0 user sheet supplies
+ * the corresponding higher-priority margin and padding values. */
+/* Panel menus share the same five-pass menu-item rendering. */
+.mate-panel-menu-bar menubar,
+.mate-panel-menu-bar .menubar {
+  min-height: 24px;
+  border: 0;
+  border-image: none;
+  background-color: transparent;
+  background-image: none;
+  box-shadow: none;
+}
+
+.mate-panel-menu-bar menubar > menuitem,
+.mate-panel-menu-bar .menubar > menuitem {
+  min-height: 18px;
+  padding: 2px 6px;
+  border: 1px solid transparent;
+  border-image: none;
+  border-radius: 3px;
+  background-color: transparent;
+  background-image: none;
+  background-clip: border-box;
+  box-shadow: none;
+  text-shadow: none;
+}
+
+.mate-panel-menu-bar menubar > menuitem:hover,
+.mate-panel-menu-bar .menubar > menuitem:hover {
+  color: #ffffff;
+  border: 1px solid #55718c;
+  border-image: none;
+  border-radius: 3px;
+  background-color: #529ce2;
+  background-image: linear-gradient(
+    to bottom,
+    #4aa5f9 0%,
+    #519fe8 50%,
+    #529ce2 50%,
+    #519fe8 100%);
+  box-shadow: none;
+  text-shadow: none;
+}
+
+/* Clock and tray applets stay unboxed. */
+#PanelApplet > #clock-applet-button,
+#PanelApplet #clock-applet-button,
+#PanelApplet > #showdesktop-button,
+#PanelApplet #showdesktop-button,
+#showdesktop-button,
+#clock-applet-button,
+na-tray-applet {
+  padding: 0 3px;
+  border: 0;
+  border-image: none;
+  border-radius: 0;
+  background-color: transparent;
+  background-image: none;
+  box-shadow: none;
+  text-shadow: none;
+}
+
+#PanelApplet > #clock-applet-button:hover,
+#PanelApplet #clock-applet-button:hover,
+#PanelApplet > #showdesktop-button:hover,
+#PanelApplet #showdesktop-button:hover,
+#showdesktop-button:hover,
+#clock-applet-button:hover {
+  border-image: url("img/redstar/button-hover-frame.svg") 3 / 3px repeat;
+  background-color: #97bde0;
+  background-image: linear-gradient(
+    to bottom,
+    #9fd1ff 0%,
+    #9dc9f2 50%,
+    #97bde0 50%,
+    #9dc9f2 100%);
+}
+
+PanelSeparator,
+#PanelApplet > PanelSeparator {
+  min-width: 2px;
+  min-height: 2px;
+  margin: 2px 3px;
+  color: transparent;
+  border: 0;
+  background-color: transparent;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 1px,
+    #4f5855 1px,
+    #4f5855 3px,
+    transparent 3px,
+    transparent 5px);
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: 2px 100%;
+  box-shadow: none;
+}
+
+PanelApplet.wnck-applet .wnck-pager {
+  border: 1px solid rgba(50, 60, 55, 0.44);
+  border-radius: 2px;
+  color: #ffffff;
+  background-color: rgba(76, 92, 83, 0.54);
+}
+
+PanelApplet.wnck-applet .wnck-pager:selected {
+  border-color: #55718c;
+  background-color: #97bde0;
+  background-image: linear-gradient(
+    to bottom,
+    #9fd1ff 0%,
+    #9dc9f2 50%,
+    #97bde0 50%,
+    #9dc9f2 100%);
+}
+
+/****************************
+ * Keep CSD title decoration *
+ ****************************/
+
+button.titlebutton,
+button.titlebutton:hover,
+button.titlebutton:active,
+headerbar button.titlebutton,
+.titlebar button.titlebutton {
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-image: none;
+  border-radius: 0;
+  background-color: transparent;
+  background-image: none;
+  box-shadow: none;
+  text-shadow: none;
+}
+
+button.titlebutton:focus,
+headerbar button.titlebutton:focus,
+.titlebar button.titlebutton:focus {
+  outline: none;
+}
+
+/***********************
+ * Border geometry lock *
+ ***********************/
+
+/* Clearlooks-Phenix supplies deeper, image-specific state selectors such as
+ * button:active:focus and entry:disabled.  A state that only replaces
+ * border-image inherits their border width, which breaks the three-pass
+ * Clearlooks geometry.  Keep geometry in this final layer so every state uses
+ * the frame size that belongs to the SVG slice. */
+
+button:not(.titlebutton):hover,
+button:not(.titlebutton):active,
+button:not(.titlebutton):checked,
+button:not(.titlebutton):disabled,
+button:not(.titlebutton):active:hover,
+button:not(.titlebutton):checked:hover,
+button:not(.titlebutton):active:focus,
+button:not(.titlebutton):checked:focus,
+button.flat:hover,
+button.flat:active,
+button.flat:checked,
+toolbar button:hover,
+toolbar button:active,
+toolbar button:checked {
+  border-width: 3px;
+  border-style: solid;
+  border-color: transparent;
+}
+
+entry:hover,
+entry:focus,
+entry:disabled,
+spinbutton:not(.vertical) entry:hover,
+spinbutton:not(.vertical) entry:focus,
+spinbutton:not(.vertical) entry:disabled,
+searchentry:hover,
+searchentry:focus,
+searchentry:disabled {
+  border-width: 3px;
+  border-style: solid;
+  border-color: transparent;
+}
+
+menubar > menuitem,
+menubar > menuitem:hover,
+menubar > menuitem:active,
+menubar > menuitem:checked,
+.menubar > menuitem,
+.menubar > menuitem:hover,
+.menubar > menuitem:active,
+.menubar > menuitem:checked,
+.mate-panel-menu-bar menubar > menuitem,
+.mate-panel-menu-bar menubar > menuitem:hover,
+.mate-panel-menu-bar .menubar > menuitem,
+.mate-panel-menu-bar .menubar > menuitem:hover {
+  border-width: 1px;
+  border-style: solid;
+  border-image: none;
+}
+
+menubar > menuitem:hover,
+menubar > menuitem:active,
+menubar > menuitem:checked,
+.menubar > menuitem:hover,
+.menubar > menuitem:active,
+.menubar > menuitem:checked,
+.mate-panel-menu-bar menubar > menuitem:hover,
+.mate-panel-menu-bar .menubar > menuitem:hover {
+  border-color: #55718c;
+}
+
+menu menuitem,
+menu menuitem:hover,
+menu menuitem:active,
+menu menuitem:checked,
+menu menuitem:disabled,
+.menu menuitem,
+.menu menuitem:hover,
+.menu menuitem:active,
+.menu menuitem:checked,
+.menu menuitem:disabled,
+.context-menu menuitem,
+.context-menu menuitem:hover,
+.context-menu menuitem:active,
+.context-menu menuitem:disabled {
+  border-width: 1px;
+  border-style: solid;
+  border-image: none;
+}
+
+menu menuitem:hover,
+menu menuitem:active,
+menu menuitem:checked,
+.menu menuitem:hover,
+.menu menuitem:active,
+.context-menu menuitem:hover,
+.context-menu menuitem:active {
+  border-color: #55718c;
+}
+
+treeview.view header button,
+treeview.view header button:hover,
+treeview.view header button:active,
+column-header button,
+column-header button:hover,
+column-header button:active {
+  border-width: 1px;
+  border-style: solid;
+  border-color: transparent;
+}
+
+notebook > header > tabs > tab,
+notebook > header > tabs > tab:hover,
+notebook > header > tabs > tab:checked {
+  border-width: 3px;
+  border-style: solid;
+  border-color: transparent;
+}
+
+PanelToplevel > grid > button:hover,
+PanelToplevel > grid > button:active,
+PanelToplevel > grid > button:checked,
+PanelToplevel.mate-panel-menu-bar > grid > button:hover,
+PanelToplevel.mate-panel-menu-bar > grid > button:active,
+PanelToplevel.mate-panel-menu-bar > grid > button:checked {
+  border-width: 3px;
+  border-style: solid;
+  border-color: transparent;
+}
+
+#PanelApplet > wnck-tasklist > button,
+#PanelApplet > wnck-tasklist > button:hover,
+#PanelApplet > wnck-tasklist > button:active,
+#PanelApplet > wnck-tasklist > button:checked,
+#PanelApplet wnck-tasklist button,
+#PanelApplet wnck-tasklist button:hover,
+#PanelApplet wnck-tasklist button:active,
+#PanelApplet wnck-tasklist button:checked,
+wnck-tasklist > button,
+wnck-tasklist > button:hover,
+wnck-tasklist > button:active,
+wnck-tasklist > button:checked,
+button#tasklist-button,
+button#tasklist-button:hover,
+button#tasklist-button:active,
+button#tasklist-button:checked,
+button#tasklist-button:active:hover,
+button#tasklist-button:checked:hover,
+button#tasklist-button:disabled {
+  border-width: 1px;
+  border-style: solid;
+  border-image: none;
+}
+
+#PanelApplet > wnck-tasklist > button:hover,
+#PanelApplet wnck-tasklist button:hover,
+wnck-tasklist > button:hover,
+button#tasklist-button:hover,
+button#tasklist-button:active:hover,
+button#tasklist-button:checked:hover {
+  border-color: #62809d;
+}
+
+#PanelApplet > wnck-tasklist > button:active,
+#PanelApplet > wnck-tasklist > button:checked,
+#PanelApplet wnck-tasklist button:active,
+#PanelApplet wnck-tasklist button:checked,
+wnck-tasklist > button:active,
+wnck-tasklist > button:checked,
+button#tasklist-button:active,
+button#tasklist-button:checked {
+  border-color: #858481;
+}
+
+#PanelApplet > wnck-tasklist > button:disabled,
+#PanelApplet wnck-tasklist button:disabled,
+wnck-tasklist > button:disabled,
+button#tasklist-button:disabled {
+  border-color: #b8b2aa;
+}
+
+#PanelApplet > #clock-applet-button:hover,
+#PanelApplet #clock-applet-button:hover,
+#PanelApplet > #showdesktop-button:hover,
+#PanelApplet #showdesktop-button:hover,
+#showdesktop-button:hover,
+#clock-applet-button:hover {
+  border-width: 3px;
+  border-style: solid;
+  border-color: transparent;
+}
+
+
+/******************************************
+ * 0.3.5 complete Clearlooks content pass *
+ ******************************************/
+
+/* GTK 3 applications often ask for symbolic action icons even when the
+ * original RSS3/Oxygen toolbar used full-colour images.  Keep application
+ * toolbars on the regular icon set.  This changes rendering only; it does not
+ * touch toolbar order, visibility, or action sensitivity. */
+.caja-navigation-window toolbar,
+.pluma-window toolbar,
+toolbar.primary-toolbar,
+.primary-toolbar {
+  -gtk-icon-style: regular;
+}
+
+/*****************
+ * Tooltips final *
+ *****************/
+
+tooltip,
+tooltip.background {
+  padding: 3px 4px;
+  color: #000000;
+  border: 1px solid #9f9962;
+  border-radius: 2px;
+  background-color: #ffffbf;
+  background-image: none;
+  box-shadow: 1px 2px 3px rgba(0, 0, 0, 0.24);
+  text-shadow: none;
+}
+
+tooltip label,
+tooltip.background label {
+  padding: 0 1px;
+  color: #000000;
+  text-shadow: none;
+}
+
+/************
+ * Statusbar *
+ ************/
+
+/* GtkStatusbar itself is transparent in GTK 2.  Clearlooks paints only a dark
+ * shade[3] line followed by a 1.4x highlight; the beige surface belongs to the
+ * window.  Recreate those two lines inside the widget allocation so Caja and
+ * Pluma no longer fall back to a flat white status strip. */
+statusbar,
+#statusbar-noborder,
+.pluma-window statusbar {
+  min-height: 22px;
+  margin: 0;
+  padding: 3px 4px;
+  color: #000000;
+  border: 0;
+  border-image: none;
+  border-radius: 0;
+  background-color: #ede9e3;
+  background-image: linear-gradient(
+    to bottom,
+    #9f998f 0px,
+    #9f998f 1px,
+    #fff8ef 1px,
+    #fff8ef 2px,
+    #ede9e3 2px,
+    #ede9e3 100%);
+  box-shadow: none;
+  text-shadow: 0 1px rgba(255, 255, 255, 0.65);
+}
+
+statusbar > frame,
+statusbar frame,
+#statusbar-noborder > frame,
+#statusbar-noborder frame,
+.pluma-window statusbar > frame,
+.pluma-window statusbar frame {
+  margin: 0;
+  padding: 0 2px;
+  border: 0;
+  border-image: none;
+  border-radius: 0;
+  background-color: transparent;
+  background-image: none;
+  box-shadow: none;
+}
+
+statusbar label,
+#statusbar-noborder label,
+.pluma-window statusbar label {
+  padding: 0 3px;
+  color: #000000;
+  text-shadow: 0 1px rgba(255, 255, 255, 0.65);
+}
+
+/*******************
+ * Frames and paned *
+ *******************/
+
+frame > border {
+  border: 1px solid #a6a098;
+  border-radius: 2px;
+  background-color: transparent;
+  background-image: none;
+  box-shadow:
+    inset 0 1px rgba(255, 255, 255, 0.88),
+    inset 1px 0 rgba(255, 255, 255, 0.52);
+}
+
+frame > label {
+  padding: 0 2px;
+  color: #55514c;
+  background-color: #ede9e3;
+}
+
+/* GtkFrame builds an internal border node.  The generic frame rule below must
+ * not recreate a white inset around Caja's or Pluma's GtkStatusbar frames. */
+statusbar > frame > border,
+statusbar frame > border,
+#statusbar-noborder > frame > border,
+#statusbar-noborder frame > border,
+.pluma-window statusbar > frame > border,
+.pluma-window statusbar frame > border {
+  border: 0;
+  border-image: none;
+  border-radius: 0;
+  background-color: transparent;
+  background-image: none;
+  box-shadow: none;
+}
+
+
+paned > separator {
+  min-width: 6px;
+  min-height: 6px;
+  margin: 0;
+  border: 0;
+  background-color: #ede9e3;
+  background-image: url("img/redstar/paned-grip.svg");
+  background-repeat: repeat-y;
+  background-position: center top;
+  box-shadow: none;
+}
+
+paned.vertical > separator {
+  background-repeat: repeat-x;
+  background-position: left center;
+}
+
+paned > separator:hover {
+  background-color: #dce8f2;
+}
+
+/*******************
+ * Progress and scale *
+ *******************/
+
+progressbar {
+  padding: 0;
+  color: #000000;
+  text-shadow: 0 1px rgba(255, 255, 255, 0.65);
+}
+
+progressbar trough {
+  min-height: 14px;
+  min-width: 14px;
+  padding: 0;
+  border: 1px solid #9d978f;
+  border-radius: 3px;
+  background-color: #d9d5cf;
+  background-image: linear-gradient(
+    to bottom,
+    #bdb8b0 0%,
+    #e5e1da 35%,
+    #d9d5cf 65%,
+    #c9c4bc 100%);
+  box-shadow: inset 1px 1px rgba(88, 82, 75, 0.18);
+}
+
+progressbar progress {
+  min-height: 12px;
+  min-width: 12px;
+  margin: 0;
+  border: 1px solid #4d7fa9;
+  border-radius: 2px;
+  background-color: #5598d7;
+  background-image: linear-gradient(
+    to bottom,
+    #9bcdf4 0%,
+    #78b2e2 48%,
+    #5598d7 50%,
+    #73addd 100%);
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.65);
+}
+
+progressbar progress:disabled {
+  border-color: #a7a199;
+  background-color: #d5d0c9;
+  background-image: linear-gradient(
+    to bottom,
+    #ebe7e1 0%,
+    #ddd8d1 50%,
+    #cfcac2 50%,
+    #e1dcd5 100%);
+}
+
+scale {
+  color: #000000;
+}
+
+scale trough {
+  min-width: 7px;
+  min-height: 7px;
+  margin: 0 8px;
+  border: 1px solid #99938b;
+  border-radius: 3px;
+  background-color: #d1ccc5;
+  background-image: linear-gradient(
+    to bottom,
+    #bcb6ae 0%,
+    #e2ded8 50%,
+    #c8c3bb 100%);
+  box-shadow: inset 0 1px rgba(76, 70, 64, 0.25);
+}
+
+scale.vertical trough {
+  margin: 8px 0;
+  background-image: linear-gradient(
+    to right,
+    #bcb6ae 0%,
+    #e2ded8 50%,
+    #c8c3bb 100%);
+}
+
+scale highlight {
+  border: 0;
+  border-radius: 2px;
+  background-color: #5598d7;
+  background-image: linear-gradient(
+    to bottom,
+    #87bce8 0%,
+    #629fd5 50%,
+    #4d8cc5 100%);
+}
+
+scale slider {
+  min-width: 15px;
+  min-height: 23px;
+  margin: -9px 0;
+  border: 1px solid #857f77;
+  border-radius: 3px;
+  background-color: #f4efe8;
+  background-image: linear-gradient(
+    to bottom,
+    #fffdfa 0%,
+    #f1ece5 48%,
+    #e2ddd5 52%,
+    #f3eee7 100%);
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.86);
+}
+
+scale.vertical slider {
+  min-width: 23px;
+  min-height: 15px;
+  margin: 0 -9px;
+  background-image: linear-gradient(
+    to right,
+    #fffdfa 0%,
+    #f1ece5 48%,
+    #e2ddd5 52%,
+    #f3eee7 100%);
+}
+
+scale slider:hover {
+  border-color: #628fb4;
+  background-color: #dfeefa;
+  background-image: linear-gradient(
+    to bottom,
+    #faffff 0%,
+    #d7eafa 48%,
+    #bdd7ec 52%,
+    #e4f1fc 100%);
+}
+
+/***************************
+ * Combo boxes and spinbuttons *
+ ***************************/
+
+combobox button,
+combobox button.combo {
+  min-height: 20px;
+  padding: 2px 5px;
+  color: #000000;
+  border: 3px solid transparent;
+  border-image: url("img/redstar/button-normal-frame.svg") 3 / 3px repeat;
+  border-radius: 3px;
+  background-color: #f9f4ee;
+  background-image: linear-gradient(
+    to bottom,
+    #fff9f2 0%,
+    #fff9f3 50%,
+    #f9f4ee 50%,
+    #fff9f3 100%);
+  background-clip: border-box;
+  box-shadow: none;
+  text-shadow: 0 1px rgba(255, 255, 255, 0.72);
+}
+
+combobox button:hover,
+combobox button.combo:hover {
+  border-image: url("img/redstar/button-hover-frame.svg") 3 / 3px repeat;
+  background-color: #97bde0;
+  background-image: linear-gradient(
+    to bottom,
+    #9fd1ff 0%,
+    #9dc9f2 50%,
+    #97bde0 50%,
+    #9dc9f2 100%);
+}
+
+combobox button:active,
+combobox button:checked,
+combobox button.combo:active,
+combobox button.combo:checked {
+  border-image: url("img/redstar/button-active-frame.svg") 3 / 3px repeat;
+  background-color: #d5d2cd;
+  background-image: linear-gradient(
+    to bottom,
+    #f7f3ec 0%,
+    #e6e3dd 50%,
+    #d5d2cd 50%,
+    #e6e3dd 100%);
+}
+
+combobox button:disabled,
+combobox button.combo:disabled {
+  color: #8d8984;
+  border-image: url("img/redstar/button-insensitive-frame.svg") 3 / 3px repeat;
+  background-color: #ede9e3;
+  background-image: linear-gradient(
+    to bottom,
+    #f9f5ef 0%,
+    #f1ede7 50%,
+    #e7e3de 50%,
+    #f1ede7 100%);
+  text-shadow: none;
+}
+
+spinbutton button,
+spinbutton entry button {
+  min-width: 16px;
+  min-height: 11px;
+  padding: 0;
+  border: 1px solid #aaa49c;
+  border-radius: 2px;
+  background-color: #f5f0e9;
+  background-image: linear-gradient(
+    to bottom,
+    #fffdfa 0%,
+    #f0ebe4 50%,
+    #e3ded7 50%,
+    #f4efe8 100%);
+  box-shadow: none;
+}
+
+spinbutton button:hover,
+spinbutton entry button:hover {
+  border-color: #719cbe;
+  background-color: #d8eafa;
+  background-image: linear-gradient(
+    to bottom,
+    #f9feff 0%,
+    #dbeafa 50%,
+    #c4dcef 50%,
+    #e7f2fc 100%);
+}
+
+spinbutton button:active,
+spinbutton entry button:active {
+  background-color: #d5d2cd;
+  background-image: linear-gradient(
+    to bottom,
+    #ebe6df 0%,
+    #d8d4cd 50%,
+    #c7c2ba 50%,
+    #ddd8d1 100%);
+}
+
+/***********************************
+ * Views, selections and calendars *
+ ***********************************/
+
+.view,
+treeview.view,
+iconview,
+list,
+calendar {
+  color: #000000;
+  background-color: #ffffff;
+  text-shadow: none;
+}
+
+treeview.view:hover,
+iconview:hover,
+list row:hover {
+  background-color: #f6f1eb;
+}
+
+treeview.view:selected,
+iconview:selected,
+list row:selected,
+row:selected {
+  color: #ffffff;
+  border-color: #4c84b8;
+  background-color: #5598d7;
+  background-image: linear-gradient(
+    to bottom,
+    #73b5eb 0%,
+    #5da1dc 48%,
+    #5598d7 50%,
+    #4d8fc9 100%);
+  text-shadow: 0 -1px rgba(25, 64, 99, 0.42);
+}
+
+treeview.view.separator {
+  min-height: 1px;
+  color: #d0cbc4;
+}
+
+calendar {
+  padding: 2px;
+  border: 1px solid #a8a29a;
+  border-radius: 2px;
+}
+
+calendar.header,
+calendar.highlight {
+  color: #000000;
+  background-color: #ede9e3;
+  background-image: linear-gradient(to bottom, #fbf8f4, #e2ddd6);
+}
+
+calendar:selected {
+  color: #ffffff;
+  background-color: #5598d7;
+}
+
+/*********
+ * Caja *
+ *********/
+
+.caja-navigation-window toolbar.primary-toolbar {
+  padding: 2px;
+  background-color: #ede9e3;
+  background-image: linear-gradient(
+    to bottom,
+    #fffaf3 0%,
+    #f6f2ec 50%,
+    #ede9e3 50%,
+    #f6f2ec 100%);
+  box-shadow: inset 0 -1px #c2c0bc;
+}
+
+.caja-navigation-window toolbar.primary-toolbar toolbutton,
+.caja-navigation-window toolbar.primary-toolbar button {
+  -gtk-icon-style: regular;
+}
+
+/* Breadcrumb buttons stay flat.  The current location gets the old blue
+ * glossy selected state; this changes appearance only, not button order. */
+.caja-navigation-window .caja-pathbar {
+  border: 0;
+  background-color: transparent;
+  background-image: none;
+}
+
+.caja-navigation-window .caja-pathbar button {
+  min-height: 19px;
+  padding: 1px 5px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  background-color: transparent;
+  background-image: none;
+  box-shadow: none;
+  text-shadow: none;
+}
+
+.caja-navigation-window .caja-pathbar button:hover {
+  border-color: #a9bdd0;
+  background-color: #dceafa;
+  background-image: linear-gradient(to bottom, #f5fbff, #c9e0f3);
+}
+
+.caja-navigation-window .caja-pathbar button:checked {
+  color: #ffffff;
+  border-color: #4c84b8;
+  background-color: #5598d7;
+  background-image: linear-gradient(to bottom, #73b5eb, #4d8fc9);
+  text-shadow: 0 -1px rgba(25, 64, 99, 0.42);
+}
+
+.caja-navigation-window entry.caja-location-entry,
+.caja-navigation-window entry.caja-location-entry:hover,
+.caja-navigation-window entry.caja-location-entry:focus {
+  min-height: 20px;
+  padding: 2px 4px;
+  border: 3px solid transparent;
+  border-image: url("img/redstar/entry-normal-frame.svg") 3 / 3px repeat;
+  border-radius: 3px;
+  background-color: #ffffff;
+  background-image: none;
+  box-shadow: none;
+  text-shadow: none;
+}
+
+.caja-navigation-window entry.caja-location-entry:focus {
+  border-image: url("img/redstar/entry-focus-frame.svg") 3 / 3px repeat;
+}
+
+/* This selector must outrank mate-applications.css, which removes the border
+ * image from the view-mode combo in the navigation toolbar. */
+.caja-navigation-window toolbar.primary-toolbar combobox button.combo,
+.caja-navigation-window toolbar.primary-toolbar combobox button.combo:hover,
+.caja-navigation-window toolbar.primary-toolbar combobox button.combo:active,
+.caja-navigation-window toolbar.primary-toolbar combobox button.combo:checked {
+  min-height: 20px;
+  padding: 1px 5px;
+  border-width: 3px;
+  border-style: solid;
+  border-color: transparent;
+  border-radius: 3px;
+  text-shadow: 0 1px rgba(255, 255, 255, 0.70);
+}
+
+.caja-navigation-window toolbar.primary-toolbar combobox button.combo {
+  border-image: url("img/redstar/button-normal-frame.svg") 3 / 3px repeat;
+  background-color: #f9f4ee;
+  background-image: linear-gradient(
+    to bottom,
+    #fff9f2 0%,
+    #fff9f3 50%,
+    #f9f4ee 50%,
+    #fff9f3 100%);
+}
+
+.caja-navigation-window toolbar.primary-toolbar combobox button.combo:hover {
+  border-image: url("img/redstar/button-hover-frame.svg") 3 / 3px repeat;
+  background-color: #97bde0;
+  background-image: linear-gradient(
+    to bottom,
+    #9fd1ff 0%,
+    #9dc9f2 50%,
+    #97bde0 50%,
+    #9dc9f2 100%);
+}
+
+.caja-navigation-window toolbar.primary-toolbar combobox button.combo:active,
+.caja-navigation-window toolbar.primary-toolbar combobox button.combo:checked {
+  border-image: url("img/redstar/button-active-frame.svg") 3 / 3px repeat;
+  background-color: #d5d2cd;
+  background-image: linear-gradient(
+    to bottom,
+    #f7f3ec 0%,
+    #e6e3dd 50%,
+    #d5d2cd 50%,
+    #e6e3dd 100%);
+}
+
+.caja-navigation-window toolbar.primary-toolbar combobox button.combo:disabled {
+  color: #8d8984;
+  border-image: url("img/redstar/button-insensitive-frame.svg") 3 / 3px repeat;
+  background-color: #ede9e3;
+  background-image: linear-gradient(
+    to bottom,
+    #f9f5ef 0%,
+    #f1ede7 50%,
+    #e7e3de 50%,
+    #f1ede7 100%);
+}
+
+.caja-side-pane,
+.caja-side-pane treeview.view,
+.caja-side-pane viewport.frame,
+.caja-side-pane widget .vertical {
+  color: #000000;
+  background-color: #ede9e3;
+  background-image: none;
+  text-shadow: none;
+}
+
+.caja-side-pane scrolledwindow.frame {
+  margin: 0;
+  border: 0;
+  border-right: 1px solid #aaa49c;
+  border-radius: 0;
+  background-color: #ede9e3;
+}
+
+.caja-side-pane treeview.view {
+  padding: 3px 0;
+}
+
+.caja-side-pane treeview.view:selected,
+.caja-side-pane treeview.view row:selected {
+  color: #ffffff;
+  background-color: #5598d7;
+  background-image: linear-gradient(
+    to bottom,
+    #73b5eb 0%,
+    #5da1dc 48%,
+    #5598d7 50%,
+    #4d8fc9 100%);
+  text-shadow: 0 -1px rgba(25, 64, 99, 0.42);
+}
+
+.caja-side-pane button {
+  border-image: url("img/redstar/button-normal-frame.svg") 3 / 3px repeat;
+  background-color: #f9f4ee;
+  background-image: linear-gradient(
+    to bottom,
+    #fff9f2 0%,
+    #fff9f3 50%,
+    #f9f4ee 50%,
+    #fff9f3 100%);
+}
+
+#statusbar-noborder {
+  min-height: 22px;
+}
+
+/*********
+ * Pluma *
+ *********/
+
+.pluma-window toolbar.primary-toolbar {
+  padding: 2px;
+  background-color: #ede9e3;
+  background-image: linear-gradient(
+    to bottom,
+    #fffaf3 0%,
+    #f6f2ec 50%,
+    #ede9e3 50%,
+    #f6f2ec 100%);
+  box-shadow: inset 0 -1px #c2c0bc;
+}
+
+.pluma-window toolbar.primary-toolbar toolbutton,
+.pluma-window toolbar.primary-toolbar button {
+  -gtk-icon-style: regular;
+}
+
+.pluma-window notebook > header {
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid #a39d95;
+  background-color: #e8e3dc;
+  background-image: linear-gradient(to bottom, #f3efea, #ddd8d1);
+}
+
+.pluma-window notebook > header > tabs > tab,
+.pluma-window notebook > header > tabs > tab:hover,
+.pluma-window notebook > header > tabs > tab:checked {
+  min-height: 18px;
+  padding: 2px 8px;
+  margin: 0;
+  border-width: 3px;
+  border-style: solid;
+  border-color: transparent;
+  border-radius: 3px 3px 0 0;
+  background-clip: border-box;
+}
+
+.pluma-window notebook > header > tabs > tab {
+  border-image: url("img/redstar/notebook-tab-frame.svg") 3 / 3px repeat;
+  background-color: #e2ddd6;
+  background-image: linear-gradient(to bottom, #f3efea 0%, #ded9d2 100%);
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.74);
+}
+
+.pluma-window notebook > header > tabs > tab:hover {
+  border-image: url("img/redstar/notebook-tab-active-frame.svg") 3 / 3px repeat;
+  background-image: linear-gradient(to bottom, #f7fbfe 0%, #d5e6f3 100%);
+}
+
+.pluma-window notebook > header > tabs > tab:checked {
+  border-image: url("img/redstar/notebook-tab-active-frame.svg") 3 / 3px repeat;
+  background-color: #f6f2ed;
+  background-image: linear-gradient(to bottom, #ffffff 0%, #f3efe9 100%);
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.84);
+}
+
+.pluma-window .pluma-view,
+.pluma-window textview,
+.pluma-window textview text {
+  color: #000000;
+  background-color: #ffffff;
+  background-image: none;
+  text-shadow: none;
+}
+
+.pluma-window statusbar button,
+.pluma-window statusbar combobox button.combo {
+  min-height: 19px;
+  padding: 1px 5px;
+  border-image: url("img/redstar/button-normal-frame.svg") 3 / 3px repeat;
+  background-color: #f9f4ee;
+  background-image: linear-gradient(
+    to bottom,
+    #fff9f2 0%,
+    #fff9f3 50%,
+    #f9f4ee 50%,
+    #fff9f3 100%);
+}
+
+/**********************************************
+ * Application toolbar state and icon cleanup *
+ **********************************************/
+
+.caja-navigation-window toolbar.primary-toolbar button,
+.caja-navigation-window toolbar.primary-toolbar toolbutton button,
+.pluma-window toolbar.primary-toolbar button,
+.pluma-window toolbar.primary-toolbar toolbutton button {
+  min-height: 18px;
+  padding: 2px 4px;
+  border: 3px solid transparent;
+  border-image: none;
+  border-radius: 3px;
+  background-color: transparent;
+  background-image: none;
+  background-clip: border-box;
+  box-shadow: none;
+  text-shadow: none;
+}
+
+.caja-navigation-window toolbar.primary-toolbar button:hover,
+.caja-navigation-window toolbar.primary-toolbar toolbutton button:hover,
+.pluma-window toolbar.primary-toolbar button:hover,
+.pluma-window toolbar.primary-toolbar toolbutton button:hover {
+  border-image: url("img/redstar/button-hover-frame.svg") 3 / 3px repeat;
+  background-color: #97bde0;
+  background-image: linear-gradient(
+    to bottom,
+    #9fd1ff 0%,
+    #9dc9f2 50%,
+    #97bde0 50%,
+    #9dc9f2 100%);
+}
+
+.caja-navigation-window toolbar.primary-toolbar button:active,
+.caja-navigation-window toolbar.primary-toolbar button:checked,
+.caja-navigation-window toolbar.primary-toolbar toolbutton button:active,
+.caja-navigation-window toolbar.primary-toolbar toolbutton button:checked,
+.pluma-window toolbar.primary-toolbar button:active,
+.pluma-window toolbar.primary-toolbar button:checked,
+.pluma-window toolbar.primary-toolbar toolbutton button:active,
+.pluma-window toolbar.primary-toolbar toolbutton button:checked {
+  border-image: url("img/redstar/button-active-frame.svg") 3 / 3px repeat;
+  background-color: #d5d2cd;
+  background-image:
+    linear-gradient(to right, rgba(126, 119, 112, 0.58), rgba(126, 119, 112, 0) 3px),
+    linear-gradient(to bottom, rgba(126, 119, 112, 0.58), rgba(126, 119, 112, 0) 3px),
+    linear-gradient(
+      to bottom,
+      #f7f3ec 0%,
+      #e6e3dd 50%,
+      #d5d2cd 50%,
+      #e6e3dd 100%);
+}
+
+.caja-navigation-window toolbar.primary-toolbar button:disabled,
+.caja-navigation-window toolbar.primary-toolbar toolbutton button:disabled,
+.pluma-window toolbar.primary-toolbar button:disabled,
+.pluma-window toolbar.primary-toolbar toolbutton button:disabled {
+  color: #8d8984;
+  border-image: none;
+  background-color: transparent;
+  background-image: none;
+  box-shadow: none;
+  text-shadow: none;
+}
+
+/* The path entry and navigation combo intentionally retain their own frame;
+ * restore those after the frameless toolbar-button reset above. */
+.caja-navigation-window entry.caja-location-entry,
+.caja-navigation-window entry.caja-location-entry:hover,
+.caja-navigation-window entry.caja-location-entry:focus {
+  border-width: 3px;
+  border-style: solid;
+  border-color: transparent;
+}
+
+.caja-navigation-window toolbar.primary-toolbar combobox button.combo,
+.caja-navigation-window toolbar.primary-toolbar combobox button.combo:hover,
+.caja-navigation-window toolbar.primary-toolbar combobox button.combo:active,
+.caja-navigation-window toolbar.primary-toolbar combobox button.combo:checked,
+.caja-navigation-window toolbar.primary-toolbar combobox button.combo:disabled {
+  border-width: 3px;
+  border-style: solid;
+  border-color: transparent;
+}
+
+/***********************************************
+ * 0.3.9 final widget-state and panel geometry *
+ ***********************************************/
+
+/* GtkMenuItem paints its label and accelerator as child nodes.  The legacy
+ * Clearlooks-Phenix sheet gives those children their own darker disabled color,
+ * so setting only the menuitem color does not reproduce fg[INSENSITIVE].
+ * RSS3 derives this from darker(#ede9e3), which is a warm mid grey. */
+menu menuitem:disabled,
+.menu menuitem:disabled,
+.context-menu menuitem:disabled,
+menu menuitem:disabled label,
+.menu menuitem:disabled label,
+.context-menu menuitem:disabled label,
+menu menuitem:disabled accelerator,
+.menu menuitem:disabled accelerator,
+.context-menu menuitem:disabled accelerator,
+menu menuitem:disabled > box > label,
+.menu menuitem:disabled > box > label,
+.context-menu menuitem:disabled > box > label {
+  color: #a6a39f;
+  text-shadow: none;
+}
+
+/* GTK 3 theme sheets imported before redstar-glossy.css still carry the
+ * Clearlooks-Phenix tab focus and checked-state padding/margins.  Those alter
+ * the allocation only while a tab gains focus, making tabs visibly jump. */
+notebook > header.top > tabs > tab,
+notebook > header.top > tabs > tab:hover,
+notebook > header.top > tabs > tab:checked,
+notebook > header.top > tabs > tab:focus,
+notebook > header.top > tabs > tab:checked:focus,
+notebook > header.top > tabs > tab:backdrop,
+notebook > header.top > tabs > tab:backdrop:checked {
+  min-height: 18px;
+  padding: 2px 8px;
+  margin: 0;
+  border-width: 3px;
+  border-style: solid;
+  border-color: transparent;
+  border-radius: 3px 3px 0 0;
+}
+
+/* A tasklist is a transparent layout container in the RSS3 panel.  MATE's
+ * applet sheet can give it a black outline/background, which appears as a
+ * broad horizontal band above the task buttons even when the buttons are
+ * styled correctly.  Reset the container before styling its children. */
+#PanelApplet > wnck-tasklist,
+#PanelApplet wnck-tasklist,
+wnck-tasklist,
+#PanelApplet .wnck-tasklist,
+.wnck-tasklist {
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  outline: none;
+  background-color: transparent;
+  background-image: none;
+  box-shadow: none;
+}
+
+/* Keep the panel window/grid itself borderless.  In particular, do not let
+ * the legacy window.background or PanelToplevel grid outlines survive at the
+ * top edge of the 32 px strip. */
+PanelToplevel,
+PanelToplevel.background,
+PanelToplevel.mate-panel-menu-bar,
+PanelToplevel.mate-panel-menu-bar > grid,
+PanelToplevel.mate-panel-menu-bar MatePanelAppletFrameDBus {
+  outline: none;
+}
+
+#PanelApplet > wnck-tasklist > button,
+#PanelApplet wnck-tasklist button,
+#PanelApplet button#tasklist-button,
+wnck-tasklist > button,
+button#tasklist-button {
+  min-height: 24px;
+  margin: 3px 1px;
+  padding: 0 5px;
+  color: #000000;
+  border: 1px solid #857e71;
+  border-image: none;
+  border-radius: 3px;
+  outline: none;
+  background-color: #e9e3dc;
+  background-image: linear-gradient(
+    to bottom,
+    #f8f3ee 0%,
+    #f2ece6 48%,
+    #e9e3dc 50%,
+    #dfd8d0 100%);
+  background-clip: border-box;
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.72);
+  text-shadow: 0 1px rgba(255, 255, 255, 0.66);
+}
+
+#PanelApplet > wnck-tasklist > button:hover,
+#PanelApplet wnck-tasklist button:hover,
+#PanelApplet button#tasklist-button:hover,
+wnck-tasklist > button:hover,
+button#tasklist-button:hover,
+button#tasklist-button:active:hover,
+button#tasklist-button:checked:hover {
+  border: 1px solid #62809d;
+  border-image: none;
+  border-radius: 3px;
+  background-color: #97bde0;
+  background-image: linear-gradient(
+    to bottom,
+    #a4d2fc 0%,
+    #9dc9f2 48%,
+    #97bde0 50%,
+    #91b8dc 100%);
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.62);
+}
+
+#PanelApplet > wnck-tasklist > button:active,
+#PanelApplet > wnck-tasklist > button:checked,
+#PanelApplet wnck-tasklist button:active,
+#PanelApplet wnck-tasklist button:checked,
+#PanelApplet button#tasklist-button:active,
+#PanelApplet button#tasklist-button:checked,
+wnck-tasklist > button:active,
+wnck-tasklist > button:checked,
+button#tasklist-button:active,
+button#tasklist-button:checked,
+button#tasklist-button.flat:active,
+button#tasklist-button.flat:checked,
+button#tasklist-button.toggle:active,
+button#tasklist-button.toggle:checked {
+  border: 1px solid #817d77;
+  border-image: none;
+  border-radius: 3px;
+  background-color: #d5d2cd;
+  background-image:
+    linear-gradient(to right, rgba(111, 103, 95, 0.48), rgba(111, 103, 95, 0) 3px),
+    linear-gradient(to bottom, rgba(111, 103, 95, 0.55), rgba(111, 103, 95, 0) 3px),
+    linear-gradient(
+      to bottom,
+      #f3eee8 0%,
+      #e6e1da 48%,
+      #d9d4cd 50%,
+      #e1dcd5 100%);
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.48);
+  text-shadow: 0 1px rgba(255, 255, 255, 0.48);
+}
+
+#PanelApplet > wnck-tasklist > button:disabled,
+#PanelApplet wnck-tasklist button:disabled,
+#PanelApplet button#tasklist-button:disabled,
+wnck-tasklist > button:disabled,
+button#tasklist-button:disabled {
+  color: #8d8984;
+  border: 1px solid #b8b2aa;
+  border-image: none;
+  border-radius: 3px;
+  background-color: #ede9e3;
+  background-image: linear-gradient(
+    to bottom,
+    #f9f5ef 0%,
+    #f1ede7 48%,
+    #e7e3de 50%,
+    #eeeae5 100%);
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.30);
+  text-shadow: none;
+}
+
+/* 0.3.9 disabled-menu cascade lock.  GTK 3 labels, accelerators and images are
+ * child nodes; setting only GtkMenuItem does not override the imported
+ * Clearlooks-Phenix child colours.  This also covers a menubar directly inside
+ * MATE Panel, where the menu item is not a descendant of menu/.menu. */
+menu menuitem:disabled,
+menu menuitem:disabled *,
+.menu menuitem:disabled,
+.menu menuitem:disabled *,
+.context-menu menuitem:disabled,
+.context-menu menuitem:disabled *,
+menubar > menuitem:disabled,
+menubar > menuitem:disabled *,
+.mate-panel-menu-bar menubar > menuitem:disabled,
+.mate-panel-menu-bar menubar > menuitem:disabled * {
+  color: #a6a39f;
+  text-shadow: none;
+  -gtk-icon-effect: dim;
+}
+
+/* One geometry for every interactive notebook-tab state.  The imported
+ * Clearlooks sheets used padding-top: 7px and padding: 2px on focus,
+ * which changed the allocation and made tabs jump. */
+notebook > header.top > tabs > tab,
+notebook > header.top > tabs > tab:hover,
+notebook > header.top > tabs > tab:focus,
+notebook > header.top > tabs > tab:hover:focus,
+notebook > header.top > tabs > tab:checked,
+notebook > header.top > tabs > tab:checked:hover,
+notebook > header.top > tabs > tab:checked:focus,
+notebook > header.top > tabs > tab:checked:hover:focus,
+notebook > header.top > tabs > tab:backdrop,
+notebook > header.top > tabs > tab:backdrop:hover,
+notebook > header.top > tabs > tab:backdrop:checked,
+notebook > header.top > tabs > tab:backdrop:checked:hover,
+window.background.mate-terminal > box.vertical > notebook > header.top > tabs > tab,
+window.background.mate-terminal > box.vertical > notebook > header.top > tabs > tab:hover,
+window.background.mate-terminal > box.vertical > notebook > header.top > tabs > tab:focus,
+window.background.mate-terminal > box.vertical > notebook > header.top > tabs > tab:hover:focus,
+window.background.mate-terminal > box.vertical > notebook > header.top > tabs > tab:checked,
+window.background.mate-terminal > box.vertical > notebook > header.top > tabs > tab:checked:hover,
+window.background.mate-terminal > box.vertical > notebook > header.top > tabs > tab:checked:focus,
+window.background.mate-terminal > box.vertical > notebook > header.top > tabs > tab:checked:hover:focus,
+window.background.mate-terminal > box.vertical > notebook > header.top > tabs > tab:backdrop,
+window.background.mate-terminal > box.vertical > notebook > header.top > tabs > tab:backdrop:hover,
+window.background.mate-terminal > box.vertical > notebook > header.top > tabs > tab:backdrop:checked,
+.pluma-window notebook > header > tabs > tab,
+.pluma-window notebook > header > tabs > tab:hover,
+.pluma-window notebook > header > tabs > tab:focus,
+.pluma-window notebook > header > tabs > tab:hover:focus,
+.pluma-window notebook > header > tabs > tab:checked,
+.pluma-window notebook > header > tabs > tab:checked:hover,
+.pluma-window notebook > header > tabs > tab:checked:focus,
+.pluma-window notebook > header > tabs > tab:checked:hover:focus,
+.pluma-window notebook > header > tabs > tab:backdrop,
+.pluma-window notebook > header > tabs > tab:backdrop:hover,
+.pluma-window notebook > header > tabs > tab:backdrop:checked {
+  min-height: 18px;
+  padding: 2px 8px;
+  margin: 0;
+  border-width: 3px;
+  border-style: solid;
+  border-color: transparent;
+  border-radius: 3px 3px 0 0;
+}
+
+/* Final Clearlooks Glossy task-button geometry.  The 32 px panel is made from
+ * 24 px content + 2 px border + 3 px top and bottom margin.  A single top
+ * inset highlight replaces the old full inner white rectangle that made the
+ * button look like a thin black box floating inside another pale box. */
+#PanelApplet > wnck-tasklist > button,
+#PanelApplet wnck-tasklist button,
+#PanelApplet button#tasklist-button,
+wnck-tasklist > button,
+button#tasklist-button {
+  min-height: 24px;
+  margin: 3px 1px;
+  padding: 0 5px;
+  border: 1px solid #857e71;
+  border-image: none;
+  border-radius: 3px;
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.72);
+}
+
+#PanelApplet > wnck-tasklist > button:hover,
+#PanelApplet wnck-tasklist button:hover,
+#PanelApplet button#tasklist-button:hover,
+wnck-tasklist > button:hover,
+button#tasklist-button:hover,
+button#tasklist-button:active:hover,
+button#tasklist-button:checked:hover {
+  border-radius: 3px;
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.62);
+}
+
+#PanelApplet > wnck-tasklist > button:active,
+#PanelApplet > wnck-tasklist > button:checked,
+#PanelApplet wnck-tasklist button:active,
+#PanelApplet wnck-tasklist button:checked,
+#PanelApplet button#tasklist-button:active,
+#PanelApplet button#tasklist-button:checked,
+wnck-tasklist > button:active,
+wnck-tasklist > button:checked,
+button#tasklist-button:active,
+button#tasklist-button:checked,
+button#tasklist-button.flat:active,
+button#tasklist-button.flat:checked,
+button#tasklist-button.toggle:active,
+button#tasklist-button.toggle:checked {
+  border-radius: 3px;
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.48);
+}
+
+#PanelApplet > wnck-tasklist > button:disabled,
+#PanelApplet wnck-tasklist button:disabled,
+#PanelApplet button#tasklist-button:disabled,
+wnck-tasklist > button:disabled,
+button#tasklist-button:disabled {
+  border-radius: 3px;
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.30);
+}
+
+/* 0.3.10 disabled-menu interaction lock.  GtkMenuItem can still receive the
+ * hover/prelight state from the pointer even when insensitive; the legacy
+ * menu hover rules would otherwise paint a blue rounded item.  RSS3 does not
+ * prelight insensitive menu rows. */
+menu menuitem:disabled,
+menu menuitem:disabled:hover,
+menu menuitem:disabled:active,
+menu menuitem:disabled:checked,
+.menu menuitem:disabled,
+.menu menuitem:disabled:hover,
+.menu menuitem:disabled:active,
+.menu menuitem:disabled:checked,
+.context-menu menuitem:disabled,
+.context-menu menuitem:disabled:hover,
+.context-menu menuitem:disabled:active,
+.context-menu menuitem:disabled:checked,
+menubar > menuitem:disabled,
+menubar > menuitem:disabled:hover,
+menubar > menuitem:disabled:active,
+menubar > menuitem:disabled:checked,
+.mate-panel-menu-bar menubar > menuitem:disabled,
+.mate-panel-menu-bar menubar > menuitem:disabled:hover,
+.mate-panel-menu-bar menubar > menuitem:disabled:active,
+.mate-panel-menu-bar menubar > menuitem:disabled:checked {
+  color: #a6a39f;
+  border-color: transparent;
+  border-image: none;
+  background-color: transparent;
+  background-image: none;
+  box-shadow: none;
+  text-shadow: none;
+}
+
+menu menuitem:disabled *,
+.menu menuitem:disabled *,
+.context-menu menuitem:disabled *,
+menubar > menuitem:disabled *,
+.mate-panel-menu-bar menubar > menuitem:disabled * {
+  color: #a6a39f;
+  background-color: transparent;
+  background-image: none;
+  box-shadow: none;
+  text-shadow: none;
+  -gtk-icon-effect: dim;
+}
+
+/* 0.3.10 toolbar hover/active frame.  GTK 3 does not reliably clip a repeated
+ * border-image to border-radius, so the old nine-slice frame produced square
+ * blue corners in the appearance preview.  Keep the 3 px allocation border
+ * transparent and paint a native rounded 1 px ring with box-shadow instead. */
+toolbar button:hover,
+toolbar toolbutton button:hover,
+toolbar > toolitem > button:hover,
+toolbar > toolitem > toolbutton > button:hover,
+button.flat:hover,
+button.image-button.flat:hover,
+button.text-button.flat:hover {
+  min-height: 18px;
+  padding: 4px 6px;
+  border: 1px solid #62809d;
+  border-image: none;
+  border-radius: 3px;
+  background-color: #97bde0;
+  background-image: linear-gradient(
+    to bottom,
+    #9fd1ff 0%,
+    #9dc9f2 50%,
+    #97bde0 50%,
+    #9dc9f2 100%);
+  background-clip: border-box;
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.62);
+  text-shadow: none;
+}
+
+toolbar button:active,
+toolbar button:checked,
+toolbar toolbutton button:active,
+toolbar toolbutton button:checked,
+toolbar > toolitem > button:active,
+toolbar > toolitem > button:checked,
+button.flat:active,
+button.flat:checked,
+button.image-button.flat:active,
+button.image-button.flat:checked,
+button.text-button.flat:active,
+button.text-button.flat:checked {
+  min-height: 18px;
+  padding: 4px 6px;
+  border: 1px solid #858481;
+  border-image: none;
+  border-radius: 3px;
+  background-color: #d5d2cd;
+  background-image:
+    linear-gradient(to right, rgba(126, 119, 112, 0.58), rgba(126, 119, 112, 0) 3px),
+    linear-gradient(to bottom, rgba(126, 119, 112, 0.58), rgba(126, 119, 112, 0) 3px),
+    linear-gradient(
+      to bottom,
+      #f7f3ec 0%,
+      #e6e3dd 50%,
+      #d5d2cd 50%,
+      #e6e3dd 100%);
+  background-clip: border-box;
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.52);
+  text-shadow: none;
+}
+
+/* 0.3.10 tasklist states: only hover and the active/checked window draw a
+ * frame.  An ordinary background window is a flat transparent task item. */
+#PanelApplet > wnck-tasklist > button,
+#PanelApplet wnck-tasklist button,
+#PanelApplet button#tasklist-button,
+wnck-tasklist > button,
+button#tasklist-button {
+  min-height: 24px;
+  margin: 3px 1px;
+  padding: 0 5px;
+  color: #000000;
+  border: 1px solid transparent;
+  border-image: none;
+  border-radius: 3px;
+  background-color: transparent;
+  background-image: none;
+  box-shadow: none;
+  text-shadow: 0 1px rgba(255, 255, 255, 0.60);
+}
+
+#PanelApplet > wnck-tasklist > button:hover,
+#PanelApplet wnck-tasklist button:hover,
+#PanelApplet button#tasklist-button:hover,
+wnck-tasklist > button:hover,
+button#tasklist-button:hover {
+  border-color: #62809d;
+  border-image: none;
+  border-radius: 3px;
+  background-color: #97bde0;
+  background-image: linear-gradient(
+    to bottom,
+    #a4d2fc 0%,
+    #9dc9f2 48%,
+    #97bde0 50%,
+    #91b8dc 100%);
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.62);
+  text-shadow: none;
+}
+
+#PanelApplet > wnck-tasklist > button:active,
+#PanelApplet > wnck-tasklist > button:checked,
+#PanelApplet > wnck-tasklist > button:active:hover,
+#PanelApplet > wnck-tasklist > button:checked:hover,
+#PanelApplet wnck-tasklist button:active,
+#PanelApplet wnck-tasklist button:checked,
+#PanelApplet wnck-tasklist button:active:hover,
+#PanelApplet wnck-tasklist button:checked:hover,
+#PanelApplet button#tasklist-button:active,
+#PanelApplet button#tasklist-button:checked,
+#PanelApplet button#tasklist-button:active:hover,
+#PanelApplet button#tasklist-button:checked:hover,
+wnck-tasklist > button:active,
+wnck-tasklist > button:checked,
+wnck-tasklist > button:active:hover,
+wnck-tasklist > button:checked:hover,
+button#tasklist-button:active,
+button#tasklist-button:checked,
+button#tasklist-button:active:hover,
+button#tasklist-button:checked:hover,
+button#tasklist-button.flat:active,
+button#tasklist-button.flat:checked,
+button#tasklist-button.flat:active:hover,
+button#tasklist-button.flat:checked:hover,
+button#tasklist-button.toggle:active,
+button#tasklist-button.toggle:checked,
+button#tasklist-button.toggle:active:hover,
+button#tasklist-button.toggle:checked:hover {
+  border-color: #857e71;
+  border-image: none;
+  border-radius: 3px;
+  background-color: #e9e3dc;
+  background-image: linear-gradient(
+    to bottom,
+    #f8f3ee 0%,
+    #f2ece6 48%,
+    #e9e3dc 50%,
+    #dfd8d0 100%);
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.72);
+  text-shadow: 0 1px rgba(255, 255, 255, 0.66);
+}
+
+#PanelApplet > wnck-tasklist > button:disabled,
+#PanelApplet wnck-tasklist button:disabled,
+#PanelApplet button#tasklist-button:disabled,
+wnck-tasklist > button:disabled,
+button#tasklist-button:disabled {
+  color: #8d8984;
+  border-color: transparent;
+  border-image: none;
+  border-radius: 3px;
+  background-color: transparent;
+  background-image: none;
+  box-shadow: none;
+  text-shadow: none;
+}
+
+/* 0.3.12 scrollbar pass, ported directly from the RSS3 Glossy engine.
+ * GtkRange: slider-width=15, stepper-size=15 and xthickness=2 produce a 19 px
+ * scrollbar.  Stepper colors are bg[state] shaded by 1.055 / 1.01 / 0.98 /
+ * 0.90 at 0 / 30 / 70 / 100 percent.  The arrow is the filled 11x11 Cairo path
+ * emitted by clearlooks_draw_normal_arrow() with arrow_height=6.5.
+ *
+ * GTK 3 allocates an insensitive internal stepper four pixels wider than an
+ * active one.  That changed the scrollbar width at the range limits.  The
+ * native steppers are therefore hidden and replaced by fixed 19x19 images
+ * generated from the same engine paint order. */
+scrollbar {
+  -GtkScrollbar-has-backward-stepper: false;
+  -GtkScrollbar-has-forward-stepper: false;
+  min-width: 19px;
+  min-height: 19px;
+  background-color: transparent;
+  background-repeat: no-repeat;
+  border: 0;
+  box-shadow: none;
+}
+
+scrollbar.vertical {
+  min-width: 19px;
+  background-image:
+    url("img/redstar/scrollbar-step-up.svg"),
+    url("img/redstar/scrollbar-step-down.svg");
+  background-position: top center, bottom center;
+  background-size: 19px 19px;
+}
+
+scrollbar.horizontal {
+  min-height: 19px;
+  background-image:
+    url("img/redstar/scrollbar-step-left.svg"),
+    url("img/redstar/scrollbar-step-right.svg");
+  background-position: left center, right center;
+  background-size: 19px 19px;
+}
+
+scrollbar trough {
+  border: 1px solid #9e9c99;
+  border-radius: 3px;
+  background-color: #d4d1cc;
+  background-image: linear-gradient(
+    to right,
+    #c9c7c2 0,
+    #c9c7c2 2px,
+    #d4d1cc 4px,
+    #d4d1cc 100%);
+  box-shadow: none;
+}
+
+scrollbar.horizontal trough {
+  background-image: linear-gradient(
+    to bottom,
+    #c9c7c2 0,
+    #c9c7c2 2px,
+    #d4d1cc 4px,
+    #d4d1cc 100%);
+}
+
+scrollbar.vertical trough {
+  margin: 19px 0;
+}
+
+scrollbar.horizontal trough {
+  margin: 0 19px;
+}
+
+scrolledwindow junction {
+  background-color: #d4d1cc;
+  background-image: none;
+}
+
+scrollbar button {
+  min-width: 17px;
+  min-height: 17px;
+  padding: 0;
+  color: #000000;
+  border: 1px solid #7a7977;
+  border-image: none;
+  border-radius: 0;
+  background-color: #ede9e3;
+  background-image: linear-gradient(
+    to bottom,
+    #faf6ef 0%,
+    #efebe5 30%,
+    #e8e4df 70%,
+    #d5d2cd 100%);
+  box-shadow:
+    inset 0 1px rgba(255, 255, 255, 0.60),
+    inset 1px 0 rgba(255, 255, 255, 0.60);
+  -gtk-icon-effect: none;
+}
+
+scrollbar.vertical button {
+  min-width: 17px;
+  min-height: 17px;
+  background-image: linear-gradient(
+    to right,
+    #faf6ef 0%,
+    #efebe5 30%,
+    #e8e4df 70%,
+    #d5d2cd 100%);
+}
+
+scrollbar.horizontal button {
+  min-width: 17px;
+  min-height: 17px;
+}
+
+scrollbar.vertical button.up {
+  border-radius: 3px 3px 0 0;
+  -gtk-icon-source: url("img/redstar/scrollbar-arrow-up.svg");
+}
+
+scrollbar.vertical button.down {
+  border-radius: 0 0 3px 3px;
+  -gtk-icon-source: url("img/redstar/scrollbar-arrow-down.svg");
+}
+
+scrollbar.horizontal button.up {
+  border-radius: 3px 0 0 3px;
+  -gtk-icon-source: url("img/redstar/scrollbar-arrow-left.svg");
+}
+
+scrollbar.horizontal button.down {
+  border-radius: 0 3px 3px 0;
+  -gtk-icon-source: url("img/redstar/scrollbar-arrow-right.svg");
+}
+
+scrollbar button:hover {
+  background-color: #f2eee7;
+  background-image: linear-gradient(
+    to bottom,
+    #fffbf3 0%,
+    #f4f0e9 30%,
+    #ede9e3 70%,
+    #dad7d1 100%);
+}
+
+scrollbar.vertical button:hover {
+  background-image: linear-gradient(
+    to right,
+    #fffbf3 0%,
+    #f4f0e9 30%,
+    #ede9e3 70%,
+    #dad7d1 100%);
+}
+
+scrollbar button:active,
+scrollbar button:checked {
+  background-color: #d5d2cd;
+  background-image: linear-gradient(
+    to bottom,
+    #e1ddd8 0%,
+    #d7d4cf 30%,
+    #d1cec9 70%,
+    #c0bdb9 100%);
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.36);
+}
+
+scrollbar.vertical button:active,
+scrollbar.vertical button:checked {
+  background-image: linear-gradient(
+    to right,
+    #e1ddd8 0%,
+    #d7d4cf 30%,
+    #d1cec9 70%,
+    #c0bdb9 100%);
+}
+
+scrollbar button:disabled {
+  min-width: 17px;
+  min-height: 17px;
+  padding: 0;
+  color: #a6a39f;
+  border: 1px solid #7a7977;
+  border-style: solid;
+  background-color: #ede9e3;
+  background-image: linear-gradient(
+    to bottom,
+    #faf6ef 0%,
+    #efebe5 30%,
+    #e8e4df 70%,
+    #d5d2cd 100%);
+  box-shadow:
+    inset 0 1px rgba(255, 255, 255, 0.60),
+    inset 1px 0 rgba(255, 255, 255, 0.60);
+  background-clip: border-box;
+  -gtk-icon-effect: dim;
+}
+
+scrollbar.vertical button:disabled {
+  min-width: 17px;
+  min-height: 17px;
+  background-image: linear-gradient(
+    to right,
+    #faf6ef 0%,
+    #efebe5 30%,
+    #e8e4df 70%,
+    #d5d2cd 100%);
+}
+
+scrollbar.horizontal button:disabled {
+  min-width: 17px;
+  min-height: 17px;
+}
+
+scrollbar slider {
+  min-width: 15px;
+  min-height: 15px;
+  margin: 2px;
+  border: 0;
+  border-radius: 0;
+  background-color: transparent;
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: 100% 100%;
+  box-shadow: none;
+}
+
+scrollbar.vertical slider {
+  min-width: 15px;
+  min-height: 30px;
+  background-image: url("img/redstar/scrollbar-slider-vertical.svg");
+}
+
+scrollbar.horizontal slider {
+  min-width: 30px;
+  min-height: 15px;
+  background-image: url("img/redstar/scrollbar-slider-horizontal.svg");
+}
+
+scrollbar.vertical slider:hover {
+  background-image: url("img/redstar/scrollbar-slider-vertical-hover.svg");
+}
+
+scrollbar.horizontal slider:hover {
+  background-image: url("img/redstar/scrollbar-slider-horizontal-hover.svg");
+}
+
+
+/* 0.3.16 exact Glossy scrollbar pass.
+ * The RSS3 engine selects clearlooks_glossy_draw_scrollbar_stepper() and
+ * clearlooks_glossy_draw_scrollbar_slider(), not the Classic variants used by
+ * 0.3.15.  The correction lives at the end of the cascade so no older scrollbar
+ * rule can restore the Classic beige ramp or square/round mismatch.
+ *
+ * Trough is clearlooks_draw_scrollbar_trough():
+ *   fill   = shade(BG, 0.896)
+ *   shadow = shade(fill, 0.95) over the first two interior pixels
+ *   border = shade(BG, 0.665)
+ * radius is 3.0, and the source only rounds when radius > 3.0, so the scrollbar
+ * trough itself is square. */
+scrollbar > contents {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background-color: transparent;
+}
+
+scrollbar trough {
+  margin: 0;
+  padding: 0;
+  border: 1px solid #9e9c99;
+  border-radius: 0;
+  background-color: #d4d1cc;
+  background-image: linear-gradient(
+    to right,
+    #c9c7c2 0,
+    #c9c7c2 2px,
+    #d4d1cc 4px,
+    #d4d1cc 100%);
+  background-clip: padding-box;
+  box-shadow: none;
+}
+
+scrollbar.horizontal trough {
+  background-image: linear-gradient(
+    to bottom,
+    #c9c7c2 0,
+    #c9c7c2 2px,
+    #d4d1cc 4px,
+    #d4d1cc 100%);
+}
+
+scrollbar.vertical trough {
+  min-width: 17px;
+  min-height: 0;
+  margin: 19px 0;
+  padding: 0;
+  border-width: 1px;
+}
+
+scrollbar.horizontal trough {
+  min-width: 0;
+  min-height: 17px;
+  margin: 0 19px;
+  padding: 0;
+  border-width: 1px;
+}
+
+scrollbar slider {
+  min-width: 15px;
+  min-height: 15px;
+  margin: 2px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background-color: transparent;
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: 100% 100%;
+  box-shadow: none;
+}
+
+scrollbar.vertical slider {
+  min-width: 15px;
+  min-height: 30px;
+  background-image: url("img/redstar/scrollbar-slider-vertical.svg");
+}
+
+scrollbar.horizontal slider {
+  min-width: 30px;
+  min-height: 15px;
+  background-image: url("img/redstar/scrollbar-slider-horizontal.svg");
+}
+
+scrollbar.vertical slider:hover {
+  background-image: url("img/redstar/scrollbar-slider-vertical-hover.svg");
+}
+
+scrollbar.horizontal slider:hover {
+  background-image: url("img/redstar/scrollbar-slider-horizontal-hover.svg");
+}
+
+/* 0.3.18 final override: native steppers + exact glossy surfaces. */
+scrollbar {
+  -GtkScrollbar-has-backward-stepper: true;
+  -GtkScrollbar-has-forward-stepper: true;
+  min-width: 19px;
+  min-height: 19px;
+  background-image: none;
+  background-color: transparent;
+  border: 0;
+  box-shadow: none;
+}
+scrollbar.vertical {
+  min-width: 19px;
+  background-image: none;
+}
+scrollbar.horizontal {
+  min-height: 19px;
+  background-image: none;
+}
+scrollbar trough {
+  margin: 0;
+  padding: 0;
+  border: 1px solid #9e9c99;
+  border-radius: 0;
+  background-color: #d4d1cc;
+  background-clip: padding-box;
+  background-origin: border-box;
+  box-shadow: none;
+}
+scrollbar.vertical trough {
+  min-width: 17px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border-width: 1px;
+  background-image: linear-gradient(to right, #c9c7c2 0, #d4d1cc 2px, #d4d1cc 100%);
+}
+scrollbar.horizontal trough {
+  min-width: 0;
+  min-height: 17px;
+  margin: 0;
+  padding: 0;
+  border-width: 1px;
+  background-image: linear-gradient(to bottom, #c9c7c2 0, #d4d1cc 2px, #d4d1cc 100%);
+}
+scrollbar.vertical button,
+scrollbar.vertical .button {
+  min-width: 11px;
+  min-height: 11px;
+  padding: 3px;
+  margin: 0;
+  border: 1px solid #858381;
+  background-color: #ede9e3;
+  background-image: linear-gradient(to right, #fffaf3 0%, #fffaf3 50%, #ede9e3 50%, #fffaf3 100%);
+  box-shadow: none;
+  -gtk-icon-effect: none;
+}
+scrollbar.horizontal button,
+scrollbar.horizontal .button {
+  min-width: 11px;
+  min-height: 11px;
+  padding: 3px;
+  margin: 0;
+  border: 1px solid #858381;
+  background-color: #ede9e3;
+  background-image: linear-gradient(to bottom, #fffaf3 0%, #fffaf3 50%, #ede9e3 50%, #fffaf3 100%);
+  box-shadow: none;
+  -gtk-icon-effect: none;
+}
+scrollbar.vertical button.up,
+scrollbar.vertical .button.up {
+  border-radius: 3px 3px 0 0;
+  -gtk-icon-source: url("img/redstar/scrollbar-arrow-up.svg");
+}
+scrollbar.vertical button.down,
+scrollbar.vertical .button.down {
+  border-radius: 0 0 3px 3px;
+  -gtk-icon-source: url("img/redstar/scrollbar-arrow-down.svg");
+}
+scrollbar.horizontal button.up,
+scrollbar.horizontal .button.up {
+  border-radius: 3px 0 0 3px;
+  -gtk-icon-source: url("img/redstar/scrollbar-arrow-left.svg");
+}
+scrollbar.horizontal button.down,
+scrollbar.horizontal .button.down {
+  border-radius: 0 3px 3px 0;
+  -gtk-icon-source: url("img/redstar/scrollbar-arrow-right.svg");
+}
+scrollbar.vertical button:hover,
+scrollbar.vertical .button:hover {
+  border-color: #55718c;
+  background-color: #f2eee7;
+  background-image: linear-gradient(to right, #fffaf2 0%, #fffaf2 50%, #f2eee7 50%, #fffaf2 100%);
+}
+scrollbar.horizontal button:hover,
+scrollbar.horizontal .button:hover {
+  border-color: #55718c;
+  background-color: #f2eee7;
+  background-image: linear-gradient(to bottom, #fffaf2 0%, #fffaf2 50%, #f2eee7 50%, #fffaf2 100%);
+}
+scrollbar.vertical button:active,
+scrollbar.vertical .button:active,
+scrollbar.vertical button:checked,
+scrollbar.vertical .button:checked {
+  border-color: #807f7d;
+  background-color: #d5d2cd;
+  background-image: linear-gradient(to right, #f7f3ec 0%, #e6e3dd 50%, #d5d2cd 50%, #e6e3dd 100%);
+}
+scrollbar.horizontal button:active,
+scrollbar.horizontal .button:active,
+scrollbar.horizontal button:checked,
+scrollbar.horizontal .button:checked {
+  border-color: #807f7d;
+  background-color: #d5d2cd;
+  background-image: linear-gradient(to bottom, #f7f3ec 0%, #e6e3dd 50%, #d5d2cd 50%, #e6e3dd 100%);
+}
+scrollbar.vertical button:disabled,
+scrollbar.vertical .button:disabled,
+scrollbar.vertical button:backdrop:disabled,
+scrollbar.vertical .button:backdrop:disabled {
+  min-width: 11px;
+  min-height: 11px;
+  padding: 3px;
+  margin: 0;
+  border: 1px solid #858381;
+  background-color: #ede9e3;
+  background-image: linear-gradient(to right, #fffaf3 0%, #fffaf3 50%, #ede9e3 50%, #fffaf3 100%);
+  box-shadow: none;
+  -gtk-icon-effect: none;
+}
+scrollbar.horizontal button:disabled,
+scrollbar.horizontal .button:disabled,
+scrollbar.horizontal button:backdrop:disabled,
+scrollbar.horizontal .button:backdrop:disabled {
+  min-width: 11px;
+  min-height: 11px;
+  padding: 3px;
+  margin: 0;
+  border: 1px solid #858381;
+  background-color: #ede9e3;
+  background-image: linear-gradient(to bottom, #fffaf3 0%, #fffaf3 50%, #ede9e3 50%, #fffaf3 100%);
+  box-shadow: none;
+  -gtk-icon-effect: none;
+}
+scrollbar.vertical button.up:disabled,
+scrollbar.vertical .button.up:disabled,
+scrollbar.vertical button.up:backdrop:disabled,
+scrollbar.vertical .button.up:backdrop:disabled {
+  -gtk-icon-source: url("img/redstar/scrollbar-arrow-up-disabled.svg");
+}
+scrollbar.vertical button.down:disabled,
+scrollbar.vertical .button.down:disabled,
+scrollbar.vertical button.down:backdrop:disabled,
+scrollbar.vertical .button.down:backdrop:disabled {
+  -gtk-icon-source: url("img/redstar/scrollbar-arrow-down-disabled.svg");
+}
+scrollbar.horizontal button.up:disabled,
+scrollbar.horizontal .button.up:disabled,
+scrollbar.horizontal button.up:backdrop:disabled,
+scrollbar.horizontal .button.up:backdrop:disabled {
+  -gtk-icon-source: url("img/redstar/scrollbar-arrow-left-disabled.svg");
+}
+scrollbar.horizontal button.down:disabled,
+scrollbar.horizontal .button.down:disabled,
+scrollbar.horizontal button.down:backdrop:disabled,
+scrollbar.horizontal .button.down:backdrop:disabled {
+  -gtk-icon-source: url("img/redstar/scrollbar-arrow-right-disabled.svg");
+}
+
+/* 0.3.19 slider edge pass.
+ * GTK 3 applies `margin: 2px` on every side of a range slider.  That is useful
+ * for the 15 px slider inside the 19 px trough, but it also opens a gap between
+ * the slider and the native stepper at the two range limits.  RSS3 does not
+ * have those end gaps.
+ *
+ * The old 32 px SVG also had its 1 px end border scaled together with the
+ * slider width.  A long thumb therefore showed a several-pixel dark cap.  The
+ * gradients below are the same clearlooks_glossy_draw_scrollbar_slider()
+ * colours, while the two inset rings draw the source's fixed 1 px border and
+ * 0.5-alpha highlight without scaling them along the slider length. */
+scrollbar.vertical slider {
+  margin-top: 0;
+  margin-bottom: 0;
+  border: 0;
+  background-color: #529ce2;
+  background-image: linear-gradient(
+    to right,
+    #43a3ff 0%,
+    #4ca2f4 50%,
+    #529ce2 50%,
+    #4ca2f4 100%);
+  box-shadow:
+    inset 0 0 0 1px #617e99,
+    inset 0 0 0 2px rgba(52, 156, 255, 0.50);
+}
+
+scrollbar.horizontal slider {
+  margin-left: 0;
+  margin-right: 0;
+  border: 0;
+  background-color: #529ce2;
+  background-image: linear-gradient(
+    to bottom,
+    #43a3ff 0%,
+    #4ca2f4 50%,
+    #529ce2 50%,
+    #4ca2f4 100%);
+  box-shadow:
+    inset 0 0 0 1px #617e99,
+    inset 0 0 0 2px rgba(52, 156, 255, 0.50);
+}
+
+scrollbar.vertical slider:hover {
+  background-color: #4aa4f9;
+  background-image: linear-gradient(
+    to right,
+    #2f9aff 0%,
+    #3da1ff 50%,
+    #4aa4f9 50%,
+    #3da1ff 100%);
+  box-shadow:
+    inset 0 0 0 1px #5e81a3,
+    inset 0 0 0 2px rgba(31, 146, 255, 0.50);
+}
+
+scrollbar.horizontal slider:hover {
+  background-color: #4aa4f9;
+  background-image: linear-gradient(
+    to bottom,
+    #2f9aff 0%,
+    #3da1ff 50%,
+    #4aa4f9 50%,
+    #3da1ff 100%);
+  box-shadow:
+    inset 0 0 0 1px #5e81a3,
+    inset 0 0 0 2px rgba(31, 146, 255, 0.50);
+}
+
+/* 0.3.20 full-width slider.
+ * The trough has a 17 px content box.  The 0.3.19 thumb was still 15 px wide
+ * and retained its 2 px perpendicular margin, which showed a beige slit along
+ * the side of the blue thumb.  Match the trough content box exactly and clear
+ * all four margins so the thumb touches both trough edges. */
+scrollbar.vertical slider {
+  min-width: 17px;
+  min-height: 30px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background-color: #529ce2;
+  background-image: linear-gradient(
+    to right,
+    #43a3ff 0%,
+    #4ca2f4 50%,
+    #529ce2 50%,
+    #4ca2f4 100%);
+  box-shadow:
+    inset 0 0 0 1px #617e99,
+    inset 0 0 0 2px rgba(52, 156, 255, 0.50);
+}
+
+scrollbar.horizontal slider {
+  min-width: 30px;
+  min-height: 17px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background-color: #529ce2;
+  background-image: linear-gradient(
+    to bottom,
+    #43a3ff 0%,
+    #4ca2f4 50%,
+    #529ce2 50%,
+    #4ca2f4 100%);
+  box-shadow:
+    inset 0 0 0 1px #617e99,
+    inset 0 0 0 2px rgba(52, 156, 255, 0.50);
+}
+
+scrollbar.vertical slider:hover {
+  background-color: #4aa4f9;
+  background-image: linear-gradient(
+    to right,
+    #2f9aff 0%,
+    #3da1ff 50%,
+    #4aa4f9 50%,
+    #3da1ff 100%);
+  box-shadow:
+    inset 0 0 0 1px #5e81a3,
+    inset 0 0 0 2px rgba(31, 146, 255, 0.50);
+}
+
+scrollbar.horizontal slider:hover {
+  background-color: #4aa4f9;
+  background-image: linear-gradient(
+    to bottom,
+    #2f9aff 0%,
+    #3da1ff 50%,
+    #4aa4f9 50%,
+    #3da1ff 100%);
+  box-shadow:
+    inset 0 0 0 1px #5e81a3,
+    inset 0 0 0 2px rgba(31, 146, 255, 0.50);
+}
+
+/* 0.3.21 Caja insensitive toolbar icons.
+ * GTK 2's stock-icon renderer produced the pale, colourless ghost seen in
+ * the RSS3 reference screenshot.  GTK 3's :disabled state has no equivalent
+ * automatic desaturation, and this GTK 3.24 build does not implement the
+ * GTK 4 -gtk-icon-filter property.  Blending the icon heavily into the light
+ * toolbar is the closest portable GTK 3 equivalent; labels retain the normal
+ * insensitive foreground. */
+window.background.caja-window toolbar.primary-toolbar button:disabled image,
+window.background.caja-window toolbar.primary-toolbar toolbutton button:disabled image,
+window.background.caja-window toolbar.primary-toolbar toolbutton:disabled image,
+.caja-window toolbar.primary-toolbar button:disabled image,
+.caja-window toolbar.primary-toolbar toolbutton button:disabled image,
+.caja-window toolbar.primary-toolbar toolbutton:disabled image,
+toolbar.primary-toolbar button:disabled image,
+toolbar.primary-toolbar toolbutton button:disabled image,
+toolbar.primary-toolbar toolbutton:disabled image,
+toolbar.primary-toolbar button:disabled > image,
+toolbar.primary-toolbar toolbutton > button:disabled > image {
+  -gtk-icon-effect: dim;
+  opacity: 0.30;
+}
+
+/* 0.3.22 active-window task button: direct port of Clearlooks Glossy.
+ * The 0.3.21 rule used a broad dark-to-light gradient, which looked like a
+ * generic sunken well.  The RSS3 engine instead keeps bg[ACTIVE] =
+ * shade(0.9, bg) and its normal four-stop glossy fill, then overlays a 3 px
+ * top/left pressed shadow and 1 px bottom/right inset highlight. */
+#PanelApplet > wnck-tasklist > button:active,
+#PanelApplet > wnck-tasklist > button:checked,
+#PanelApplet > wnck-tasklist > button:active:hover,
+#PanelApplet > wnck-tasklist > button:checked:hover,
+#PanelApplet > wnck-tasklist > button:active:focus,
+#PanelApplet > wnck-tasklist > button:checked:focus,
+#PanelApplet > wnck-tasklist > button:active:backdrop,
+#PanelApplet > wnck-tasklist > button:checked:backdrop,
+#PanelApplet wnck-tasklist button:active,
+#PanelApplet wnck-tasklist button:checked,
+#PanelApplet wnck-tasklist button:active:hover,
+#PanelApplet wnck-tasklist button:checked:hover,
+#PanelApplet wnck-tasklist button:active:focus,
+#PanelApplet wnck-tasklist button:checked:focus,
+#PanelApplet wnck-tasklist button:active:backdrop,
+#PanelApplet wnck-tasklist button:checked:backdrop,
+#PanelApplet button#tasklist-button:active,
+#PanelApplet button#tasklist-button:checked,
+#PanelApplet button#tasklist-button:active:hover,
+#PanelApplet button#tasklist-button:checked:hover,
+#PanelApplet button#tasklist-button:active:focus,
+#PanelApplet button#tasklist-button:checked:focus,
+#PanelApplet button#tasklist-button:active:backdrop,
+#PanelApplet button#tasklist-button:checked:backdrop,
+wnck-tasklist > button:active,
+wnck-tasklist > button:checked,
+wnck-tasklist > button:active:hover,
+wnck-tasklist > button:checked:hover,
+wnck-tasklist > button:active:focus,
+wnck-tasklist > button:checked:focus,
+wnck-tasklist > button:active:backdrop,
+wnck-tasklist > button:checked:backdrop,
+button#tasklist-button:active,
+button#tasklist-button:checked,
+button#tasklist-button:active:hover,
+button#tasklist-button:checked:hover,
+button#tasklist-button:active:focus,
+button#tasklist-button:checked:focus,
+button#tasklist-button:active:backdrop,
+button#tasklist-button:checked:backdrop,
+button#tasklist-button.active,
+button#tasklist-button.toggle.active,
+button#tasklist-button.flat:active,
+button#tasklist-button.flat:checked,
+button#tasklist-button.flat:active:hover,
+button#tasklist-button.flat:checked:hover,
+button#tasklist-button.toggle:active,
+button#tasklist-button.toggle:checked,
+button#tasklist-button.toggle:active:hover,
+button#tasklist-button.toggle:checked:hover {
+  color: #000000;
+  border: 1px solid #817d77;
+  border-image: none;
+  border-radius: 3px;
+  outline: none;
+  background-color: #d5d2cd;
+  background-image:
+    linear-gradient(to right,
+      rgba(196, 193, 189, 0.58),
+      rgba(196, 193, 189, 0) 3px),
+    linear-gradient(to bottom,
+      rgba(196, 193, 189, 0.58),
+      rgba(196, 193, 189, 0) 3px),
+    linear-gradient(
+      to bottom,
+      #f7f3ee 0%,
+      #e6e3de 48%,
+      #d5d2cd 50%,
+      #e6e3de 100%);
+  box-shadow:
+    inset 0 -1px rgba(254, 249, 243, 0.82),
+    inset -1px 0 rgba(254, 249, 243, 0.70);
+  text-shadow: none;
+}

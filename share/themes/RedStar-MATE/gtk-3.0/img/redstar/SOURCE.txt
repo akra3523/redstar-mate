@@ -1,0 +1,11 @@
+Generated from Clearlooks GTK 2 clearlooks_draw_glossy.c.
+Frame SVGs are transparent-centre strokes; GTK 3 CSS paints fills.
+panel-rs-back.png is an unmodified 6x32 strip from gnome-panel-rss3.
+Key source colors:
+  background=#ede9e3
+  button=#f9f4ee
+  button_hover=#97bde0
+  button_active=#d5d2cd
+  selection=#5598d7
+  menu=#fffaf3
+  menu_hover=#529ce2
