@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.3.23 - 2026-12-06
+
+- Added two independent panel profiles: a 24 px profile for the original MATE
+  top/bottom panel layout and a 32 px profile for the RedStar Server bottom
+  panel.
+- Added `redstar-mate-panel-profile` to switch profiles. Before each switch,
+  the current `/org/mate/panel/` dconf tree is saved to a profile-specific INI
+  file, so customizations in the 24 px and 32 px layouts do not overwrite each
+  other.
+- Added `redstar-mate-user-24.css`, which imports the common RedStar user sheet
+  and changes only the task-button box model to fit a 24 px panel.
+- Added a bundled 24 px default MATE panel layout and updated the installer,
+  uninstaller, and documentation for the new profile command.
+
 ## 0.3.22 - 2026-12-05
 
 - Corrected the active-window task button against both the RSS3 Clearlooks

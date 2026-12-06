@@ -1,0 +1,26 @@
+@import url("redstar-mate-user.css");
+
+/*
+ * RedStar-MATE 24 px MATE panel profile
+ * ======================================
+ *
+ * The common user sheet reproduces the RSS3 32 px panel geometry.  MATE's
+ * original two-panel layout is 24 px high, so the task buttons need a smaller
+ * box model:
+ *
+ *   18 px min-height + 2 px top/bottom margins + 2 px borders = 24 px.
+ *
+ * This profile keeps the common RedStar task-button colors, gradients,
+ * borders, menu styling, scrollbar fixes, and Caja icon treatment.  Only the
+ * panel geometry is adjusted.
+ */
+
+#PanelApplet > wnck-tasklist > button,
+#PanelApplet wnck-tasklist button,
+#PanelApplet button#tasklist-button,
+wnck-tasklist > button,
+button#tasklist-button {
+  min-height: 18px;
+  margin: 2px 1px;
+  padding: 0 5px;
+}

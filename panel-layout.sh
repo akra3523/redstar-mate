@@ -101,6 +101,12 @@ with_dconf gsettings set "$PANEL_BACKGROUND_SCHEMA" rotate false
 with_dconf gsettings set "$PANEL_BACKGROUND_SCHEMA" opacity 6000
 restart_mate_panel
 
+mkdir -p "$CONFIG_HOME/redstar-mate"
+printf '32\n' > "$CONFIG_HOME/redstar-mate/active-panel-profile"
+if [ -f "$SCRIPT_DIR/panel-profile.sh" ]; then
+  bash "$SCRIPT_DIR/panel-profile.sh" 32 >/dev/null 2>&1 || true
+fi
+
 printf '验证面板设置：\n'
 with_dconf gsettings get org.mate.panel toplevel-id-list
 with_dconf gsettings get org.mate.panel object-id-list

@@ -27,7 +27,7 @@ rm -rf -- "$DATA_HOME/backgrounds/redstar"
 rm -rf -- "$DATA_HOME/redstar-mate"
 rm -f -- "$CONFIG_HOME/mate-background-properties/redstar.xml"
 rm -f -- "$BIN_HOME/redstar-mate-apply" "$BIN_HOME/redstar-mate-panel" \
-        "$BIN_HOME/redstar-mate-restore-panel"
+        "$BIN_HOME/redstar-mate-restore-panel" "$BIN_HOME/redstar-mate-panel-profile"
 
 GTK_CONFIG_DIR="$CONFIG_HOME/gtk-3.0"
 GTK_USER_CSS="$GTK_CONFIG_DIR/redstar-mate-user.css"
@@ -52,6 +52,7 @@ if [ -f "$GTK_CSS" ]; then
   fi
 fi
 rm -f -- "$GTK_USER_CSS"
+rm -f -- "$GTK_CONFIG_DIR/redstar-mate-user-24.css"
 
 if [ "$PURGE" -eq 1 ]; then
   rm -rf -- "$CONFIG_HOME/redstar-mate"

@@ -1,4 +1,4 @@
-# RedStar-MATE 0.3.22
+# RedStar-MATE 0.3.23
 
 [简体中文](README.zh-CN.md) | English
 
@@ -98,8 +98,8 @@ Requirements: `bash`, `gsettings` (usually provided with GLib), `dconf`, and
 Extract the archive and enter the directory:
 
 ```bash
-tar xzf redstar-mate-0.3.22.tar.gz
-cd redstar-mate-0.3.22
+tar xzf redstar-mate-0.3.23.tar.gz
+cd redstar-mate-0.3.23
 
 # Install resources only
 bash install.sh
@@ -176,10 +176,38 @@ If the current MATE version is incompatible with the layout file, the panel may
 not rearrange exactly as expected. Run `redstar-mate-restore-panel` to restore
 the previous layout.
 
+## Panel Profiles (24 px / 32 px)
+
+The package includes two independent panel profiles:
+
+```bash
+# Original MATE top/bottom 24 px panels with 24 px RedStar panel geometry
+redstar-mate-panel-profile 24
+
+# Red Star Server bottom 32 px panel
+redstar-mate-panel-profile 32
+
+# Show the active profile
+redstar-mate-panel-profile status
+```
+
+Before switching, the active profile's panel dconf layout is saved to:
+
+```text
+~/.config/redstar-mate/panel-profiles/24.ini
+~/.config/redstar-mate/panel-profiles/32.ini
+```
+
+Each profile therefore keeps its own panel sizes, applet positions, and
+background settings. Switching profiles does not overwrite the other one. The
+theme, icons, cursor, and wallpapers remain installed. When invoked over SSH
+without `DISPLAY`, the script writes persistent settings only; they take effect
+at the next MATE login.
+
 ## Uninstall
 
 ```bash
-cd redstar-mate-0.3.22
+cd redstar-mate-0.3.23
 bash uninstall.sh
 ```
 
@@ -194,10 +222,11 @@ bash uninstall.sh --purge
 ## Repository Layout
 
 ```text
-redstar-mate-0.3.22/
+redstar-mate-0.3.23/
 ├── install.sh
 ├── apply.sh
 ├── panel-layout.sh
+├── panel-profile.sh
 ├── restore-panel.sh
 ├── uninstall.sh
 ├── README.md
@@ -216,7 +245,8 @@ redstar-mate-0.3.22/
 │   └── gtk-widget-check.py
 └── share/
     ├── gtk-3.0/
-    │   └── redstar-mate-user.css
+    │   ├── redstar-mate-user.css
+    │   └── redstar-mate-user-24.css
     ├── themes/RedStar-MATE/
     │   ├── index.theme
     │   ├── gtk-2.0/gtkrc
@@ -234,7 +264,9 @@ redstar-mate-0.3.22/
     ├── icons/rss3-cursor/
     ├── backgrounds/redstar/Background01.jpg ... Background13.jpg
     ├── pixmaps/
-    └── config/panel-layout.ini
+    └── config/
+        ├── panel-layout.ini
+        └── panel-layout-24.ini
 ```
 
 ## Known Limitations

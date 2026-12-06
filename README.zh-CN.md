@@ -1,4 +1,4 @@
-# RedStar-MATE 0.3.22
+# RedStar-MATE 0.3.23
 
 简体中文 | [English](README.md)
 
@@ -94,8 +94,8 @@ GTK 3.14 以后不再使用 GTK 2 的 `engine "clearlooks"`，所以不能把原
 先解压，再在终端中进入目录：
 
 ```bash
-tar xzf redstar-mate-0.3.22.tar.gz
-cd redstar-mate-0.3.22
+tar xzf redstar-mate-0.3.23.tar.gz
+cd redstar-mate-0.3.23
 
 # 只安装资源
 bash install.sh
@@ -161,10 +161,36 @@ redstar-mate-restore-panel
 如果当前 MATE 版本不兼容布局文件，面板可能没有完全按预期重排；运行
 `redstar-mate-restore-panel` 可立即恢复。
 
+## 面板 profile（24px / 32px）
+
+本包提供两套互不覆盖的面板 profile：
+
+```bash
+# 原版 MATE 上下双 24px 面板 + 24px RedStar 面板几何
+redstar-mate-panel-profile 24
+
+# 红星服务器版底部 32px 面板
+redstar-mate-panel-profile 32
+
+# 查看当前 profile
+redstar-mate-panel-profile status
+```
+
+切换前，当前 profile 的 dconf 面板布局会保存到：
+
+```text
+~/.config/redstar-mate/panel-profiles/24.ini
+~/.config/redstar-mate/panel-profiles/32.ini
+```
+
+因此两套布局各自保留自己的面板尺寸、applet 位置和背景设置，切换时不会互相
+覆盖。主题、图标、光标和壁纸资源保持安装状态；通过 SSH 且没有 `DISPLAY` 时，
+脚本只写入持久化配置，下一次进入 MATE 会话时生效。
+
 ## 卸载
 
 ```bash
-cd redstar-mate-0.3.22
+cd redstar-mate-0.3.23
 bash uninstall.sh
 ```
 
@@ -178,10 +204,11 @@ bash uninstall.sh --purge
 ## 目录结构
 
 ```text
-redstar-mate-0.3.22/
+redstar-mate-0.3.23/
 ├── install.sh
 ├── apply.sh
 ├── panel-layout.sh
+├── panel-profile.sh
 ├── restore-panel.sh
 ├── uninstall.sh
 ├── README.md
@@ -200,7 +227,8 @@ redstar-mate-0.3.22/
 │   └── gtk-widget-check.py
 └── share/
     ├── gtk-3.0/
-    │   └── redstar-mate-user.css
+    │   ├── redstar-mate-user.css
+    │   └── redstar-mate-user-24.css
     ├── themes/RedStar-MATE/
     │   ├── index.theme
     │   ├── gtk-2.0/gtkrc
@@ -218,7 +246,9 @@ redstar-mate-0.3.22/
     ├── icons/rss3-cursor/
     ├── backgrounds/redstar/Background01.jpg ... Background13.jpg
     ├── pixmaps/
-    └── config/panel-layout.ini
+    └── config/
+        ├── panel-layout.ini
+        └── panel-layout-24.ini
 ```
 
 ## 已知限制

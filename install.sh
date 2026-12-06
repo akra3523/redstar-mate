@@ -3,7 +3,7 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
-VERSION="$(tr -d '[:space:]' < "$SCRIPT_DIR/VERSION" 2>/dev/null || printf '0.3.22')"
+VERSION="$(tr -d '[:space:]' < "$SCRIPT_DIR/VERSION" 2>/dev/null || printf '0.3.23')"
 DATA_HOME="${XDG_DATA_HOME:-$HOME/.local/share}"
 CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
 BIN_HOME="${XDG_BIN_HOME:-$HOME/.local/bin}"
@@ -16,6 +16,7 @@ BG_DIR="$DATA_HOME/backgrounds/redstar"
 PIXMAP_DIR="$INSTALL_ROOT/share/pixmaps"
 GTK_CONFIG_DIR="$CONFIG_HOME/gtk-3.0"
 GTK_USER_CSS="$GTK_CONFIG_DIR/redstar-mate-user.css"
+GTK_USER_CSS_24="$GTK_CONFIG_DIR/redstar-mate-user-24.css"
 GTK_CSS="$GTK_CONFIG_DIR/gtk.css"
 APPLY_NOW=0
 APPLY_PANEL=0
@@ -40,6 +41,8 @@ RedStar-MATE $VERSION
 如果不在图形会话中，可稍后运行:
   bash apply.sh
   bash panel-layout.sh
+  bash panel-profile.sh 24
+  bash panel-profile.sh 32
 EOF
 }
 
@@ -84,8 +87,9 @@ copy_tree "$SCRIPT_DIR/share/config" "$INSTALL_ROOT/share/config"
 rm -rf -- "$INSTALL_ROOT/share/pixmaps"
 cp -a -- "$SCRIPT_DIR/share/pixmaps" "$INSTALL_ROOT/share/pixmaps"
 cp -a -- "$SCRIPT_DIR/apply.sh" "$SCRIPT_DIR/panel-layout.sh" \
-       "$SCRIPT_DIR/restore-panel.sh" "$INSTALL_ROOT/"
-cp -a -- "$SCRIPT_DIR/README.md" "$SCRIPT_DIR/NOTICE.md" "$SCRIPT_DIR/LICENSE" \
+       "$SCRIPT_DIR/restore-panel.sh" "$SCRIPT_DIR/panel-profile.sh" "$INSTALL_ROOT/"
+cp -a -- "$SCRIPT_DIR/README.md" "$SCRIPT_DIR/README.zh-CN.md" \
+       "$SCRIPT_DIR/NOTICE.md" "$SCRIPT_DIR/NOTICE.en.md" "$SCRIPT_DIR/LICENSE" \
        "$SCRIPT_DIR/COPYING.Clearlooks-Phenix" "$SCRIPT_DIR/VERSION" "$INSTALL_ROOT/"
 
 # MATE Panel's wnck applet resets task-button margin/padding at APPLICATION
@@ -95,6 +99,7 @@ install_user_gtk_override() {
   local begin='/* RedStar-MATE user overrides:begin */'
   local end='/* RedStar-MATE user overrides:end */'
   cp -a -- "$SCRIPT_DIR/share/gtk-3.0/redstar-mate-user.css" "$GTK_USER_CSS"
+  cp -a -- "$SCRIPT_DIR/share/gtk-3.0/redstar-mate-user-24.css" "$GTK_USER_CSS_24"
   if [ ! -e "$GTK_CSS" ]; then
     {
       printf '%s\n' "$begin"
@@ -152,7 +157,9 @@ EOF
 make_wrapper redstar-mate-apply apply.sh
 make_wrapper redstar-mate-panel panel-layout.sh
 make_wrapper redstar-mate-restore-panel restore-panel.sh
-chmod 755 "$INSTALL_ROOT/apply.sh" "$INSTALL_ROOT/panel-layout.sh" "$INSTALL_ROOT/restore-panel.sh"
+make_wrapper redstar-mate-panel-profile panel-profile.sh
+chmod 755 "$INSTALL_ROOT/apply.sh" "$INSTALL_ROOT/panel-layout.sh" \
+          "$INSTALL_ROOT/restore-panel.sh" "$INSTALL_ROOT/panel-profile.sh"
 
 if command -v gtk-update-icon-cache >/dev/null 2>&1; then
   gtk-update-icon-cache -f -t "$ICON_DIR" >/dev/null 2>&1 || true
@@ -166,6 +173,7 @@ printf '  光标: %s\n' "$CURSOR_DIR"
 printf '  壁纸: %s\n' "$BG_DIR"
 printf '  面板覆盖: %s\n' "$GTK_USER_CSS"
 printf '  命令: %s/redstar-mate-apply\n' "$BIN_HOME"
+printf '  面板 profile 命令: %s/redstar-mate-panel-profile\n' "$BIN_HOME"
 
 if [ "$APPLY_NOW" -eq 1 ]; then
   bash "$INSTALL_ROOT/apply.sh" --wallpaper 13
@@ -175,4 +183,5 @@ if [ "$APPLY_NOW" -eq 1 ]; then
 else
   printf '\n下一步:\n  bash "%s/apply.sh"\n' "$INSTALL_ROOT"
   printf '  bash "%s/panel-layout.sh"   # 可选，应用底部面板并备份原布局\n' "$INSTALL_ROOT"
+  printf '  bash "%s/panel-profile.sh" 24|32  # 切换独立面板 profile\n' "$INSTALL_ROOT"
 fi
