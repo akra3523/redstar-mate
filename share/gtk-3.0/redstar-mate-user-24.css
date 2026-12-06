@@ -24,3 +24,39 @@ button#tasklist-button {
   margin: 2px 1px;
   padding: 0 5px;
 }
+
+/*
+ * The panel theme also gives generic applet buttons 4 px padding and the
+ * notification tray a 7 px icon padding.  Those values are correct for the
+ * 32 px RedStar panel but make a 24 px panel clip.  Override the complete
+ * applet surface, then keep the task-button-specific box model above.
+ */
+.mate-panel-menu-bar #PanelApplet,
+.mate-panel-menu-bar #PanelApplet button,
+.mate-panel-menu-bar #PanelApplet button.flat,
+.mate-panel-menu-bar #PanelApplet button.toggle,
+.mate-panel-menu-bar #PanelApplet button.flat.toggle {
+  min-height: 18px;
+  padding: 2px;
+  border-width: 1px;
+}
+
+NaTrayApplet {
+  -NaTrayApplet-icon-padding: 2;
+  -NaTrayApplet-icon-size: 16;
+}
+
+#PanelApplet > #clock-applet-button.flat.toggle {
+  min-height: 18px;
+  padding: 2px 5px;
+}
+
+.mate-panel-menu-bar #PanelApplet > wnck-tasklist > button,
+.mate-panel-menu-bar #PanelApplet wnck-tasklist button,
+.mate-panel-menu-bar #PanelApplet button#tasklist-button,
+.mate-panel-menu-bar wnck-tasklist > button,
+.mate-panel-menu-bar button#tasklist-button {
+  min-height: 18px;
+  margin: 2px 1px;
+  padding: 0 5px;
+}

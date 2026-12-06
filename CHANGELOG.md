@@ -10,7 +10,8 @@
   file, so customizations in the 24 px and 32 px layouts do not overwrite each
   other.
 - Added `redstar-mate-user-24.css`, which imports the common RedStar user sheet
-  and changes only the task-button box model to fit a 24 px panel.
+  and adjusts the complete panel applet box model for 24 px: task buttons,
+  generic applet buttons, clock padding, and notification-tray icon sizing.
 - Added a bundled 24 px default MATE panel layout and updated the installer,
   uninstaller, and documentation for the new profile command.
 
