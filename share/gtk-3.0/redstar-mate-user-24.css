@@ -5,66 +5,191 @@
  * ======================================
  *
  * The common user sheet reproduces the RSS3 32 px panel geometry.  MATE's
- * original two-panel layout is 24 px high, so the task buttons need a smaller
+ * original two-panel layout is 24 px high, so the panel widgets need a smaller
  * box model:
  *
  *   18 px min-height + 2 px top/bottom margins + 2 px borders = 24 px.
  *
- * This profile keeps the common RedStar task-button colors, gradients,
- * borders, menu styling, scrollbar fixes, and Caja icon treatment.  Only the
- * panel geometry is adjusted.
+ * Keep container nodes (#PanelApplet, wnck-tasklist) completely borderless and
+ * paddingless so they do not steal vertical space from the 24 px allocation.
  */
 
-#PanelApplet > wnck-tasklist > button,
-#PanelApplet wnck-tasklist button,
-#PanelApplet button#tasklist-button,
-wnck-tasklist > button,
-button#tasklist-button {
-  min-height: 18px;
-  margin: 2px 1px;
-  padding: 0 5px;
+.mate-panel-menu-bar #PanelApplet,
+#PanelApplet,
+#PanelApplet > wnck-tasklist,
+#PanelApplet wnck-tasklist,
+wnck-tasklist,
+#PanelApplet .wnck-tasklist,
+.wnck-tasklist {
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-width: 0;
+  outline: none;
+  background-color: transparent;
+  background-image: none;
+  box-shadow: none;
 }
 
-/*
- * The panel theme also gives generic applet buttons 4 px padding and the
- * notification tray a 7 px icon padding.  Those values are correct for the
- * 32 px RedStar panel but make a 24 px panel clip.  Override the complete
- * applet surface, then keep the task-button-specific box model above.
- */
-.mate-panel-menu-bar #PanelApplet,
+.mate-panel-menu-bar menubar,
+.mate-panel-menu-bar .menubar {
+  min-height: 0;
+}
+
+.mate-panel-menu-bar menubar > menuitem,
+.mate-panel-menu-bar .menubar > menuitem {
+  min-height: 0;
+  padding: 1px 6px;
+  border: 1px solid transparent;
+  color: #000000;
+}
+
+.mate-panel-menu-bar menubar > menuitem:hover,
+.mate-panel-menu-bar menubar > menuitem:active,
+.mate-panel-menu-bar menubar > menuitem:checked,
+.mate-panel-menu-bar .menubar > menuitem:hover,
+.mate-panel-menu-bar .menubar > menuitem:active,
+.mate-panel-menu-bar .menubar > menuitem:checked {
+  color: #ffffff;
+  border-color: #55718c;
+}
+
+/* Generic applet buttons inside 24 px panels (before specific overrides). */
 .mate-panel-menu-bar #PanelApplet button,
 .mate-panel-menu-bar #PanelApplet button.flat,
 .mate-panel-menu-bar #PanelApplet button.toggle,
 .mate-panel-menu-bar #PanelApplet button.flat.toggle {
-  min-height: 18px;
-  padding: 2px;
+  min-height: 16px;
+  margin: 1px 0;
+  padding: 1px 4px;
   border-width: 1px;
 }
 
+na-tray-applet,
 NaTrayApplet {
+  min-height: 0;
+  margin: 0;
+  padding: 0 2px;
+  border: 0;
+  background-color: transparent;
+  background-image: none;
   -NaTrayApplet-icon-padding: 2;
   -NaTrayApplet-icon-size: 16;
 }
 
-#PanelApplet > #clock-applet-button.flat.toggle {
-  min-height: 18px;
-  padding: 2px 5px;
+/* Keep clock and show-desktop flat/unboxed at rest and fixed to 24 px. */
+#PanelApplet > #clock-applet-button,
+#PanelApplet > #clock-applet-button.flat.toggle,
+#PanelApplet #clock-applet-button,
+.mate-panel-menu-bar #PanelApplet > #clock-applet-button,
+.mate-panel-menu-bar #PanelApplet > #clock-applet-button.flat.toggle,
+#PanelApplet > #showdesktop-button,
+#PanelApplet > #showdesktop-button.flat.toggle,
+#PanelApplet #showdesktop-button,
+.mate-panel-menu-bar #PanelApplet > #showdesktop-button,
+.mate-panel-menu-bar #PanelApplet > #showdesktop-button.flat.toggle {
+  min-height: 16px;
+  margin: 1px 1px;
+  padding: 0 4px;
+  color: #000000;
+  border: 1px solid transparent;
+  border-image: none;
+  border-radius: 3px;
+  outline: none;
+  background-color: transparent;
+  background-image: none;
+  box-shadow: none;
+  text-shadow: 0 1px rgba(255, 255, 255, 0.60);
 }
 
+#PanelApplet > #clock-applet-button:hover,
+#PanelApplet > #clock-applet-button.flat.toggle:hover,
+#PanelApplet #clock-applet-button:hover,
+.mate-panel-menu-bar #PanelApplet > #clock-applet-button:hover,
+.mate-panel-menu-bar #PanelApplet > #clock-applet-button.flat.toggle:hover,
+#PanelApplet > #showdesktop-button:hover,
+#PanelApplet > #showdesktop-button.flat.toggle:hover,
+#PanelApplet #showdesktop-button:hover,
+.mate-panel-menu-bar #PanelApplet > #showdesktop-button:hover,
+.mate-panel-menu-bar #PanelApplet > #showdesktop-button.flat.toggle:hover {
+  color: #000000;
+  border: 1px solid #62809d;
+  border-image: none;
+  border-radius: 3px;
+  background-color: #97bde0;
+  background-image: linear-gradient(
+    to bottom,
+    #a4d2fc 0%,
+    #9dc9f2 48%,
+    #97bde0 50%,
+    #91b8dc 100%);
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.62);
+  text-shadow: none;
+}
+
+#PanelApplet > #clock-applet-button:active,
+#PanelApplet > #clock-applet-button:checked,
+#PanelApplet > #clock-applet-button.flat.toggle:active,
+#PanelApplet > #clock-applet-button.flat.toggle:checked,
+#PanelApplet #clock-applet-button:active,
+#PanelApplet #clock-applet-button:checked,
+.mate-panel-menu-bar #PanelApplet > #clock-applet-button:active,
+.mate-panel-menu-bar #PanelApplet > #clock-applet-button:checked,
+.mate-panel-menu-bar #PanelApplet > #clock-applet-button.flat.toggle:active,
+.mate-panel-menu-bar #PanelApplet > #clock-applet-button.flat.toggle:checked,
+#PanelApplet > #showdesktop-button:active,
+#PanelApplet > #showdesktop-button:checked,
+#PanelApplet > #showdesktop-button.flat.toggle:active,
+#PanelApplet > #showdesktop-button.flat.toggle:checked,
+#PanelApplet #showdesktop-button:active,
+#PanelApplet #showdesktop-button:checked,
+.mate-panel-menu-bar #PanelApplet > #showdesktop-button:active,
+.mate-panel-menu-bar #PanelApplet > #showdesktop-button:checked,
+.mate-panel-menu-bar #PanelApplet > #showdesktop-button.flat.toggle:active,
+.mate-panel-menu-bar #PanelApplet > #showdesktop-button.flat.toggle:checked {
+  color: #000000;
+  border: 1px solid #817d77;
+  border-image: none;
+  border-radius: 3px;
+  background-color: #d5d2cd;
+  background-image:
+    linear-gradient(to right, rgba(83, 78, 73, 0.58), rgba(83, 78, 73, 0) 3px),
+    linear-gradient(to bottom, rgba(83, 78, 73, 0.58), rgba(83, 78, 73, 0) 3px),
+    linear-gradient(to bottom, #f3eee8 0%, #e1dcd5 48%, #d5d2cd 50%, #e8e3dd 100%);
+  box-shadow:
+    inset 0 -1px rgba(255, 250, 245, 0.78),
+    inset -1px 0 rgba(255, 250, 245, 0.68);
+  text-shadow: none;
+}
+
+/* Lock 24 px task-button box model across all states. */
+#PanelApplet > wnck-tasklist > button,
+#PanelApplet wnck-tasklist button,
+#PanelApplet button#tasklist-button,
+wnck-tasklist > button,
+button#tasklist-button,
+button#tasklist-button.flat,
+button#tasklist-button.toggle,
+button#tasklist-button.flat.toggle,
 .mate-panel-menu-bar #PanelApplet > wnck-tasklist > button,
 .mate-panel-menu-bar #PanelApplet wnck-tasklist button,
 .mate-panel-menu-bar #PanelApplet button#tasklist-button,
 .mate-panel-menu-bar wnck-tasklist > button,
-.mate-panel-menu-bar button#tasklist-button {
+.mate-panel-menu-bar button#tasklist-button,
+.mate-panel-menu-bar #PanelApplet button#tasklist-button.flat,
+.mate-panel-menu-bar #PanelApplet button#tasklist-button.toggle,
+.mate-panel-menu-bar #PanelApplet button#tasklist-button.flat.toggle {
   min-height: 18px;
   margin: 2px 1px;
   padding: 0 5px;
+  border-width: 1px;
 }
 
 /*
- * The common sheet's active state is tuned for the taller 32 px RedStar
- * panel and reads as a raised light button at 24 px.  Recreate the Glossy
- * inset direction explicitly: dark top/left shadow, light bottom/right lip.
+ * Active/checked 24 px task button: override every selector in the common sheet
+ * (including :backdrop, :focus, .flat, .toggle, and .active) so the Glossy
+ * dark top/left pressed inset survives while another application has focus.
  */
 #PanelApplet > wnck-tasklist > button:active,
 #PanelApplet > wnck-tasklist > button:checked,
@@ -72,32 +197,96 @@ NaTrayApplet {
 #PanelApplet > wnck-tasklist > button:checked:hover,
 #PanelApplet > wnck-tasklist > button:active:focus,
 #PanelApplet > wnck-tasklist > button:checked:focus,
+#PanelApplet > wnck-tasklist > button:active:backdrop,
+#PanelApplet > wnck-tasklist > button:checked:backdrop,
 #PanelApplet wnck-tasklist button:active,
 #PanelApplet wnck-tasklist button:checked,
 #PanelApplet wnck-tasklist button:active:hover,
 #PanelApplet wnck-tasklist button:checked:hover,
 #PanelApplet wnck-tasklist button:active:focus,
 #PanelApplet wnck-tasklist button:checked:focus,
+#PanelApplet wnck-tasklist button:active:backdrop,
+#PanelApplet wnck-tasklist button:checked:backdrop,
 #PanelApplet button#tasklist-button:active,
 #PanelApplet button#tasklist-button:checked,
 #PanelApplet button#tasklist-button:active:hover,
 #PanelApplet button#tasklist-button:checked:hover,
 #PanelApplet button#tasklist-button:active:focus,
 #PanelApplet button#tasklist-button:checked:focus,
+#PanelApplet button#tasklist-button:active:backdrop,
+#PanelApplet button#tasklist-button:checked:backdrop,
+wnck-tasklist > button:active,
+wnck-tasklist > button:checked,
+wnck-tasklist > button:active:hover,
+wnck-tasklist > button:checked:hover,
+wnck-tasklist > button:active:focus,
+wnck-tasklist > button:checked:focus,
+wnck-tasklist > button:active:backdrop,
+wnck-tasklist > button:checked:backdrop,
+button#tasklist-button:active,
+button#tasklist-button:checked,
+button#tasklist-button:active:hover,
+button#tasklist-button:checked:hover,
+button#tasklist-button:active:focus,
+button#tasklist-button:checked:focus,
+button#tasklist-button:active:backdrop,
+button#tasklist-button:checked:backdrop,
+button#tasklist-button.active,
+button#tasklist-button.toggle.active,
+button#tasklist-button.flat:active,
+button#tasklist-button.flat:checked,
+button#tasklist-button.flat:active:hover,
+button#tasklist-button.flat:checked:hover,
+button#tasklist-button.flat:active:backdrop,
+button#tasklist-button.flat:checked:backdrop,
+button#tasklist-button.toggle:active,
+button#tasklist-button.toggle:checked,
+button#tasklist-button.toggle:active:hover,
+button#tasklist-button.toggle:checked:hover,
+button#tasklist-button.toggle:active:backdrop,
+button#tasklist-button.toggle:checked:backdrop,
+button#tasklist-button.flat.toggle:active,
+button#tasklist-button.flat.toggle:checked,
+button#tasklist-button.flat.toggle:active:hover,
+button#tasklist-button.flat.toggle:checked:hover,
+button#tasklist-button.flat.toggle:active:backdrop,
+button#tasklist-button.flat.toggle:checked:backdrop,
 .mate-panel-menu-bar #PanelApplet > wnck-tasklist > button:active,
 .mate-panel-menu-bar #PanelApplet > wnck-tasklist > button:checked,
 .mate-panel-menu-bar #PanelApplet > wnck-tasklist > button:active:hover,
 .mate-panel-menu-bar #PanelApplet > wnck-tasklist > button:checked:hover,
+.mate-panel-menu-bar #PanelApplet > wnck-tasklist > button:active:focus,
+.mate-panel-menu-bar #PanelApplet > wnck-tasklist > button:checked:focus,
+.mate-panel-menu-bar #PanelApplet > wnck-tasklist > button:active:backdrop,
+.mate-panel-menu-bar #PanelApplet > wnck-tasklist > button:checked:backdrop,
 .mate-panel-menu-bar #PanelApplet wnck-tasklist button:active,
 .mate-panel-menu-bar #PanelApplet wnck-tasklist button:checked,
 .mate-panel-menu-bar #PanelApplet wnck-tasklist button:active:hover,
 .mate-panel-menu-bar #PanelApplet wnck-tasklist button:checked:hover,
+.mate-panel-menu-bar #PanelApplet wnck-tasklist button:active:focus,
+.mate-panel-menu-bar #PanelApplet wnck-tasklist button:checked:focus,
+.mate-panel-menu-bar #PanelApplet wnck-tasklist button:active:backdrop,
+.mate-panel-menu-bar #PanelApplet wnck-tasklist button:checked:backdrop,
 .mate-panel-menu-bar #PanelApplet button#tasklist-button:active,
 .mate-panel-menu-bar #PanelApplet button#tasklist-button:checked,
 .mate-panel-menu-bar #PanelApplet button#tasklist-button:active:hover,
-.mate-panel-menu-bar #PanelApplet button#tasklist-button:checked:hover {
+.mate-panel-menu-bar #PanelApplet button#tasklist-button:checked:hover,
+.mate-panel-menu-bar #PanelApplet button#tasklist-button:active:focus,
+.mate-panel-menu-bar #PanelApplet button#tasklist-button:checked:focus,
+.mate-panel-menu-bar #PanelApplet button#tasklist-button:active:backdrop,
+.mate-panel-menu-bar #PanelApplet button#tasklist-button:checked:backdrop,
+.mate-panel-menu-bar #PanelApplet button#tasklist-button.flat.toggle:active,
+.mate-panel-menu-bar #PanelApplet button#tasklist-button.flat.toggle:checked,
+.mate-panel-menu-bar #PanelApplet button#tasklist-button.flat.toggle:active:hover,
+.mate-panel-menu-bar #PanelApplet button#tasklist-button.flat.toggle:checked:hover,
+.mate-panel-menu-bar #PanelApplet button#tasklist-button.flat.toggle:active:backdrop,
+.mate-panel-menu-bar #PanelApplet button#tasklist-button.flat.toggle:checked:backdrop {
+  min-height: 18px;
+  margin: 2px 1px;
+  padding: 0 5px;
   color: #000000;
   border: 1px solid #817d77;
+  border-image: none;
   border-radius: 3px;
   outline: none;
   background-color: #d5d2cd;

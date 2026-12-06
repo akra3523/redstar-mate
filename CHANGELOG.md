@@ -10,11 +10,22 @@
   file, so customizations in the 24 px and 32 px layouts do not overwrite each
   other.
 - Added `redstar-mate-user-24.css`, which imports the common RedStar user sheet
-  and adjusts the complete panel applet box model for 24 px: task buttons,
-  generic applet buttons, clock padding, and notification-tray icon sizing.
+  and adjusts the complete panel applet box model for 24 px: keeping container
+  nodes (`#PanelApplet`, `wnck-tasklist`) paddingless/borderless so they do not
+  clip task buttons, tightening menubar/clock/show-desktop vertical geometry,
+  using the `na-tray-applet` node selector, and overriding `:backdrop` and
+  `.flat`/`.toggle` states for the 24 px active/checked task button.
 - Rebuilt the 24 px active/checked task-button state with a dark top/left
   inset shadow and a light bottom/right lip instead of inheriting the 32 px
   raised-looking light gradient.
+- Added opaque 24 px top and bottom panel strips (`panel-rs-back-24-top.png`,
+  `panel-rs-back-24.png`) and updated `panel-profile.sh` to apply them via
+  MATE's native `background/type='image'` with `stretch=true`, preventing
+  out-of-process `GtkPlug` applets from turning transparent under compositing
+  and preventing vertical strip wrapping when fonts expand the panel slightly.
+- Synced `share/gtk-3.0` on `install.sh` and `panel-profile.sh`, restarted
+  `mate-panel` even when refreshing the active profile, and scoped
+  `stop_mate_panel()` to matching `HOME` and `XDG_CONFIG_HOME` sessions.
 - Added a bundled 24 px default MATE panel layout and updated the installer,
   uninstaller, and documentation for the new profile command.
 

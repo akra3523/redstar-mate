@@ -11,8 +11,11 @@ GTK_CONFIG_DIR="$CONFIG_HOME/gtk-3.0"
 GTK_CSS="$GTK_CONFIG_DIR/gtk.css"
 GTK_COMMON_CSS="$GTK_CONFIG_DIR/redstar-mate-user.css"
 GTK_24_CSS="$GTK_CONFIG_DIR/redstar-mate-user-24.css"
+SOURCE_GTK_DIR="$SCRIPT_DIR/share/gtk-3.0"
 LAYOUT_DIR="$SCRIPT_DIR/share/config"
 PANEL_IMAGE="$SCRIPT_DIR/share/pixmaps/panel-rs-back.png"
+PANEL_IMAGE_24_BOTTOM="$SCRIPT_DIR/share/pixmaps/panel-rs-back-24.png"
+PANEL_IMAGE_24_TOP="$SCRIPT_DIR/share/pixmaps/panel-rs-back-24-top.png"
 PANEL_BACKGROUND_SCHEMA='org.mate.panel.toplevel.background:/org/mate/panel/toplevels/bottom/background/'
 PROFILE="${1:-status}"
 
@@ -62,8 +65,21 @@ with_dconf() {
 }
 
 stop_mate_panel() {
-  local pids
-  pids="$(ps -u "$(id -u)" -o pid=,comm= 2>/dev/null | awk '$2 == "mate-panel" { print $1 }')"
+  local pids="" pid env_file proc_home proc_cfg target_home target_cfg
+  target_home="${HOME%/}"
+  target_cfg="${CONFIG_HOME%/}"
+  for pid in $(ps -u "$(id -u)" -o pid=,comm= 2>/dev/null | awk '$2 == "mate-panel" { print $1 }'); do
+    env_file="/proc/$pid/environ"
+    if [ -r "$env_file" ]; then
+      proc_home="$(tr '\0' '\n' < "$env_file" 2>/dev/null | awk -F= '$1 == "HOME" { print $2; exit }')"
+      proc_cfg="$(tr '\0' '\n' < "$env_file" 2>/dev/null | awk -F= '$1 == "XDG_CONFIG_HOME" { print $2; exit }')"
+      proc_home="${proc_home%/}"
+      proc_cfg="${proc_cfg:-$proc_home/.config}"
+      proc_cfg="${proc_cfg%/}"
+      [ "$proc_home" = "$target_home" ] && [ "$proc_cfg" = "$target_cfg" ] || continue
+    fi
+    pids="$pids $pid"
+  done
   [ -z "$pids" ] || kill $pids 2>/dev/null || true
   sleep 1
 }
@@ -77,13 +93,56 @@ restart_mate_panel() {
 
 detect_profile() {
   local dump="$1"
-  if grep -Fq "toplevel-id-list=['top', 'bottom']" "$dump"; then
+  if grep -Fq "toplevel-id-list=['top', 'bottom']" "$dump" ||
+     grep -Fq "toplevel-id-list=['bottom', 'top']" "$dump"; then
     printf '24\n'
   elif grep -Fq 'size=32' "$dump"; then
     printf '32\n'
   else
     printf 'unknown\n'
   fi
+}
+
+sync_user_css() {
+  mkdir -p "$GTK_CONFIG_DIR"
+  if [ -f "$SOURCE_GTK_DIR/redstar-mate-user.css" ]; then
+    cp -f -- "$SOURCE_GTK_DIR/redstar-mate-user.css" "$GTK_COMMON_CSS"
+  fi
+  if [ -f "$SOURCE_GTK_DIR/redstar-mate-user-24.css" ]; then
+    cp -f -- "$SOURCE_GTK_DIR/redstar-mate-user-24.css" "$GTK_24_CSS"
+  fi
+}
+
+apply_24_panel_backgrounds() {
+  local raw ids id top_schema bg_schema orient img
+  [ -f "$PANEL_IMAGE_24_BOTTOM" ] || {
+    printf '面板背景素材缺失: %s\n' "$PANEL_IMAGE_24_BOTTOM" >&2
+    return 1
+  }
+  [ -f "$PANEL_IMAGE_24_TOP" ] || {
+    printf '面板背景素材缺失: %s\n' "$PANEL_IMAGE_24_TOP" >&2
+    return 1
+  }
+  raw="$(with_dconf gsettings get org.mate.panel toplevel-id-list 2>/dev/null || true)"
+  raw="${raw#@as }"
+  ids="$(printf '%s\n' "$raw" | tr -d "[]',")"
+  [ -n "$ids" ] || ids="top bottom"
+  for id in $ids; do
+    [ -n "$id" ] || continue
+    top_schema="org.mate.panel.toplevel:/org/mate/panel/toplevels/$id/"
+    bg_schema="org.mate.panel.toplevel.background:/org/mate/panel/toplevels/$id/background/"
+    orient="$(with_dconf gsettings get "$top_schema" orientation 2>/dev/null || true)"
+    case "$orient" in
+      *top*) img="$PANEL_IMAGE_24_TOP" ;;
+      *) img="$PANEL_IMAGE_24_BOTTOM" ;;
+    esac
+    with_dconf gsettings set "$bg_schema" image "'$img'" >/dev/null 2>&1 || true
+    with_dconf gsettings set "$bg_schema" type "'image'" >/dev/null 2>&1 || true
+    with_dconf gsettings set "$bg_schema" fit false >/dev/null 2>&1 || true
+    with_dconf gsettings set "$bg_schema" stretch true >/dev/null 2>&1 || true
+    with_dconf gsettings set "$bg_schema" rotate false >/dev/null 2>&1 || true
+    with_dconf gsettings set "$bg_schema" opacity 65535 >/dev/null 2>&1 || true
+  done
 }
 
 set_gtk_profile() {
@@ -95,7 +154,7 @@ set_gtk_profile() {
     *) printf '未知 GTK profile: %s\n' "$profile" >&2; return 2 ;;
   esac
 
-  mkdir -p "$GTK_CONFIG_DIR"
+  sync_user_css
   [ -f "$GTK_COMMON_CSS" ] || {
     printf '缺少 GTK 覆盖文件: %s\n' "$GTK_COMMON_CSS" >&2
     return 1
@@ -176,24 +235,21 @@ else
 fi
 rm -f -- "$dump"
 
-if [ "$current_profile" = "$PROFILE" ]; then
-  set_gtk_profile "$PROFILE"
-  printf '%s\n' "$PROFILE" > "$ACTIVE_FILE"
-  printf '面板 profile 已经是 %spx；仅同步了 GTK 面板覆盖。\n' "$PROFILE"
-  exit 0
-fi
-
 target="$PROFILE_DIR/$PROFILE.ini"
-if [ ! -f "$target" ]; then
-  case "$PROFILE" in
-    24) cp -f -- "$LAYOUT_DIR/panel-layout-24.ini" "$target" ;;
-    32) cp -f -- "$LAYOUT_DIR/panel-layout.ini" "$target" ;;
-  esac
-fi
+if [ "$current_profile" != "$PROFILE" ]; then
+  if [ ! -f "$target" ]; then
+    case "$PROFILE" in
+      24) cp -f -- "$LAYOUT_DIR/panel-layout-24.ini" "$target" ;;
+      32) cp -f -- "$LAYOUT_DIR/panel-layout.ini" "$target" ;;
+    esac
+  fi
 
-stop_mate_panel
-with_dconf dconf reset -f /org/mate/panel/
-with_dconf dconf load /org/mate/panel/ < "$target"
+  stop_mate_panel
+  with_dconf dconf reset -f /org/mate/panel/
+  with_dconf dconf load /org/mate/panel/ < "$target"
+else
+  stop_mate_panel
+fi
 
 if [ "$PROFILE" = '32' ]; then
   [ -f "$PANEL_IMAGE" ] || {
@@ -206,11 +262,18 @@ if [ "$PROFILE" = '32' ]; then
   with_dconf gsettings set "$PANEL_BACKGROUND_SCHEMA" stretch false
   with_dconf gsettings set "$PANEL_BACKGROUND_SCHEMA" rotate false
   with_dconf gsettings set "$PANEL_BACKGROUND_SCHEMA" opacity 6000
+else
+  apply_24_panel_backgrounds
 fi
 
+with_dconf dconf dump /org/mate/panel/ > "$target"
 set_gtk_profile "$PROFILE"
 printf '%s\n' "$PROFILE" > "$ACTIVE_FILE"
 restart_mate_panel
 
-printf '已切换到 %spx 面板 profile。\n' "$PROFILE"
+if [ "$current_profile" = "$PROFILE" ]; then
+  printf '已刷新并同步 %spx 面板 profile。\n' "$PROFILE"
+else
+  printf '已切换到 %spx 面板 profile。\n' "$PROFILE"
+fi
 printf '当前配置已独立保存: %s\n' "$target"

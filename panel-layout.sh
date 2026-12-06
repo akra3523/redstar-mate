@@ -64,8 +64,21 @@ if [ "$ASSUME_YES" -ne 1 ]; then
 fi
 
 stop_mate_panel() {
-  local pids
-  pids="$(ps -u "$(id -u)" -o pid=,comm= 2>/dev/null | awk '$2 == "mate-panel" { print $1 }')"
+  local pids="" pid env_file proc_home proc_cfg target_home target_cfg
+  target_home="${HOME%/}"
+  target_cfg="${CONFIG_HOME%/}"
+  for pid in $(ps -u "$(id -u)" -o pid=,comm= 2>/dev/null | awk '$2 == "mate-panel" { print $1 }'); do
+    env_file="/proc/$pid/environ"
+    if [ -r "$env_file" ]; then
+      proc_home="$(tr '\0' '\n' < "$env_file" 2>/dev/null | awk -F= '$1 == "HOME" { print $2; exit }')"
+      proc_cfg="$(tr '\0' '\n' < "$env_file" 2>/dev/null | awk -F= '$1 == "XDG_CONFIG_HOME" { print $2; exit }')"
+      proc_home="${proc_home%/}"
+      proc_cfg="${proc_cfg:-$proc_home/.config}"
+      proc_cfg="${proc_cfg%/}"
+      [ "$proc_home" = "$target_home" ] && [ "$proc_cfg" = "$target_cfg" ] || continue
+    fi
+    pids="$pids $pid"
+  done
   [ -z "$pids" ] || kill $pids 2>/dev/null || true
   sleep 1
 }

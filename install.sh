@@ -84,6 +84,7 @@ copy_tree "$SCRIPT_DIR/share/backgrounds/redstar" "$BG_DIR"
 
 mkdir -p "$INSTALL_ROOT/share"
 copy_tree "$SCRIPT_DIR/share/config" "$INSTALL_ROOT/share/config"
+copy_tree "$SCRIPT_DIR/share/gtk-3.0" "$INSTALL_ROOT/share/gtk-3.0"
 rm -rf -- "$INSTALL_ROOT/share/pixmaps"
 cp -a -- "$SCRIPT_DIR/share/pixmaps" "$INSTALL_ROOT/share/pixmaps"
 cp -a -- "$SCRIPT_DIR/apply.sh" "$SCRIPT_DIR/panel-layout.sh" \
