@@ -1,5 +1,7 @@
 # RedStar-MATE 0.3.22
 
+简体中文 | [English](README.en.md)
+
 把朝鲜 **红星操作系统 3.0 服务器版（RSS3，2013-12-12 更新版）** 的 GNOME 2
 桌面外观，重做成现代 MATE 可用的用户级视觉复刻包。
 
@@ -183,15 +185,18 @@ redstar-mate-0.3.22/
 ├── restore-panel.sh
 ├── uninstall.sh
 ├── README.md
+├── README.en.md
 ├── NOTICE.md
 ├── LICENSE
 ├── COPYING.Clearlooks-Phenix
 ├── CHANGELOG.md
 ├── VERSION
 ├── preview/
-│   └── redstar-mate-preview.png
+│   └── redstar-mate-screenshot.png
 ├── tools/
-│   └── generate-preview.py
+│   ├── generate-glossy-assets.py
+│   ├── generate-preview.py
+│   └── gtk-widget-check.py
 └── share/
     ├── gtk-3.0/
     │   └── redstar-mate-user.css
