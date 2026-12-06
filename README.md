@@ -1,181 +1,197 @@
 # RedStar-MATE 0.3.22
 
-简体中文 | [English](README.en.md)
+[简体中文](README.zh-CN.md) | English
 
-把朝鲜 **红星操作系统 3.0 服务器版（RSS3，2013-12-12 更新版）** 的 GNOME 2
-桌面外观，重做成现代 MATE 可用的用户级视觉复刻包。
+A user-level visual reconstruction of the GNOME 2 desktop found in the
+North Korean **Red Star OS 3.0 Server Edition (RSS3, 2013-12-12 update)**,
+adapted for modern MATE desktops.
 
-![RedStar-MATE 实际 MATE 桌面截图](preview/redstar-mate-screenshot.png)
+![Actual RedStar-MATE MATE desktop screenshot](preview/redstar-mate-screenshot.png)
 
-> 这是视觉和桌面布局复刻，不是把原版 GNOME 2/Bonobo/GConf 二进制移植到 MATE。
-> 包内不包含红星服务器工具，也不能让普通 MATE 系统获得原发行版的管理功能。
-> 预览图是在 MATE 会话中使用本包主题的实际截图。
+> This is a visual and desktop-layout reconstruction, not a port of the original
+> GNOME 2/Bonobo/GConf binaries to MATE.
+> The package does not contain Red Star server tools and does not give a normal
+> MATE system the management features of the original distribution.
+> The screenshot above was taken in a MATE session using this package.
 
-## 复刻了什么
+## What Is Reproduced
 
-| 原版组件 | 原版内容 | 本包处理 |
+| Original component | Original content | Treatment in this package |
 |---|---|---|
-| `rss3-themes` | Glossy GTK 2、Mac4Lin 风格 Marco/Metacity 边框、13 张壁纸 | 保留 GTK 2 与窗口边框，并用 GTK 3 CSS/图片重建 Glossy 控件 |
-| `rss3-oxygen-icon` | 约 5500 个 RSS3 Oxygen 图标 | 原样保留为 `rss3-oxygen` 图标主题 |
-| `rss3-cursor-theme` | RSS3 光标 | 原样保留为 `rss3-cursor` |
-| `gnome-panel-rss3` | 底部 32px 面板；主菜单、窗口列表、通知区、时钟 | 提供可选 MATE 面板布局和 RSS3 Glossy 面板样式，并在修改前备份 |
-| `redstar-release-server` | 红星系统标识 | 随包提供，仅作预览/素材 |
-| `redstar-menus` | 定制应用菜单 | 未强制替换 MATE 菜单，避免破坏现代应用分类 |
+| `rss3-themes` | Glossy GTK 2, Mac4Lin-style Marco/Metacity borders, 13 wallpapers | GTK 2 and the window borders are preserved; Glossy controls are rebuilt with GTK 3 CSS and images |
+| `rss3-oxygen-icon` | About 5,500 RSS3 Oxygen icons | Preserved as the `rss3-oxygen` icon theme |
+| `rss3-cursor-theme` | RSS3 cursors | Preserved as `rss3-cursor` |
+| `gnome-panel-rss3` | Bottom 32 px panel; main menu, window list, notification area, clock | Provides an optional MATE panel layout and RSS3 Glossy panel styling; the current layout is backed up before changes |
+| `redstar-release-server` | Red Star system branding | Included as preview/branding material only |
+| `redstar-menus` | Custom application menu | Not force-installed over the MATE menu, because it would disrupt modern application categories |
 
-核心视觉参数来自原版 `Glossy/gtk-2.0/gtkrc`：
+Core visual values are taken from the original `Glossy/gtk-2.0/gtkrc`:
 
-- 背景：`#ede9e3`
-- 输入框/列表底色：`#ffffff`
-- 选中色：`#5598d7`
-- 选中文字：`#ffffff`
-- 工具提示：`#ffffbf`
-- 按钮/输入框边框：约 3px
-- 菜单边框：约 2px
-- 滚动条宽：15px，最小滑块长度：30px
-- 圆角：约 2–4px，保留老式 Clearlooks 的控制感
-- 面板：底部、32px，使用原版 `panel-rs-back.png` 的 6×32 RGBA 像素条横向重复
-- 窗口按钮布局：`close,minimize,maximize:menu`
+- Background: `#ede9e3`
+- Entry/list background: `#ffffff`
+- Selection color: `#5598d7`
+- Selected text: `#ffffff`
+- Tooltip background: `#ffffbf`
+- Button/entry borders: about 3 px
+- Menu borders: about 2 px
+- Scrollbar width: 15 px; minimum thumb length: 30 px
+- Corner radii: about 2–4 px, preserving the older Clearlooks feel
+- Panel: bottom, 32 px, using the original 6×32 RGBA `panel-rs-back.png` strip as a repeating image
+- Window button layout: `close,minimize,maximize:menu`
 
-## GTK 2 是怎样转换成 GTK 3 的
+## How GTK 2 Was Converted to GTK 3
 
-GTK 3.14 以后不再使用 GTK 2 的 `engine "clearlooks"`，所以不能把原版
-`gtkrc` 直接交给现代 MATE。GTK 3 的[官方 2→3 迁移文档](https://docs.gtk.org/gtk3/migrating-2to3.html)
-当时给出的主题路线是 `GtkStyleContext` + `GtkThemingEngine`，并把 GTK 2 的
-`detail` 字符串换成 CSS 节点、region 和 style class。但
-[`GtkThemingEngine`](https://docs.gtk.org/gtk3/class.ThemingEngine.html) 后来已被
-弃用，MATE 1.27/GTK 3.24 上继续维护一个私有二进制引擎并不现实。因此本项目
-采用[官方 CSS 文档](https://docs.gtk.org/gtk3/css-overview.html)支持的 provider
-方案，按 Clearlooks 的原绘制顺序重建。
+GTK 3.14 and later no longer support the GTK 2 `engine "clearlooks"` API, so
+the original `gtkrc` cannot be passed directly to a modern MATE installation.
+The GTK 3 [2→3 migration guide](https://docs.gtk.org/gtk3/migrating-2to3.html)
+described a theming path based on `GtkStyleContext` + `GtkThemingEngine`, with
+GTK 2 `detail` strings replaced by CSS nodes, regions, and style classes.
+However, [`GtkThemingEngine`](https://docs.gtk.org/gtk3/class.ThemingEngine.html)
+was deprecated, and maintaining a private binary engine for MATE 1.27/GTK 3.24
+is not practical. This project therefore uses the
+[official CSS provider approach](https://docs.gtk.org/gtk3/css-overview.html)
+to rebuild the Clearlooks drawing layers.
 
-| GTK 2 / Clearlooks | GTK 3 对应实现 |
+| GTK 2 / Clearlooks | GTK 3 implementation |
 |---|---|
-| `engine "clearlooks" { style = GLOSSY }` | `redstar-glossy.css` 中的分层 CSS |
+| `engine "clearlooks" { style = GLOSSY }` | Layered CSS in `redstar-glossy.css` |
 | `xthickness` / `ythickness` | `border` / `padding` / `min-width` / `min-height` |
-| `bg[NORMAL]`、`bg[PRELIGHT]` 等 | `background-color` 与 `:hover` / `:active` / `:disabled` |
-| 引擎绘制的圆角外框 | 透明中心 SVG + `border-image` 九宫格 |
-| Glossy 四段渐变 | `background-image: linear-gradient(...)` |
-| 内高光、内阴影、按下方向阴影 | `box-shadow` 与额外渐变层 |
-| `GtkCheckButton::indicator-size = 14` | indicator `min-width/min-height: 14px` + `-gtk-icon-source` |
-| `toolbarstyle` / `menubarstyle` / `detail` 字符串 | 控件 CSS 节点、伪类与 style class |
-| 原版 GTK 2 菜单 10–11px PNG | 改为统一的 14px Glossy SVG，避免旧选择器覆盖 |
+| `bg[NORMAL]`, `bg[PRELIGHT]`, etc. | `background-color` with `:hover` / `:active` / `:disabled` |
+| Rounded frames drawn by the engine | Transparent-center SVG plus a `border-image` nine-slice |
+| Four-stop Glossy ramp | `background-image: linear-gradient(...)` |
+| Inner highlight, inner shadow, pressed directional shadow | `box-shadow` and additional gradient layers |
+| `GtkCheckButton::indicator-size = 14` | Indicator `min-width`/`min-height: 14px` plus `-gtk-icon-source` |
+| `toolbarstyle` / `menubarstyle` / `detail` strings | Widget CSS nodes, pseudo-classes, and style classes |
+| Original 10–11 px GTK 2 menu PNGs | A unified 14 px Glossy SVG path, avoiding legacy selector overrides |
 
-这里的移植方法是：
+The conversion process is:
 
-1. 从原版 `gtkrc` 提取颜色、圆角、边框宽度、滚动条宽度、菜单和按钮的渐变节点。
-2. 用 Clearlooks-Phenix 的 GTK 3 控件骨架还原控件几何、状态和基本排版。
-3. 按 `clearlooks_draw_glossy.c` 的绘制顺序把效果拆成 GTK 3 可独立绘制的层：
-   透明中心 SVG 只提供外框，四段 Glossy 渐变由 `background-image` 绘制，
-   内高光/暗影由多个 `box-shadow` 层绘制，按下时再叠加顶部和左侧 3px 方向
-   阴影。
-4. 用 `redstar-glossy.css` 把这些层映射到 GTK 3.24 的普通、悬停、按下、禁用
-   和选中状态；菜单项、输入框、复选框、单选钮、滚动条、标签页和面板复用
-   同一套颜色、边框与渐变参数。
-5. 标题栏继续使用原版 Mac4Lin/Metacity PNG 资源；GTK 3 主题只负责窗口内容。
-6. MATE Panel 使用原版 `gnome-panel-rss3` 的 6×32 RGBA 像素条，并走 MATE
-   原生的 `background/type=image` 合成路径横向重复；原版 Bonobo applet 仍不能
-   直接加载到现代 MATE。
+1. Extract colors, corner radii, border widths, scrollbar dimensions, and menu/button gradient stops from the original `gtkrc`.
+2. Use the Clearlooks-Phenix GTK 3 widget skeleton for geometry, states, and basic layout.
+3. Split the effects into layers that GTK 3 can draw independently, following the drawing order in `clearlooks_draw_glossy.c`: transparent-center SVGs provide the outer frames, `background-image` draws the four-stop Glossy ramp, multiple `box-shadow` layers provide inner highlights and shadows, and pressed states add the original 3 px top/left directional shadow.
+4. Map those layers through `redstar-glossy.css` for GTK 3.24 normal, hover, active, disabled, and selected states. Menu items, entries, check boxes, radio buttons, scrollbars, notebook tabs, and the panel share the same colors, borders, and gradient parameters.
+5. Keep the original Mac4Lin/Metacity PNG assets for window decorations; the GTK 3 theme handles only the window contents.
+6. For MATE Panel, use the original `gnome-panel-rss3` 6×32 RGBA strip through MATE's native `background/type=image` compositing path. The original Bonobo applets still cannot be loaded directly into modern MATE.
 
-这套方法是在 GTK 3 CSS 能力范围内重建 Clearlooks Glossy 的绘制层次，不是
-加载原引擎，也不是逐像素 100% 等价。GTK 2 引擎的动态 shade/mix、模糊阴影、
-老式边框和图标尺寸会与现代 GTK 3 有差异；MATE Panel 尤其只能近似还原。
-## 支持环境
+This is a reconstruction of the Clearlooks Glossy drawing layers within the
+limits of GTK 3 CSS. It is not a loadable copy of the old engine, and it is not
+a pixel-perfect 100% equivalent. Dynamic GTK 2 shade/mix operations, blurred
+shadows, older border conventions, and icon sizes can differ in GTK 3. MATE
+Panel in particular can only be approximated.
 
-优先支持：
+## Supported Systems
+
+Primary targets:
 
 - Ubuntu MATE 22.04 / 24.04
 - Debian 12/13 MATE
-- 使用 GTK 3.24、Marco、MATE Panel 的现代 MATE 桌面
+- Modern MATE desktops using GTK 3.24, Marco, and MATE Panel
 
-理论上也适用于其他现代 MATE 发行版，但不同发行版的面板 schema 可能略有差异。
-要求：`bash`、`gsettings`、`dconf`、`mate-panel`。
+Other modern MATE distributions should work in principle, but panel schemas
+may differ between distributions.
 
-## 安装
+Requirements: `bash`, `gsettings` (usually provided with GLib), `dconf`, and
+`mate-panel`.
 
-先解压，再在终端中进入目录：
+## Installation
+
+Extract the archive and enter the directory:
 
 ```bash
 tar xzf redstar-mate-0.3.22.tar.gz
 cd redstar-mate-0.3.22
 
-# 只安装资源
+# Install resources only
 bash install.sh
 
-# 安装并应用主题、图标、光标和默认壁纸
+# Install and apply the theme, icons, cursor, and default wallpaper
 bash install.sh --apply
 
-# 安装并同时套用红星式底部 32px 面板
+# Install and also apply the Red Star-style 32 px bottom panel
 bash install.sh --apply --panel
 ```
 
-不需要 `root` 或 `sudo`。资源只写入当前用户的
-`~/.local/share`、`~/.local/bin` 和 `~/.config`。
+`root`/`sudo` are not required. Resources are written only under the current
+user's `~/.local/share`, `~/.local/bin`, and `~/.config`.
 
-如果文件管理器解压后没有执行权限，直接使用 `bash install.sh` 即可，不需要
-先 `chmod`。
+If the file manager strips executable permissions during extraction, run the
+scripts with `bash`; there is no need to `chmod` them first.
 
-安装器还会写入用户级面板覆盖：
+The installer also writes a user-level panel override:
 
 ```text
 ~/.config/gtk-3.0/redstar-mate-user.css
-
-MATE 外观面板还会使用兼容元主题路径：`~/.themes/RedStar-MATE`。
 ```
 
-并在已有的 `~/.config/gtk-3.0/gtk.css` 开头加入一个带标记的 `@import`。原有
-`gtk.css` 内容会保留；重复安装不会重复追加，卸载时只移除本项目自己的标记块。
+For MATE Appearance, a compatibility metatheme copy is installed at:
 
-## 应用其他壁纸
+```text
+~/.themes/RedStar-MATE
+```
 
-13 张原版壁纸都在主题设置中注册。也可以用命令指定：
+The installer adds a marked `@import` block at the beginning of an existing
+`~/.config/gtk-3.0/gtk.css`. Existing `gtk.css` content is preserved. Repeated
+installations do not duplicate the import, and the uninstaller removes only
+the marked block owned by this project.
+
+## Applying Other Wallpapers
+
+All 13 original wallpapers are registered in the theme. They can also be
+selected explicitly:
 
 ```bash
 redstar-mate-apply --wallpaper 1
 redstar-mate-apply --wallpaper 13
 ```
 
-`01`–`13` 对应 `Background01.jpg`–`Background13.jpg`。
+`01`–`13` correspond to `Background01.jpg`–`Background13.jpg`.
 
-## 面板与恢复
+## Panel and Recovery
 
-原版面板是 GNOME Panel 2.30，使用 GTK 2、GConf 和 Bonobo applet；这些 applet
-不能直接装入现代 MATE。因此本包只重建外观和布局。
+The original panel is GNOME Panel 2.30, built on GTK 2, GConf, and Bonobo
+applets. Those applets cannot be installed directly into modern MATE, so this
+package reconstructs only the appearance and layout.
 
 ```bash
-# 应用布局（会先备份当前 ~/.config/mate/panel dconf）
+# Apply the layout; the current ~/.config/mate/panel dconf state is backed up first
 redstar-mate-panel
 
-# 恢复最近一次布局
+# Restore the most recent layout
 redstar-mate-restore-panel
 ```
 
-备份位于：
+Backups are stored in:
 
 ```text
 ~/.config/redstar-mate/panel-backups/
 ```
 
-脚本会先停止当前 `mate-panel`，再清空并写入 `/org/mate/panel/`，避免正在运行的
-面板立即把旧布局写回。通过 SSH 且没有 `DISPLAY` 时，只写持久化设置，不尝试启动
-图形面板；下次进入 MATE 会话即可读取新布局。
+The script first stops the running `mate-panel`, then clears and writes
+`/org/mate/panel/` so the live panel cannot immediately write the old layout
+back. When invoked over SSH without `DISPLAY`, it writes the persistent settings
+only and does not try to start a graphical panel; the next MATE session reads
+the new layout.
 
-如果当前 MATE 版本不兼容布局文件，面板可能没有完全按预期重排；运行
-`redstar-mate-restore-panel` 可立即恢复。
+If the current MATE version is incompatible with the layout file, the panel may
+not rearrange exactly as expected. Run `redstar-mate-restore-panel` to restore
+the previous layout.
 
-## 卸载
+## Uninstall
 
 ```bash
 cd redstar-mate-0.3.22
 bash uninstall.sh
 ```
 
-卸载文件不会自动改回当前桌面主题。需要时可在 MATE 的“外观”和“窗口”设置中
-选择其他主题。若要同时删除面板备份和本地配置：
+Uninstalling files does not automatically restore the current desktop theme.
+If needed, select another theme in MATE's Appearance and Window settings. To
+also remove panel backups and local configuration:
 
 ```bash
 bash uninstall.sh --purge
 ```
 
-## 目录结构
+## Repository Layout
 
 ```text
 redstar-mate-0.3.22/
@@ -185,8 +201,9 @@ redstar-mate-0.3.22/
 ├── restore-panel.sh
 ├── uninstall.sh
 ├── README.md
-├── README.en.md
+├── README.zh-CN.md
 ├── NOTICE.md
+├── NOTICE.en.md
 ├── LICENSE
 ├── COPYING.Clearlooks-Phenix
 ├── CHANGELOG.md
@@ -220,25 +237,36 @@ redstar-mate-0.3.22/
     └── config/panel-layout.ini
 ```
 
-## 已知限制
+## Known Limitations
 
-- 这是**用户级视觉包**，不是发行版 ISO 或完整桌面移植。
-- 原版面板/菜单的服务器功能没有复刻。
-- GTK 3 主题是 Clearlooks-Phenix 骨架加按 GTK 2 引擎顺序生成的边框资源，
-  不是可加载的 Clearlooks 二进制引擎。菜单高亮和面板任务按钮已改用 GTK 3
-  原生圆角边框；普通按钮仍使用九宫格边框。依赖控件任意尺寸的少数细节仍可能
-  与 2013 年版不同。
-- 老式 GTK 2 应用会直接使用包内原版 `gtkrc`；GTK 3 应用使用 CSS/图片实现。
-- 原版 `rss3` Metacity 边框来自 Mac4Lin，标题栏区域很窄，部分现代客户端装饰窗口
-  可能仍会显示自己的 header bar。
-- 部分 MATE 版本的 Marco schema 名、面板 applet 类型可能不同；脚本会尽量检测并给出提示。
+- This is a **user-level visual package**, not a distribution ISO or a complete
+  desktop-environment port.
+- The server-management features of the original panel and menus are not
+  reproduced.
+- The GTK 3 theme is the Clearlooks-Phenix skeleton plus border assets and CSS
+  generated from the GTK 2 engine drawing order. It is not a loadable
+  Clearlooks binary engine. Menu highlights and panel task buttons use native
+  GTK 3 rounded borders; ordinary buttons still use nine-slice assets. A few
+  details for controls with arbitrary sizes may differ from the 2013 original.
+- Legacy GTK 2 applications use the original `gtkrc`; GTK 3 applications use
+  CSS and image assets.
+- The original `rss3` Metacity border comes from Mac4Lin. Its titlebar area is
+  narrow, and some modern client-side-decorated windows may still show their
+  own header bar.
+- Marco schema names and panel applet types can differ between MATE versions.
+  The scripts try to detect the available schemas and report problems.
 
-## 来源与授权
+## Source and Licensing
 
-素材来自互联网流传的 `rss3_32_key_gui_20131212.iso`。详见 [NOTICE.md](NOTICE.md)。
+The material is derived from the `rss3_32_key_gui_20131212.iso` image
+circulated on the internet. See [NOTICE.en.md](NOTICE.en.md) for details and a
+component-level provenance list.
 
-- 项目新增脚本和 RSS3 专用覆盖代码：MIT
-- Clearlooks-Phenix CSS/图片骨架：GPL-3.0
-- 从 ISO 提取的主题、图标、光标、壁纸和标识：版权状态未知
+- New project scripts and RSS3-specific override code: MIT
+- Clearlooks-Phenix CSS and image skeleton: GPL-3.0
+- Themes, icons, cursors, wallpapers, and branding extracted from the ISO:
+  copyright status unclear
 
-请勿在未确认授权的情况下公开再分发从 ISO 提取的素材。
+Do not redistribute the extracted ISO assets unless you have confirmed the
+relevant rights. The repository is published for compatibility research and
+desktop-preservation work, not as a claim of ownership over those assets.
