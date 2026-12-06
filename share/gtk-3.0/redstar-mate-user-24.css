@@ -60,3 +60,53 @@ NaTrayApplet {
   margin: 2px 1px;
   padding: 0 5px;
 }
+
+/*
+ * The common sheet's active state is tuned for the taller 32 px RedStar
+ * panel and reads as a raised light button at 24 px.  Recreate the Glossy
+ * inset direction explicitly: dark top/left shadow, light bottom/right lip.
+ */
+#PanelApplet > wnck-tasklist > button:active,
+#PanelApplet > wnck-tasklist > button:checked,
+#PanelApplet > wnck-tasklist > button:active:hover,
+#PanelApplet > wnck-tasklist > button:checked:hover,
+#PanelApplet > wnck-tasklist > button:active:focus,
+#PanelApplet > wnck-tasklist > button:checked:focus,
+#PanelApplet wnck-tasklist button:active,
+#PanelApplet wnck-tasklist button:checked,
+#PanelApplet wnck-tasklist button:active:hover,
+#PanelApplet wnck-tasklist button:checked:hover,
+#PanelApplet wnck-tasklist button:active:focus,
+#PanelApplet wnck-tasklist button:checked:focus,
+#PanelApplet button#tasklist-button:active,
+#PanelApplet button#tasklist-button:checked,
+#PanelApplet button#tasklist-button:active:hover,
+#PanelApplet button#tasklist-button:checked:hover,
+#PanelApplet button#tasklist-button:active:focus,
+#PanelApplet button#tasklist-button:checked:focus,
+.mate-panel-menu-bar #PanelApplet > wnck-tasklist > button:active,
+.mate-panel-menu-bar #PanelApplet > wnck-tasklist > button:checked,
+.mate-panel-menu-bar #PanelApplet > wnck-tasklist > button:active:hover,
+.mate-panel-menu-bar #PanelApplet > wnck-tasklist > button:checked:hover,
+.mate-panel-menu-bar #PanelApplet wnck-tasklist button:active,
+.mate-panel-menu-bar #PanelApplet wnck-tasklist button:checked,
+.mate-panel-menu-bar #PanelApplet wnck-tasklist button:active:hover,
+.mate-panel-menu-bar #PanelApplet wnck-tasklist button:checked:hover,
+.mate-panel-menu-bar #PanelApplet button#tasklist-button:active,
+.mate-panel-menu-bar #PanelApplet button#tasklist-button:checked,
+.mate-panel-menu-bar #PanelApplet button#tasklist-button:active:hover,
+.mate-panel-menu-bar #PanelApplet button#tasklist-button:checked:hover {
+  color: #000000;
+  border: 1px solid #817d77;
+  border-radius: 3px;
+  outline: none;
+  background-color: #d5d2cd;
+  background-image:
+    linear-gradient(to right, rgba(83, 78, 73, 0.58), rgba(83, 78, 73, 0) 3px),
+    linear-gradient(to bottom, rgba(83, 78, 73, 0.58), rgba(83, 78, 73, 0) 3px),
+    linear-gradient(to bottom, #f3eee8 0%, #e1dcd5 48%, #d5d2cd 50%, #e8e3dd 100%);
+  box-shadow:
+    inset 0 -1px rgba(255, 250, 245, 0.78),
+    inset -1px 0 rgba(255, 250, 245, 0.68);
+  text-shadow: none;
+}
