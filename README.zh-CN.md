@@ -9,7 +9,15 @@
 
 > 这是视觉和桌面布局复刻，不是把原版 GNOME 2/Bonobo/GConf 二进制移植到 MATE。
 > 包内不包含红星服务器工具，也不能让普通 MATE 系统获得原发行版的管理功能。
-> 预览图是在 MATE 会话中使用本包主题的实际截图。
+> 以下截图均是在 Debian 13 MATE 会话中使用本包主题的实际运行效果。
+
+### 普通 24px 上下双面板布局
+
+![RedStar-MATE 24px 上下双面板桌面截图](preview/redstar-mate-panel-24.png)
+
+### GTK 3 控件总览（`gtk3-widget-factory`）
+
+![RedStar-MATE gtk3-widget-factory 实机截图](preview/redstar-mate-widget-factory.png)
 
 ## 复刻了什么
 
@@ -220,7 +228,9 @@ redstar-mate-0.3.23/
 ├── CHANGELOG.md
 ├── VERSION
 ├── preview/
-│   └── redstar-mate-screenshot.png
+│   ├── redstar-mate-screenshot.png
+│   ├── redstar-mate-panel-24.png
+│   └── redstar-mate-widget-factory.png
 ├── tools/
 │   ├── generate-glossy-assets.py
 │   ├── generate-preview.py

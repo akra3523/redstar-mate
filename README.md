@@ -12,7 +12,15 @@ adapted for modern MATE desktops.
 > GNOME 2/Bonobo/GConf binaries to MATE.
 > The package does not contain Red Star server tools and does not give a normal
 > MATE system the management features of the original distribution.
-> The screenshot above was taken in a MATE session using this package.
+> The screenshots below were captured in a real Debian 13 MATE session using this package.
+
+### 24 px Standard MATE Panel Layout
+
+![RedStar-MATE with 24 px top/bottom MATE panels](preview/redstar-mate-panel-24.png)
+
+### GTK 3 Controls (`gtk3-widget-factory`)
+
+![RedStar-MATE in gtk3-widget-factory](preview/redstar-mate-widget-factory.png)
 
 ## What Is Reproduced
 
@@ -238,7 +246,9 @@ redstar-mate-0.3.23/
 ├── CHANGELOG.md
 ├── VERSION
 ├── preview/
-│   └── redstar-mate-screenshot.png
+│   ├── redstar-mate-screenshot.png
+│   ├── redstar-mate-panel-24.png
+│   └── redstar-mate-widget-factory.png
 ├── tools/
 │   ├── generate-glossy-assets.py
 │   ├── generate-preview.py
