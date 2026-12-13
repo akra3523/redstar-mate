@@ -290,13 +290,100 @@ menu,
 .menu,
 .context-menu,
 popover.background {
-  padding: 2px;
+  padding: 4px;
   color: #000000;
   border: 1px solid #a19b93;
-  border-radius: 0;
+  border-radius: 2px;
   background-color: #fffaf3;
   background-image: none;
-  box-shadow: 2px 2px 3px rgba(0, 0, 0, 0.30);
+  box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.28);
+}
+
+popover.background > stack,
+popover.background > box,
+popover.background > list {
+  background-color: transparent;
+}
+
+popover modelbutton,
+popover.background modelbutton,
+modelbutton.flat {
+  min-height: 20px;
+  padding: 3px 8px;
+  color: #000000;
+  border: 1px solid transparent;
+  border-image: none;
+  border-radius: 3px;
+  background-color: transparent;
+  background-image: none;
+  background-clip: border-box;
+  box-shadow: none;
+  text-shadow: none;
+}
+
+popover modelbutton:hover,
+popover modelbutton:focus,
+popover.background modelbutton:hover,
+popover.background modelbutton:focus,
+modelbutton.flat:hover,
+modelbutton.flat:focus {
+  color: #ffffff;
+  border: 1px solid #55718c;
+  border-image: none;
+  border-radius: 3px;
+  background-color: #529ce2;
+  background-image: linear-gradient(
+    to bottom,
+    #4aa5f9 0%,
+    #519fe8 50%,
+    #529ce2 50%,
+    #519fe8 100%);
+  background-clip: border-box;
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.25);
+  text-shadow: none;
+}
+
+popover modelbutton:active,
+popover modelbutton:checked,
+popover.background modelbutton:active,
+popover.background modelbutton:checked,
+modelbutton.flat:active,
+modelbutton.flat:checked {
+  color: #000000;
+  border: 1px solid #858481;
+  border-image: none;
+  border-radius: 3px;
+  background-color: #d5d2cd;
+  background-image:
+    linear-gradient(to right, rgba(126, 119, 112, 0.58), rgba(126, 119, 112, 0) 3px),
+    linear-gradient(to bottom, rgba(126, 119, 112, 0.58), rgba(126, 119, 112, 0) 3px),
+    linear-gradient(
+      to bottom,
+      #f7f3ec 0%,
+      #e6e3dd 50%,
+      #d5d2cd 50%,
+      #e6e3dd 100%);
+  box-shadow: none;
+  text-shadow: none;
+}
+
+popover modelbutton:disabled,
+popover.background modelbutton:disabled,
+modelbutton.flat:disabled {
+  color: #99938b;
+  border-color: transparent;
+  background-color: transparent;
+  background-image: none;
+  box-shadow: none;
+  text-shadow: none;
+}
+
+popover separator,
+popover.background separator {
+  min-height: 1px;
+  margin: 3px 4px;
+  background-color: #aaa49d;
+  box-shadow: 0 1px rgba(255, 255, 255, 0.72);
 }
 
 menu menuitem,
@@ -1115,18 +1202,28 @@ button#tasklist-button:disabled {
   text-shadow: none;
 }
 
-/* Clock and tray applets stay unboxed. */
-#PanelApplet > #clock-applet-button,
-#PanelApplet #clock-applet-button,
-#PanelApplet > #showdesktop-button,
-#PanelApplet #showdesktop-button,
-#showdesktop-button,
-#clock-applet-button,
+/* Clock and tray applets stay unboxed at rest; hover/active keep identical 1 px border geometry. */
 na-tray-applet {
   padding: 0 3px;
   border: 0;
   border-image: none;
   border-radius: 0;
+  background-color: transparent;
+  background-image: none;
+  box-shadow: none;
+  text-shadow: none;
+}
+
+#PanelApplet > #clock-applet-button,
+#PanelApplet #clock-applet-button,
+#PanelApplet > #showdesktop-button,
+#PanelApplet #showdesktop-button,
+#showdesktop-button,
+#clock-applet-button {
+  padding: 0 3px;
+  border: 1px solid transparent;
+  border-image: none;
+  border-radius: 3px;
   background-color: transparent;
   background-image: none;
   box-shadow: none;
@@ -1139,7 +1236,10 @@ na-tray-applet {
 #PanelApplet #showdesktop-button:hover,
 #showdesktop-button:hover,
 #clock-applet-button:hover {
-  border-image: url("img/redstar/button-hover-frame.svg") 3 / 3px repeat;
+  padding: 0 3px;
+  border: 1px solid #62809d;
+  border-image: none;
+  border-radius: 3px;
   background-color: #97bde0;
   background-image: linear-gradient(
     to bottom,
@@ -1147,6 +1247,31 @@ na-tray-applet {
     #9dc9f2 50%,
     #97bde0 50%,
     #9dc9f2 100%);
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.62);
+}
+
+#PanelApplet > #clock-applet-button:active,
+#PanelApplet > #clock-applet-button:checked,
+#PanelApplet #clock-applet-button:active,
+#PanelApplet #clock-applet-button:checked,
+#PanelApplet > #showdesktop-button:active,
+#PanelApplet > #showdesktop-button:checked,
+#PanelApplet #showdesktop-button:active,
+#PanelApplet #showdesktop-button:checked,
+#showdesktop-button:active,
+#showdesktop-button:checked,
+#clock-applet-button:active,
+#clock-applet-button:checked {
+  padding: 0 3px;
+  border: 1px solid #817d77;
+  border-image: none;
+  border-radius: 3px;
+  background-color: #d5d2cd;
+  background-image:
+    linear-gradient(to right, rgba(126, 119, 112, 0.58), rgba(126, 119, 112, 0) 3px),
+    linear-gradient(to bottom, rgba(126, 119, 112, 0.58), rgba(126, 119, 112, 0) 3px),
+    linear-gradient(to bottom, #f7f3ec 0%, #e6e3dd 50%, #d5d2cd 50%, #e6e3dd 100%);
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.48);
 }
 
 PanelSeparator,
@@ -1189,24 +1314,170 @@ PanelApplet.wnck-applet .wnck-pager:selected {
     #9dc9f2 100%);
 }
 
-/****************************
- * Keep CSD title decoration *
- ****************************/
+/*************************************************
+ * Keep CSD titlebars and Mac4Lin tri-color orbs *
+ *************************************************/
 
-button.titlebutton,
-button.titlebutton:hover,
-button.titlebutton:active,
-headerbar button.titlebutton,
-.titlebar button.titlebutton {
-  min-height: 0;
+headerbar:backdrop,
+.titlebar:backdrop {
+  color: #666666;
+  border-bottom-color: #b4aea6;
+  background-color: #e4dfd8;
+  background-image: linear-gradient(
+    to bottom,
+    #f0ece6 0%,
+    #e6e1da 50%,
+    #dcd7d0 100%);
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.56);
+}
+
+headerbar button.titlebutton:not(.close):not(.minimize):not(.maximize),
+.titlebar button.titlebutton:not(.close):not(.minimize):not(.maximize) {
+  min-width: 22px;
+  min-height: 22px;
+  padding: 0 2px;
+  border: 1px solid transparent;
+  border-image: none;
+  border-radius: 3px;
+  background-color: transparent;
+  background-image: none;
+  box-shadow: none;
+  text-shadow: none;
+}
+
+headerbar button.titlebutton:not(.close):not(.minimize):not(.maximize):hover,
+.titlebar button.titlebutton:not(.close):not(.minimize):not(.maximize):hover {
+  border-color: #62809d;
+  background-color: #97bde0;
+  background-image: linear-gradient(
+    to bottom,
+    #9fd1ff 0%,
+    #9dc9f2 50%,
+    #97bde0 50%,
+    #9dc9f2 100%);
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.62);
+}
+
+headerbar button.titlebutton:not(.close):not(.minimize):not(.maximize):active,
+headerbar button.titlebutton:not(.close):not(.minimize):not(.maximize):checked,
+.titlebar button.titlebutton:not(.close):not(.minimize):not(.maximize):active,
+.titlebar button.titlebutton:not(.close):not(.minimize):not(.maximize):checked {
+  border-color: #858481;
+  background-color: #d5d2cd;
+  background-image:
+    linear-gradient(to right, rgba(126, 119, 112, 0.58), rgba(126, 119, 112, 0) 3px),
+    linear-gradient(to bottom, rgba(126, 119, 112, 0.58), rgba(126, 119, 112, 0) 3px),
+    linear-gradient(
+      to bottom,
+      #f7f3ec 0%,
+      #e6e3dd 50%,
+      #d5d2cd 50%,
+      #e6e3dd 100%);
+  box-shadow: none;
+}
+
+headerbar button.titlebutton.close,
+headerbar button.titlebutton.minimize,
+headerbar button.titlebutton.maximize,
+.titlebar button.titlebutton.close,
+.titlebar button.titlebutton.minimize,
+.titlebar button.titlebutton.maximize {
+  min-width: 16px;
+  min-height: 23px;
+  margin: 0 2px;
   padding: 0;
   border: 0;
   border-image: none;
   border-radius: 0;
   background-color: transparent;
-  background-image: none;
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: 16px 23px;
   box-shadow: none;
   text-shadow: none;
+}
+
+headerbar button.titlebutton.close image,
+headerbar button.titlebutton.minimize image,
+headerbar button.titlebutton.maximize image,
+.titlebar button.titlebutton.close image,
+.titlebar button.titlebutton.minimize image,
+.titlebar button.titlebutton.maximize image {
+  color: transparent;
+  opacity: 0;
+  -gtk-icon-shadow: none;
+}
+
+headerbar button.titlebutton.close,
+.titlebar button.titlebutton.close {
+  background-image: url("../metacity-1/button-close-unfocused.png");
+}
+
+headerbar button.titlebutton.close:hover,
+headerbar button.titlebutton.close:backdrop:hover,
+.titlebar button.titlebutton.close:hover,
+.titlebar button.titlebutton.close:backdrop:hover {
+  background-image: url("../metacity-1/button-close-focused.png");
+}
+
+headerbar button.titlebutton.close:active,
+headerbar button.titlebutton.close:active:hover,
+headerbar button.titlebutton.close:backdrop:active,
+.titlebar button.titlebutton.close:active,
+.titlebar button.titlebutton.close:active:hover,
+.titlebar button.titlebutton.close:backdrop:active {
+  background-image: url("../metacity-1/button-close-pressed.png");
+}
+
+headerbar button.titlebutton.minimize,
+.titlebar button.titlebutton.minimize {
+  background-image: url("../metacity-1/button-minimize-unfocused.png");
+}
+
+headerbar button.titlebutton.minimize:hover,
+headerbar button.titlebutton.minimize:backdrop:hover,
+.titlebar button.titlebutton.minimize:hover,
+.titlebar button.titlebutton.minimize:backdrop:hover {
+  background-image: url("../metacity-1/button-minimize-focused.png");
+}
+
+headerbar button.titlebutton.minimize:active,
+headerbar button.titlebutton.minimize:active:hover,
+headerbar button.titlebutton.minimize:backdrop:active,
+.titlebar button.titlebutton.minimize:active,
+.titlebar button.titlebutton.minimize:active:hover,
+.titlebar button.titlebutton.minimize:backdrop:active {
+  background-image: url("../metacity-1/button-minimize-pressed.png");
+}
+
+headerbar button.titlebutton.maximize,
+.titlebar button.titlebutton.maximize {
+  background-image: url("../metacity-1/button-maximize-unfocused.png");
+}
+
+headerbar button.titlebutton.maximize:hover,
+headerbar button.titlebutton.maximize:backdrop:hover,
+.titlebar button.titlebutton.maximize:hover,
+.titlebar button.titlebutton.maximize:backdrop:hover {
+  background-image: url("../metacity-1/button-maximize-focused.png");
+}
+
+headerbar button.titlebutton.maximize:active,
+headerbar button.titlebutton.maximize:active:hover,
+headerbar button.titlebutton.maximize:backdrop:active,
+.titlebar button.titlebutton.maximize:active,
+.titlebar button.titlebutton.maximize:active:hover,
+.titlebar button.titlebutton.maximize:backdrop:active {
+  background-image: url("../metacity-1/button-maximize-pressed.png");
+}
+
+headerbar button.titlebutton.close:backdrop,
+headerbar button.titlebutton.minimize:backdrop,
+headerbar button.titlebutton.maximize:backdrop,
+.titlebar button.titlebutton.close:backdrop,
+.titlebar button.titlebutton.minimize:backdrop,
+.titlebar button.titlebutton.maximize:backdrop {
+  background-image: url("../metacity-1/button-insensitive.png");
 }
 
 button.titlebutton:focus,
@@ -1225,20 +1496,14 @@ headerbar button.titlebutton:focus,
  * Clearlooks geometry.  Keep geometry in this final layer so every state uses
  * the frame size that belongs to the SVG slice. */
 
-button:not(.titlebutton):hover,
-button:not(.titlebutton):active,
-button:not(.titlebutton):checked,
-button:not(.titlebutton):disabled,
-button:not(.titlebutton):active:hover,
-button:not(.titlebutton):checked:hover,
-button:not(.titlebutton):active:focus,
-button:not(.titlebutton):checked:focus,
-button.flat:hover,
-button.flat:active,
-button.flat:checked,
-toolbar button:hover,
-toolbar button:active,
-toolbar button:checked {
+button:not(.titlebutton):not(.flat):hover,
+button:not(.titlebutton):not(.flat):active,
+button:not(.titlebutton):not(.flat):checked,
+button:not(.titlebutton):not(.flat):disabled,
+button:not(.titlebutton):not(.flat):active:hover,
+button:not(.titlebutton):not(.flat):checked:hover,
+button:not(.titlebutton):not(.flat):active:focus,
+button:not(.titlebutton):not(.flat):checked:focus {
   border-width: 3px;
   border-style: solid;
   border-color: transparent;
@@ -1394,17 +1659,6 @@ button#tasklist-button:checked {
 wnck-tasklist > button:disabled,
 button#tasklist-button:disabled {
   border-color: #b8b2aa;
-}
-
-#PanelApplet > #clock-applet-button:hover,
-#PanelApplet #clock-applet-button:hover,
-#PanelApplet > #showdesktop-button:hover,
-#PanelApplet #showdesktop-button:hover,
-#showdesktop-button:hover,
-#clock-applet-button:hover {
-  border-width: 3px;
-  border-style: solid;
-  border-color: transparent;
 }
 
 
@@ -1830,6 +2084,59 @@ row:selected {
   text-shadow: 0 -1px rgba(25, 64, 99, 0.42);
 }
 
+treeview.view:selected:backdrop,
+iconview:selected:backdrop,
+list row:selected:backdrop,
+row:selected:backdrop {
+  color: #ffffff;
+  border-color: #4577a6;
+  background-color: #4d89c2;
+  background-image: linear-gradient(
+    to bottom,
+    #68a5d8 0%,
+    #5392c9 48%,
+    #4d89c2 50%,
+    #4580b5 100%);
+  text-shadow: none;
+}
+
+list row:selected label,
+row:selected label,
+list row:selected:backdrop label,
+row:selected:backdrop label,
+label:backdrop:selected,
+label selection:backdrop,
+entry selection:backdrop,
+textview text selection:backdrop {
+  background-color: #4d89c2;
+  color: #ffffff;
+}
+
+list row:selected label,
+row:selected label,
+list row:selected:backdrop label,
+row:selected:backdrop label {
+  background-color: transparent;
+}
+
+/* RSS3 gtkrc nautilus_location extra view banner (Trash / Search / Info). */
+#caja-extra-view-widget,
+.caja-extra-view-widget,
+.caja-trash-bar,
+.caja-search-bar {
+  color: #000000;
+  border-bottom: 1px solid #6c90b0;
+  background-color: #97bde0;
+  background-image: linear-gradient(
+    to bottom,
+    #c0daf2 0%,
+    #aecfed 50%,
+    #9cc3e6 50%,
+    #accce9 100%);
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.65);
+  text-shadow: 0 1px rgba(255, 255, 255, 0.55);
+}
+
 treeview.view.separator {
   min-height: 1px;
   color: #d0cbc4;
@@ -2124,13 +2431,72 @@ calendar:selected {
  * Application toolbar state and icon cleanup *
  **********************************************/
 
-.caja-navigation-window toolbar.primary-toolbar button,
-.caja-navigation-window toolbar.primary-toolbar toolbutton button,
-.pluma-window toolbar.primary-toolbar button,
-.pluma-window toolbar.primary-toolbar toolbutton button {
+.caja-navigation-window toolbar.primary-toolbar button:not(.combo):not(.raised),
+.caja-navigation-window toolbar.primary-toolbar button:not(.combo):not(.raised):hover,
+.caja-navigation-window toolbar.primary-toolbar button:not(.combo):not(.raised):focus,
+.caja-navigation-window toolbar.primary-toolbar button:not(.combo):not(.raised):hover:focus,
+.caja-navigation-window toolbar.primary-toolbar button:not(.combo):not(.raised):active,
+.caja-navigation-window toolbar.primary-toolbar button:not(.combo):not(.raised):checked,
+.caja-navigation-window toolbar.primary-toolbar button:not(.combo):not(.raised):active:hover,
+.caja-navigation-window toolbar.primary-toolbar button:not(.combo):not(.raised):checked:hover,
+.caja-navigation-window toolbar.primary-toolbar button:not(.combo):not(.raised):active:focus,
+.caja-navigation-window toolbar.primary-toolbar button:not(.combo):not(.raised):checked:focus,
+.caja-navigation-window toolbar.primary-toolbar button:not(.combo):not(.raised):active:focus:hover,
+.caja-navigation-window toolbar.primary-toolbar button:not(.combo):not(.raised):checked:focus:hover,
+.caja-navigation-window toolbar.primary-toolbar button:not(.combo):not(.raised):disabled,
+.caja-navigation-window toolbar.primary-toolbar button:not(.combo):not(.raised):disabled:active,
+.caja-navigation-window toolbar.primary-toolbar button:not(.combo):not(.raised):disabled:checked,
+.caja-navigation-window toolbar.primary-toolbar toolbutton button:not(.combo):not(.raised),
+.caja-navigation-window toolbar.primary-toolbar toolbutton button:not(.combo):not(.raised):hover,
+.caja-navigation-window toolbar.primary-toolbar toolbutton button:not(.combo):not(.raised):focus,
+.caja-navigation-window toolbar.primary-toolbar toolbutton button:not(.combo):not(.raised):hover:focus,
+.caja-navigation-window toolbar.primary-toolbar toolbutton button:not(.combo):not(.raised):active,
+.caja-navigation-window toolbar.primary-toolbar toolbutton button:not(.combo):not(.raised):checked,
+.caja-navigation-window toolbar.primary-toolbar toolbutton button:not(.combo):not(.raised):active:hover,
+.caja-navigation-window toolbar.primary-toolbar toolbutton button:not(.combo):not(.raised):checked:hover,
+.caja-navigation-window toolbar.primary-toolbar toolbutton button:not(.combo):not(.raised):active:focus,
+.caja-navigation-window toolbar.primary-toolbar toolbutton button:not(.combo):not(.raised):checked:focus,
+.caja-navigation-window toolbar.primary-toolbar toolbutton button:not(.combo):not(.raised):active:focus:hover,
+.caja-navigation-window toolbar.primary-toolbar toolbutton button:not(.combo):not(.raised):checked:focus:hover,
+.caja-navigation-window toolbar.primary-toolbar toolbutton button:not(.combo):not(.raised):disabled,
+.caja-navigation-window toolbar.primary-toolbar toolbutton button:not(.combo):not(.raised):disabled:active,
+.caja-navigation-window toolbar.primary-toolbar toolbutton button:not(.combo):not(.raised):disabled:checked,
+.pluma-window toolbar.primary-toolbar button:not(.combo):not(.raised),
+.pluma-window toolbar.primary-toolbar button:not(.combo):not(.raised):hover,
+.pluma-window toolbar.primary-toolbar button:not(.combo):not(.raised):focus,
+.pluma-window toolbar.primary-toolbar button:not(.combo):not(.raised):hover:focus,
+.pluma-window toolbar.primary-toolbar button:not(.combo):not(.raised):active,
+.pluma-window toolbar.primary-toolbar button:not(.combo):not(.raised):checked,
+.pluma-window toolbar.primary-toolbar button:not(.combo):not(.raised):active:hover,
+.pluma-window toolbar.primary-toolbar button:not(.combo):not(.raised):checked:hover,
+.pluma-window toolbar.primary-toolbar button:not(.combo):not(.raised):active:focus,
+.pluma-window toolbar.primary-toolbar button:not(.combo):not(.raised):checked:focus,
+.pluma-window toolbar.primary-toolbar button:not(.combo):not(.raised):active:focus:hover,
+.pluma-window toolbar.primary-toolbar button:not(.combo):not(.raised):checked:focus:hover,
+.pluma-window toolbar.primary-toolbar button:not(.combo):not(.raised):disabled,
+.pluma-window toolbar.primary-toolbar button:not(.combo):not(.raised):disabled:active,
+.pluma-window toolbar.primary-toolbar button:not(.combo):not(.raised):disabled:checked,
+.pluma-window toolbar.primary-toolbar toolbutton button:not(.combo):not(.raised),
+.pluma-window toolbar.primary-toolbar toolbutton button:not(.combo):not(.raised):hover,
+.pluma-window toolbar.primary-toolbar toolbutton button:not(.combo):not(.raised):focus,
+.pluma-window toolbar.primary-toolbar toolbutton button:not(.combo):not(.raised):hover:focus,
+.pluma-window toolbar.primary-toolbar toolbutton button:not(.combo):not(.raised):active,
+.pluma-window toolbar.primary-toolbar toolbutton button:not(.combo):not(.raised):checked,
+.pluma-window toolbar.primary-toolbar toolbutton button:not(.combo):not(.raised):active:hover,
+.pluma-window toolbar.primary-toolbar toolbutton button:not(.combo):not(.raised):checked:hover,
+.pluma-window toolbar.primary-toolbar toolbutton button:not(.combo):not(.raised):active:focus,
+.pluma-window toolbar.primary-toolbar toolbutton button:not(.combo):not(.raised):checked:focus,
+.pluma-window toolbar.primary-toolbar toolbutton button:not(.combo):not(.raised):active:focus:hover,
+.pluma-window toolbar.primary-toolbar toolbutton button:not(.combo):not(.raised):checked:focus:hover,
+.pluma-window toolbar.primary-toolbar toolbutton button:not(.combo):not(.raised):disabled,
+.pluma-window toolbar.primary-toolbar toolbutton button:not(.combo):not(.raised):disabled:active,
+.pluma-window toolbar.primary-toolbar toolbutton button:not(.combo):not(.raised):disabled:checked {
   min-height: 18px;
+  margin: 0;
   padding: 2px 4px;
-  border: 3px solid transparent;
+  border-width: 3px;
+  border-style: solid;
+  border-color: transparent;
   border-image: none;
   border-radius: 3px;
   background-color: transparent;
@@ -2140,10 +2506,14 @@ calendar:selected {
   text-shadow: none;
 }
 
-.caja-navigation-window toolbar.primary-toolbar button:hover,
-.caja-navigation-window toolbar.primary-toolbar toolbutton button:hover,
-.pluma-window toolbar.primary-toolbar button:hover,
-.pluma-window toolbar.primary-toolbar toolbutton button:hover {
+.caja-navigation-window toolbar.primary-toolbar button:not(.combo):not(.raised):hover,
+.caja-navigation-window toolbar.primary-toolbar button:not(.combo):not(.raised):hover:focus,
+.caja-navigation-window toolbar.primary-toolbar toolbutton button:not(.combo):not(.raised):hover,
+.caja-navigation-window toolbar.primary-toolbar toolbutton button:not(.combo):not(.raised):hover:focus,
+.pluma-window toolbar.primary-toolbar button:not(.combo):not(.raised):hover,
+.pluma-window toolbar.primary-toolbar button:not(.combo):not(.raised):hover:focus,
+.pluma-window toolbar.primary-toolbar toolbutton button:not(.combo):not(.raised):hover,
+.pluma-window toolbar.primary-toolbar toolbutton button:not(.combo):not(.raised):hover:focus {
   border-image: url("img/redstar/button-hover-frame.svg") 3 / 3px repeat;
   background-color: #97bde0;
   background-image: linear-gradient(
@@ -2154,14 +2524,38 @@ calendar:selected {
     #9dc9f2 100%);
 }
 
-.caja-navigation-window toolbar.primary-toolbar button:active,
-.caja-navigation-window toolbar.primary-toolbar button:checked,
-.caja-navigation-window toolbar.primary-toolbar toolbutton button:active,
-.caja-navigation-window toolbar.primary-toolbar toolbutton button:checked,
-.pluma-window toolbar.primary-toolbar button:active,
-.pluma-window toolbar.primary-toolbar button:checked,
-.pluma-window toolbar.primary-toolbar toolbutton button:active,
-.pluma-window toolbar.primary-toolbar toolbutton button:checked {
+.caja-navigation-window toolbar.primary-toolbar button:not(.combo):not(.raised):active,
+.caja-navigation-window toolbar.primary-toolbar button:not(.combo):not(.raised):checked,
+.caja-navigation-window toolbar.primary-toolbar button:not(.combo):not(.raised):active:hover,
+.caja-navigation-window toolbar.primary-toolbar button:not(.combo):not(.raised):checked:hover,
+.caja-navigation-window toolbar.primary-toolbar button:not(.combo):not(.raised):active:focus,
+.caja-navigation-window toolbar.primary-toolbar button:not(.combo):not(.raised):checked:focus,
+.caja-navigation-window toolbar.primary-toolbar button:not(.combo):not(.raised):active:focus:hover,
+.caja-navigation-window toolbar.primary-toolbar button:not(.combo):not(.raised):checked:focus:hover,
+.caja-navigation-window toolbar.primary-toolbar toolbutton button:not(.combo):not(.raised):active,
+.caja-navigation-window toolbar.primary-toolbar toolbutton button:not(.combo):not(.raised):checked,
+.caja-navigation-window toolbar.primary-toolbar toolbutton button:not(.combo):not(.raised):active:hover,
+.caja-navigation-window toolbar.primary-toolbar toolbutton button:not(.combo):not(.raised):checked:hover,
+.caja-navigation-window toolbar.primary-toolbar toolbutton button:not(.combo):not(.raised):active:focus,
+.caja-navigation-window toolbar.primary-toolbar toolbutton button:not(.combo):not(.raised):checked:focus,
+.caja-navigation-window toolbar.primary-toolbar toolbutton button:not(.combo):not(.raised):active:focus:hover,
+.caja-navigation-window toolbar.primary-toolbar toolbutton button:not(.combo):not(.raised):checked:focus:hover,
+.pluma-window toolbar.primary-toolbar button:not(.combo):not(.raised):active,
+.pluma-window toolbar.primary-toolbar button:not(.combo):not(.raised):checked,
+.pluma-window toolbar.primary-toolbar button:not(.combo):not(.raised):active:hover,
+.pluma-window toolbar.primary-toolbar button:not(.combo):not(.raised):checked:hover,
+.pluma-window toolbar.primary-toolbar button:not(.combo):not(.raised):active:focus,
+.pluma-window toolbar.primary-toolbar button:not(.combo):not(.raised):checked:focus,
+.pluma-window toolbar.primary-toolbar button:not(.combo):not(.raised):active:focus:hover,
+.pluma-window toolbar.primary-toolbar button:not(.combo):not(.raised):checked:focus:hover,
+.pluma-window toolbar.primary-toolbar toolbutton button:not(.combo):not(.raised):active,
+.pluma-window toolbar.primary-toolbar toolbutton button:not(.combo):not(.raised):checked,
+.pluma-window toolbar.primary-toolbar toolbutton button:not(.combo):not(.raised):active:hover,
+.pluma-window toolbar.primary-toolbar toolbutton button:not(.combo):not(.raised):checked:hover,
+.pluma-window toolbar.primary-toolbar toolbutton button:not(.combo):not(.raised):active:focus,
+.pluma-window toolbar.primary-toolbar toolbutton button:not(.combo):not(.raised):checked:focus,
+.pluma-window toolbar.primary-toolbar toolbutton button:not(.combo):not(.raised):active:focus:hover,
+.pluma-window toolbar.primary-toolbar toolbutton button:not(.combo):not(.raised):checked:focus:hover {
   border-image: url("img/redstar/button-active-frame.svg") 3 / 3px repeat;
   background-color: #d5d2cd;
   background-image:
@@ -2175,10 +2569,18 @@ calendar:selected {
       #e6e3dd 100%);
 }
 
-.caja-navigation-window toolbar.primary-toolbar button:disabled,
-.caja-navigation-window toolbar.primary-toolbar toolbutton button:disabled,
-.pluma-window toolbar.primary-toolbar button:disabled,
-.pluma-window toolbar.primary-toolbar toolbutton button:disabled {
+.caja-navigation-window toolbar.primary-toolbar button:not(.combo):not(.raised):disabled,
+.caja-navigation-window toolbar.primary-toolbar button:not(.combo):not(.raised):disabled:active,
+.caja-navigation-window toolbar.primary-toolbar button:not(.combo):not(.raised):disabled:checked,
+.caja-navigation-window toolbar.primary-toolbar toolbutton button:not(.combo):not(.raised):disabled,
+.caja-navigation-window toolbar.primary-toolbar toolbutton button:not(.combo):not(.raised):disabled:active,
+.caja-navigation-window toolbar.primary-toolbar toolbutton button:not(.combo):not(.raised):disabled:checked,
+.pluma-window toolbar.primary-toolbar button:not(.combo):not(.raised):disabled,
+.pluma-window toolbar.primary-toolbar button:not(.combo):not(.raised):disabled:active,
+.pluma-window toolbar.primary-toolbar button:not(.combo):not(.raised):disabled:checked,
+.pluma-window toolbar.primary-toolbar toolbutton button:not(.combo):not(.raised):disabled,
+.pluma-window toolbar.primary-toolbar toolbutton button:not(.combo):not(.raised):disabled:active,
+.pluma-window toolbar.primary-toolbar toolbutton button:not(.combo):not(.raised):disabled:checked {
   color: #8d8984;
   border-image: none;
   background-color: transparent;
@@ -2543,18 +2945,89 @@ menubar > menuitem:disabled *,
   -gtk-icon-effect: dim;
 }
 
-/* 0.3.10 toolbar hover/active frame.  GTK 3 does not reliably clip a repeated
- * border-image to border-radius, so the old nine-slice frame produced square
- * blue corners in the appearance preview.  Keep the 3 px allocation border
- * transparent and paint a native rounded 1 px ring with box-shadow instead. */
-toolbar button:hover,
-toolbar toolbutton button:hover,
-toolbar > toolitem > button:hover,
-toolbar > toolitem > toolbutton > button:hover,
+/* 0.3.10 toolbar hover/active frame and constant button geometry across states.
+ * Keep padding (4px 6px) + border (1px) = 5px vertical / 7px horizontal per side
+ * locked across normal, focus, hover, active, checked and disabled states so
+ * hovering or clicking any toolbar icon never changes toolbar height or shifts
+ * neighbouring buttons, even on horizontal/primary/inline toolbars where
+ * gtk-widgets.css and gtk-widgets-img.css carry higher-specificity rules. */
+toolbar button:not(.combo):not(.raised),
+toolbar.horizontal button:not(.combo):not(.raised),
+toolbar.primary-toolbar button:not(.combo):not(.raised),
+toolbar.inline-toolbar button:not(.combo):not(.raised),
+toolbar.horizontal.primary-toolbar button:not(.combo):not(.raised),
+toolbar.horizontal.inline-toolbar button:not(.combo):not(.raised),
+toolbar button:not(.combo):not(.raised):focus,
+toolbar.horizontal button:not(.combo):not(.raised):focus,
+toolbar.primary-toolbar button:not(.combo):not(.raised):focus,
+toolbar.inline-toolbar button:not(.combo):not(.raised):focus,
+toolbar.horizontal.primary-toolbar button:not(.combo):not(.raised):focus,
+toolbar.horizontal.inline-toolbar button:not(.combo):not(.raised):focus,
+toolbar toolbutton button:not(.combo):not(.raised),
+toolbar.horizontal toolbutton button:not(.combo):not(.raised),
+toolbar.primary-toolbar toolbutton button:not(.combo):not(.raised),
+toolbar.inline-toolbar toolbutton button:not(.combo):not(.raised),
+toolbar.horizontal.primary-toolbar toolbutton button:not(.combo):not(.raised),
+toolbar.horizontal.inline-toolbar toolbutton button:not(.combo):not(.raised),
+toolbar toolbutton button:not(.combo):not(.raised):focus,
+toolbar.horizontal toolbutton button:not(.combo):not(.raised):focus,
+toolbar.primary-toolbar toolbutton button:not(.combo):not(.raised):focus,
+toolbar.inline-toolbar toolbutton button:not(.combo):not(.raised):focus,
+toolbar.horizontal.primary-toolbar toolbutton button:not(.combo):not(.raised):focus,
+toolbar.horizontal.inline-toolbar toolbutton button:not(.combo):not(.raised):focus,
+toolbar button:not(.combo):not(.raised):disabled,
+toolbar.horizontal button:not(.combo):not(.raised):disabled,
+toolbar.primary-toolbar button:not(.combo):not(.raised):disabled,
+toolbar.inline-toolbar button:not(.combo):not(.raised):disabled,
+toolbar.horizontal.primary-toolbar button:not(.combo):not(.raised):disabled,
+toolbar.horizontal.inline-toolbar button:not(.combo):not(.raised):disabled,
+toolbar toolbutton button:not(.combo):not(.raised):disabled,
+toolbar.horizontal toolbutton button:not(.combo):not(.raised):disabled,
+toolbar.primary-toolbar toolbutton button:not(.combo):not(.raised):disabled,
+toolbar.inline-toolbar toolbutton button:not(.combo):not(.raised):disabled {
+  min-height: 18px;
+  margin: 0;
+  padding: 4px 6px;
+  border: 1px solid transparent;
+  border-image: none;
+  border-radius: 3px;
+  background-color: transparent;
+  background-image: none;
+  background-clip: border-box;
+  box-shadow: none;
+  text-shadow: none;
+}
+
+toolbar button:not(.combo):not(.raised):hover,
+toolbar.horizontal button:not(.combo):not(.raised):hover,
+toolbar.primary-toolbar button:not(.combo):not(.raised):hover,
+toolbar.inline-toolbar button:not(.combo):not(.raised):hover,
+toolbar.horizontal.primary-toolbar button:not(.combo):not(.raised):hover,
+toolbar.horizontal.inline-toolbar button:not(.combo):not(.raised):hover,
+toolbar button:not(.combo):not(.raised):hover:focus,
+toolbar.horizontal button:not(.combo):not(.raised):hover:focus,
+toolbar.primary-toolbar button:not(.combo):not(.raised):hover:focus,
+toolbar.inline-toolbar button:not(.combo):not(.raised):hover:focus,
+toolbar.horizontal.primary-toolbar button:not(.combo):not(.raised):hover:focus,
+toolbar.horizontal.inline-toolbar button:not(.combo):not(.raised):hover:focus,
+toolbar toolbutton button:not(.combo):not(.raised):hover,
+toolbar.horizontal toolbutton button:not(.combo):not(.raised):hover,
+toolbar.primary-toolbar toolbutton button:not(.combo):not(.raised):hover,
+toolbar.inline-toolbar toolbutton button:not(.combo):not(.raised):hover,
+toolbar.horizontal.primary-toolbar toolbutton button:not(.combo):not(.raised):hover,
+toolbar.horizontal.inline-toolbar toolbutton button:not(.combo):not(.raised):hover,
+toolbar toolbutton button:not(.combo):not(.raised):hover:focus,
+toolbar.horizontal toolbutton button:not(.combo):not(.raised):hover:focus,
+toolbar.primary-toolbar toolbutton button:not(.combo):not(.raised):hover:focus,
+toolbar.inline-toolbar toolbutton button:not(.combo):not(.raised):hover:focus,
+toolbar.horizontal.primary-toolbar toolbutton button:not(.combo):not(.raised):hover:focus,
+toolbar.horizontal.inline-toolbar toolbutton button:not(.combo):not(.raised):hover:focus,
 button.flat:hover,
+button.flat:hover:focus,
 button.image-button.flat:hover,
 button.text-button.flat:hover {
   min-height: 18px;
+  margin: 0;
   padding: 4px 6px;
   border: 1px solid #62809d;
   border-image: none;
@@ -2571,19 +3044,114 @@ button.text-button.flat:hover {
   text-shadow: none;
 }
 
-toolbar button:active,
-toolbar button:checked,
-toolbar toolbutton button:active,
-toolbar toolbutton button:checked,
-toolbar > toolitem > button:active,
-toolbar > toolitem > button:checked,
+toolbar button:not(.combo):not(.raised):active,
+toolbar button:not(.combo):not(.raised):checked,
+toolbar button:not(.combo):not(.raised):active:hover,
+toolbar button:not(.combo):not(.raised):checked:hover,
+toolbar button:not(.combo):not(.raised):active:focus,
+toolbar button:not(.combo):not(.raised):checked:focus,
+toolbar button:not(.combo):not(.raised):active:focus:hover,
+toolbar button:not(.combo):not(.raised):checked:focus:hover,
+toolbar.horizontal button:not(.combo):not(.raised):active,
+toolbar.horizontal button:not(.combo):not(.raised):checked,
+toolbar.horizontal button:not(.combo):not(.raised):active:hover,
+toolbar.horizontal button:not(.combo):not(.raised):checked:hover,
+toolbar.horizontal button:not(.combo):not(.raised):active:focus,
+toolbar.horizontal button:not(.combo):not(.raised):checked:focus,
+toolbar.horizontal button:not(.combo):not(.raised):active:focus:hover,
+toolbar.horizontal button:not(.combo):not(.raised):checked:focus:hover,
+toolbar.primary-toolbar button:not(.combo):not(.raised):active,
+toolbar.primary-toolbar button:not(.combo):not(.raised):checked,
+toolbar.primary-toolbar button:not(.combo):not(.raised):active:hover,
+toolbar.primary-toolbar button:not(.combo):not(.raised):checked:hover,
+toolbar.primary-toolbar button:not(.combo):not(.raised):active:focus,
+toolbar.primary-toolbar button:not(.combo):not(.raised):checked:focus,
+toolbar.primary-toolbar button:not(.combo):not(.raised):active:focus:hover,
+toolbar.primary-toolbar button:not(.combo):not(.raised):checked:focus:hover,
+toolbar.inline-toolbar button:not(.combo):not(.raised):active,
+toolbar.inline-toolbar button:not(.combo):not(.raised):checked,
+toolbar.inline-toolbar button:not(.combo):not(.raised):active:hover,
+toolbar.inline-toolbar button:not(.combo):not(.raised):checked:hover,
+toolbar.inline-toolbar button:not(.combo):not(.raised):active:focus,
+toolbar.inline-toolbar button:not(.combo):not(.raised):checked:focus,
+toolbar.inline-toolbar button:not(.combo):not(.raised):active:focus:hover,
+toolbar.inline-toolbar button:not(.combo):not(.raised):checked:focus:hover,
+toolbar.horizontal.primary-toolbar button:not(.combo):not(.raised):active,
+toolbar.horizontal.primary-toolbar button:not(.combo):not(.raised):checked,
+toolbar.horizontal.primary-toolbar button:not(.combo):not(.raised):active:hover,
+toolbar.horizontal.primary-toolbar button:not(.combo):not(.raised):checked:hover,
+toolbar.horizontal.primary-toolbar button:not(.combo):not(.raised):active:focus,
+toolbar.horizontal.primary-toolbar button:not(.combo):not(.raised):checked:focus,
+toolbar.horizontal.primary-toolbar button:not(.combo):not(.raised):active:focus:hover,
+toolbar.horizontal.primary-toolbar button:not(.combo):not(.raised):checked:focus:hover,
+toolbar.horizontal.inline-toolbar button:not(.combo):not(.raised):active,
+toolbar.horizontal.inline-toolbar button:not(.combo):not(.raised):checked,
+toolbar.horizontal.inline-toolbar button:not(.combo):not(.raised):active:hover,
+toolbar.horizontal.inline-toolbar button:not(.combo):not(.raised):checked:hover,
+toolbar.horizontal.inline-toolbar button:not(.combo):not(.raised):active:focus,
+toolbar.horizontal.inline-toolbar button:not(.combo):not(.raised):checked:focus,
+toolbar.horizontal.inline-toolbar button:not(.combo):not(.raised):active:focus:hover,
+toolbar.horizontal.inline-toolbar button:not(.combo):not(.raised):checked:focus:hover,
+toolbar toolbutton button:not(.combo):not(.raised):active,
+toolbar toolbutton button:not(.combo):not(.raised):checked,
+toolbar toolbutton button:not(.combo):not(.raised):active:hover,
+toolbar toolbutton button:not(.combo):not(.raised):checked:hover,
+toolbar toolbutton button:not(.combo):not(.raised):active:focus,
+toolbar toolbutton button:not(.combo):not(.raised):checked:focus,
+toolbar toolbutton button:not(.combo):not(.raised):active:focus:hover,
+toolbar toolbutton button:not(.combo):not(.raised):checked:focus:hover,
+toolbar.horizontal toolbutton button:not(.combo):not(.raised):active,
+toolbar.horizontal toolbutton button:not(.combo):not(.raised):checked,
+toolbar.horizontal toolbutton button:not(.combo):not(.raised):active:hover,
+toolbar.horizontal toolbutton button:not(.combo):not(.raised):checked:hover,
+toolbar.horizontal toolbutton button:not(.combo):not(.raised):active:focus,
+toolbar.horizontal toolbutton button:not(.combo):not(.raised):checked:focus,
+toolbar.horizontal toolbutton button:not(.combo):not(.raised):active:focus:hover,
+toolbar.horizontal toolbutton button:not(.combo):not(.raised):checked:focus:hover,
+toolbar.primary-toolbar toolbutton button:not(.combo):not(.raised):active,
+toolbar.primary-toolbar toolbutton button:not(.combo):not(.raised):checked,
+toolbar.primary-toolbar toolbutton button:not(.combo):not(.raised):active:hover,
+toolbar.primary-toolbar toolbutton button:not(.combo):not(.raised):checked:hover,
+toolbar.primary-toolbar toolbutton button:not(.combo):not(.raised):active:focus,
+toolbar.primary-toolbar toolbutton button:not(.combo):not(.raised):checked:focus,
+toolbar.primary-toolbar toolbutton button:not(.combo):not(.raised):active:focus:hover,
+toolbar.primary-toolbar toolbutton button:not(.combo):not(.raised):checked:focus:hover,
+toolbar.inline-toolbar toolbutton button:not(.combo):not(.raised):active,
+toolbar.inline-toolbar toolbutton button:not(.combo):not(.raised):checked,
+toolbar.inline-toolbar toolbutton button:not(.combo):not(.raised):active:hover,
+toolbar.inline-toolbar toolbutton button:not(.combo):not(.raised):checked:hover,
+toolbar.inline-toolbar toolbutton button:not(.combo):not(.raised):active:focus,
+toolbar.inline-toolbar toolbutton button:not(.combo):not(.raised):checked:focus,
+toolbar.inline-toolbar toolbutton button:not(.combo):not(.raised):active:focus:hover,
+toolbar.inline-toolbar toolbutton button:not(.combo):not(.raised):checked:focus:hover,
+toolbar.horizontal.primary-toolbar toolbutton button:not(.combo):not(.raised):active,
+toolbar.horizontal.primary-toolbar toolbutton button:not(.combo):not(.raised):checked,
+toolbar.horizontal.primary-toolbar toolbutton button:not(.combo):not(.raised):active:hover,
+toolbar.horizontal.primary-toolbar toolbutton button:not(.combo):not(.raised):checked:hover,
+toolbar.horizontal.primary-toolbar toolbutton button:not(.combo):not(.raised):active:focus,
+toolbar.horizontal.primary-toolbar toolbutton button:not(.combo):not(.raised):checked:focus,
+toolbar.horizontal.primary-toolbar toolbutton button:not(.combo):not(.raised):active:focus:hover,
+toolbar.horizontal.primary-toolbar toolbutton button:not(.combo):not(.raised):checked:focus:hover,
+toolbar.horizontal.inline-toolbar toolbutton button:not(.combo):not(.raised):active,
+toolbar.horizontal.inline-toolbar toolbutton button:not(.combo):not(.raised):checked,
+toolbar.horizontal.inline-toolbar toolbutton button:not(.combo):not(.raised):active:hover,
+toolbar.horizontal.inline-toolbar toolbutton button:not(.combo):not(.raised):checked:hover,
+toolbar.horizontal.inline-toolbar toolbutton button:not(.combo):not(.raised):active:focus,
+toolbar.horizontal.inline-toolbar toolbutton button:not(.combo):not(.raised):checked:focus,
+toolbar.horizontal.inline-toolbar toolbutton button:not(.combo):not(.raised):active:focus:hover,
+toolbar.horizontal.inline-toolbar toolbutton button:not(.combo):not(.raised):checked:focus:hover,
 button.flat:active,
 button.flat:checked,
+button.flat:active:hover,
+button.flat:checked:hover,
+button.flat:active:focus,
+button.flat:checked:focus,
 button.image-button.flat:active,
 button.image-button.flat:checked,
 button.text-button.flat:active,
 button.text-button.flat:checked {
   min-height: 18px;
+  margin: 0;
   padding: 4px 6px;
   border: 1px solid #858481;
   border-image: none;
@@ -2601,6 +3169,98 @@ button.text-button.flat:checked {
   background-clip: border-box;
   box-shadow: inset 0 1px rgba(255, 255, 255, 0.52);
   text-shadow: none;
+}
+
+/* Raised buttons placed inside a toolbar keep standard 3px + 3px 8px button geometry. */
+toolbar.horizontal button.raised,
+toolbar.horizontal button.raised:hover,
+toolbar.horizontal button.raised:focus,
+toolbar.horizontal button.raised:hover:focus,
+toolbar.horizontal button.raised:active,
+toolbar.horizontal button.raised:checked,
+toolbar.horizontal button.raised:active:hover,
+toolbar.horizontal button.raised:checked:hover,
+toolbar.primary-toolbar button.raised,
+toolbar.primary-toolbar button.raised:hover,
+toolbar.primary-toolbar button.raised:focus,
+toolbar.primary-toolbar button.raised:hover:focus,
+toolbar.primary-toolbar button.raised:active,
+toolbar.primary-toolbar button.raised:checked,
+toolbar.primary-toolbar button.raised:active:hover,
+toolbar.primary-toolbar button.raised:checked:hover,
+toolbar.inline-toolbar button.raised,
+toolbar.inline-toolbar button.raised:hover,
+toolbar.inline-toolbar button.raised:focus,
+toolbar.inline-toolbar button.raised:hover:focus,
+toolbar.inline-toolbar button.raised:active,
+toolbar.inline-toolbar button.raised:checked,
+toolbar.inline-toolbar button.raised:active:hover,
+toolbar.inline-toolbar button.raised:checked:hover {
+  min-height: 20px;
+  margin: 0;
+  padding: 3px 8px;
+  border-width: 3px;
+  border-style: solid;
+  border-color: transparent;
+}
+
+/* Pluma print-preview toolbar buttons keep zero vertical padding and a 1 px border across states. */
+.pluma-print-preview toolbar.horizontal button.image-button,
+.pluma-print-preview toolbar.horizontal button.image-button:hover,
+.pluma-print-preview toolbar.horizontal button.image-button:focus,
+.pluma-print-preview toolbar.horizontal button.image-button:hover:focus,
+.pluma-print-preview toolbar.horizontal button.image-button:active,
+.pluma-print-preview toolbar.horizontal button.image-button:checked,
+.pluma-print-preview toolbar.horizontal button.image-button:active:hover,
+.pluma-print-preview toolbar.horizontal button.image-button:checked:hover,
+.pluma-print-preview toolbar.horizontal button.flat.image-button,
+.pluma-print-preview toolbar.horizontal button.flat.image-button:hover,
+.pluma-print-preview toolbar.horizontal button.flat.image-button:focus,
+.pluma-print-preview toolbar.horizontal button.flat.image-button:hover:focus,
+.pluma-print-preview toolbar.horizontal button.flat.image-button:active,
+.pluma-print-preview toolbar.horizontal button.flat.image-button:checked,
+.pluma-print-preview toolbar.horizontal button.flat.image-button:active:hover,
+.pluma-print-preview toolbar.horizontal button.flat.image-button:checked:hover {
+  padding: 0;
+  border-width: 1px;
+  border-style: solid;
+}
+
+.pluma-print-preview toolbar.horizontal toolbutton button.text-button,
+.pluma-print-preview toolbar.horizontal toolbutton button.text-button:hover,
+.pluma-print-preview toolbar.horizontal toolbutton button.text-button:focus,
+.pluma-print-preview toolbar.horizontal toolbutton button.text-button:hover:focus,
+.pluma-print-preview toolbar.horizontal toolbutton button.text-button:active,
+.pluma-print-preview toolbar.horizontal toolbutton button.text-button:checked,
+.pluma-print-preview toolbar.horizontal toolbutton button.text-button:active:hover,
+.pluma-print-preview toolbar.horizontal toolbutton button.text-button:checked:hover,
+.pluma-print-preview toolbar.horizontal toolbutton button.flat.text-button,
+.pluma-print-preview toolbar.horizontal toolbutton button.flat.text-button:hover,
+.pluma-print-preview toolbar.horizontal toolbutton button.flat.text-button:focus,
+.pluma-print-preview toolbar.horizontal toolbutton button.flat.text-button:hover:focus,
+.pluma-print-preview toolbar.horizontal toolbutton button.flat.text-button:active,
+.pluma-print-preview toolbar.horizontal toolbutton button.flat.text-button:checked,
+.pluma-print-preview toolbar.horizontal toolbutton button.flat.text-button:active:hover,
+.pluma-print-preview toolbar.horizontal toolbutton button.flat.text-button:checked:hover {
+  padding: 0 8px;
+  border-width: 1px;
+  border-style: solid;
+}
+
+/* Pluma sidebar file-browser #ToolBar keeps uniform padding and border across all state combinations. */
+.pluma-window paned.horizontal box.vertical notebook.frame #ToolBar toolbutton button,
+.pluma-window paned.horizontal box.vertical notebook.frame #ToolBar toolbutton button:hover,
+.pluma-window paned.horizontal box.vertical notebook.frame #ToolBar toolbutton button:focus,
+.pluma-window paned.horizontal box.vertical notebook.frame #ToolBar toolbutton button:hover:focus,
+.pluma-window paned.horizontal box.vertical notebook.frame #ToolBar toolbutton button:active,
+.pluma-window paned.horizontal box.vertical notebook.frame #ToolBar toolbutton button:checked,
+.pluma-window paned.horizontal box.vertical notebook.frame #ToolBar toolbutton button:active:hover,
+.pluma-window paned.horizontal box.vertical notebook.frame #ToolBar toolbutton button:checked:hover,
+.pluma-window paned.horizontal box.vertical notebook.frame #ToolBar toolbutton button:disabled {
+  margin: 0;
+  padding: 4px;
+  border-width: 1px 1px 2px 1px;
+  border-style: solid;
 }
 
 /* 0.3.10 tasklist states: only hover and the active/checked window draw a
@@ -3444,4 +4104,107 @@ button#tasklist-button.toggle:checked:hover {
     inset 0 -1px rgba(254, 249, 243, 0.82),
     inset -1px 0 rgba(254, 249, 243, 0.70);
   text-shadow: none;
+}
+
+/* RSS3 Glossy GtkSwitch styling replacing Clearlooks-Phenix SVG border hacks. */
+switch,
+switch:focus,
+switch:hover,
+switch:active,
+switch:backdrop {
+  color: #524e49;
+  border: 1px solid #9b958d;
+  border-image: none;
+  border-radius: 3px;
+  outline-offset: 2px;
+  background-color: #d8d4ce;
+  background-image: linear-gradient(
+    to bottom,
+    #cac5be 0%,
+    #dedad4 50%,
+    #e6e2dc 100%);
+  background-clip: padding-box;
+  box-shadow: inset 0 1px rgba(96, 91, 85, 0.22);
+  text-shadow: none;
+}
+
+switch:checked,
+switch:checked:focus,
+switch:checked:hover,
+switch:checked:active,
+switch:backdrop:checked {
+  color: #ffffff;
+  border: 1px solid #4c7ba6;
+  border-image: none;
+  background-color: #529ce2;
+  background-image: linear-gradient(
+    to bottom,
+    #4aa5f9 0%,
+    #519fe8 50%,
+    #529ce2 50%,
+    #4a92d6 100%);
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.24);
+  text-shadow: 0 -1px rgba(25, 64, 99, 0.35);
+}
+
+switch:disabled,
+switch:backdrop:disabled {
+  color: #8d8984;
+  border: 1px solid #b8b2aa;
+  border-image: none;
+  background-color: #ede9e3;
+  background-image: none;
+  box-shadow: none;
+}
+
+switch slider,
+switch:checked slider,
+switch:active slider,
+switch:backdrop slider {
+  min-width: 24px;
+  min-height: 20px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid #857e71;
+  border-image: none;
+  border-radius: 2px;
+  background-color: #f9f4ee;
+  background-image:
+    -gtk-scaled(url("img/slider-horz-grip.png"), url("img/slider-horz-grip@2.png")),
+    linear-gradient(
+      to bottom,
+      #fffaf3 0%,
+      #f8f3ec 48%,
+      #ece7e0 50%,
+      #f4efe8 100%);
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-clip: padding-box;
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.78);
+}
+
+switch:hover slider,
+switch:checked:hover slider {
+  border-color: #62809d;
+  background-color: #97bde0;
+  background-image:
+    -gtk-scaled(url("img/slider-horz-grip.png"), url("img/slider-horz-grip@2.png")),
+    linear-gradient(
+      to bottom,
+      #a4d2fc 0%,
+      #9dc9f2 48%,
+      #97bde0 50%,
+      #91b8dc 100%);
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.62);
+}
+
+switch:disabled slider,
+switch:checked:disabled slider,
+switch:backdrop:disabled slider {
+  border-color: #b8b2aa;
+  background-color: #ede9e3;
+  background-image:
+    -gtk-scaled(url("img/slider-horz-grip.png"), url("img/slider-horz-grip@2.png")),
+    linear-gradient(to bottom, #f9f5ef 0%, #f1ede7 50%, #e7e3de 50%, #f1ede7 100%);
+  box-shadow: none;
 }

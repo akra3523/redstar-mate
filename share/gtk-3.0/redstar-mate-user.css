@@ -552,3 +552,77 @@ button#tasklist-button.toggle:checked:hover {
     inset -1px 0 rgba(254, 249, 243, 0.70);
   text-shadow: none;
 }
+
+/* Keep clock and show-desktop buttons unboxed at rest with constant 1 px geometry on hover/active. */
+#PanelApplet > #clock-applet-button,
+#PanelApplet > #clock-applet-button.flat.toggle,
+#PanelApplet #clock-applet-button,
+#PanelApplet > #showdesktop-button,
+#PanelApplet > #showdesktop-button.flat.toggle,
+#PanelApplet #showdesktop-button,
+#showdesktop-button,
+#clock-applet-button {
+  padding: 0 3px;
+  border: 1px solid transparent;
+  border-image: none;
+  border-radius: 3px;
+  outline: none;
+  background-color: transparent;
+  background-image: none;
+  box-shadow: none;
+  text-shadow: 0 1px rgba(255, 255, 255, 0.60);
+}
+
+#PanelApplet > #clock-applet-button:hover,
+#PanelApplet > #clock-applet-button.flat.toggle:hover,
+#PanelApplet #clock-applet-button:hover,
+#PanelApplet > #showdesktop-button:hover,
+#PanelApplet > #showdesktop-button.flat.toggle:hover,
+#PanelApplet #showdesktop-button:hover,
+#showdesktop-button:hover,
+#clock-applet-button:hover {
+  padding: 0 3px;
+  border: 1px solid #62809d;
+  border-image: none;
+  border-radius: 3px;
+  background-color: #97bde0;
+  background-image: linear-gradient(
+    to bottom,
+    #a4d2fc 0%,
+    #9dc9f2 48%,
+    #97bde0 50%,
+    #91b8dc 100%);
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.62);
+  text-shadow: none;
+}
+
+#PanelApplet > #clock-applet-button:active,
+#PanelApplet > #clock-applet-button:checked,
+#PanelApplet > #clock-applet-button.flat.toggle:active,
+#PanelApplet > #clock-applet-button.flat.toggle:checked,
+#PanelApplet #clock-applet-button:active,
+#PanelApplet #clock-applet-button:checked,
+#PanelApplet > #showdesktop-button:active,
+#PanelApplet > #showdesktop-button:checked,
+#PanelApplet > #showdesktop-button.flat.toggle:active,
+#PanelApplet > #showdesktop-button.flat.toggle:checked,
+#PanelApplet #showdesktop-button:active,
+#PanelApplet #showdesktop-button:checked,
+#showdesktop-button:active,
+#showdesktop-button:checked,
+#clock-applet-button:active,
+#clock-applet-button:checked {
+  padding: 0 3px;
+  border: 1px solid #817d77;
+  border-image: none;
+  border-radius: 3px;
+  background-color: #d5d2cd;
+  background-image:
+    linear-gradient(to right, rgba(196, 193, 189, 0.58), rgba(196, 193, 189, 0) 3px),
+    linear-gradient(to bottom, rgba(196, 193, 189, 0.58), rgba(196, 193, 189, 0) 3px),
+    linear-gradient(to bottom, #f7f3ee 0%, #e6e3de 48%, #d5d2cd 50%, #e6e3de 100%);
+  box-shadow:
+    inset 0 -1px rgba(254, 249, 243, 0.82),
+    inset -1px 0 rgba(254, 249, 243, 0.70);
+  text-shadow: none;
+}

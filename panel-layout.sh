@@ -112,13 +112,46 @@ with_dconf gsettings set "$PANEL_BACKGROUND_SCHEMA" fit false
 with_dconf gsettings set "$PANEL_BACKGROUND_SCHEMA" stretch false
 with_dconf gsettings set "$PANEL_BACKGROUND_SCHEMA" rotate false
 with_dconf gsettings set "$PANEL_BACKGROUND_SCHEMA" opacity 6000
-restart_mate_panel
 
-mkdir -p "$CONFIG_HOME/redstar-mate"
+sync_gtk_32_profile() {
+  local gtk_dir="$CONFIG_HOME/gtk-3.0" gtk_css="$CONFIG_HOME/gtk-3.0/gtk.css"
+  local begin='/* RedStar-MATE user overrides:begin */'
+  local end='/* RedStar-MATE user overrides:end */'
+  local import_line='@import url("redstar-mate-user.css");'
+  mkdir -p "$gtk_dir"
+  [ -f "$SCRIPT_DIR/share/gtk-3.0/redstar-mate-user.css" ] &&
+    cp -f -- "$SCRIPT_DIR/share/gtk-3.0/redstar-mate-user.css" "$gtk_dir/redstar-mate-user.css"
+  [ -f "$SCRIPT_DIR/share/gtk-3.0/redstar-mate-user-24.css" ] &&
+    cp -f -- "$SCRIPT_DIR/share/gtk-3.0/redstar-mate-user-24.css" "$gtk_dir/redstar-mate-user-24.css"
+  if [ ! -e "$gtk_css" ]; then
+    printf '%s\n%s\n%s\n' "$begin" "$import_line" "$end" > "$gtk_css"
+  elif grep -Fqx "$begin" "$gtk_css" && grep -Fqx "$end" "$gtk_css"; then
+    local tmp
+    tmp="$(mktemp "${gtk_css}.redstar.XXXXXX")"
+    awk -v begin="$begin" -v end="$end" -v import_line="$import_line" '
+      $0 == begin { print begin; print import_line; print end; inside = 1; next }
+      inside && $0 == end { inside = 0; next }
+      !inside { print }
+    ' "$gtk_css" > "$tmp"
+    cat -- "$tmp" > "$gtk_css"
+    rm -f -- "$tmp"
+  elif ! grep -Fqx "$begin" "$gtk_css"; then
+    local tmp
+    tmp="$(mktemp "${gtk_css}.redstar.XXXXXX")"
+    {
+      printf '%s\n%s\n%s\n' "$begin" "$import_line" "$end"
+      cat -- "$gtk_css"
+    } > "$tmp"
+    cat -- "$tmp" > "$gtk_css"
+    rm -f -- "$tmp"
+  fi
+}
+
+mkdir -p "$CONFIG_HOME/redstar-mate/panel-profiles"
+with_dconf dconf dump /org/mate/panel/ > "$CONFIG_HOME/redstar-mate/panel-profiles/32.ini"
 printf '32\n' > "$CONFIG_HOME/redstar-mate/active-panel-profile"
-if [ -f "$SCRIPT_DIR/panel-profile.sh" ]; then
-  bash "$SCRIPT_DIR/panel-profile.sh" 32 >/dev/null 2>&1 || true
-fi
+sync_gtk_32_profile
+restart_mate_panel
 
 printf '验证面板设置：\n'
 with_dconf gsettings get org.mate.panel toplevel-id-list

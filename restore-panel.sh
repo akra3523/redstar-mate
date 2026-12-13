@@ -83,5 +83,43 @@ printf '恢复前配置另存为: %s\n' "$CURRENT"
 stop_mate_panel
 with_dconf dconf reset -f /org/mate/panel/
 with_dconf dconf load /org/mate/panel/ < "$SOURCE"
+
+sync_restored_gtk_profile() {
+  local profile='24' gtk_dir="$CONFIG_HOME/gtk-3.0" gtk_css="$CONFIG_HOME/gtk-3.0/gtk.css"
+  local begin='/* RedStar-MATE user overrides:begin */'
+  local end='/* RedStar-MATE user overrides:end */'
+  local import_file='redstar-mate-user-24.css' import_line
+  if grep -Fq 'size=32' "$SOURCE" &&
+     ! grep -Fq "toplevel-id-list=['top', 'bottom']" "$SOURCE" &&
+     ! grep -Fq "toplevel-id-list=['bottom', 'top']" "$SOURCE"; then
+    profile='32'
+    import_file='redstar-mate-user.css'
+  fi
+  import_line="@import url(\"$import_file\");"
+
+  if [ -d "$CONFIG_HOME/redstar-mate" ] || [ -f "$gtk_css" ]; then
+    mkdir -p "$CONFIG_HOME/redstar-mate"
+    printf '%s\n' "$profile" > "$CONFIG_HOME/redstar-mate/active-panel-profile"
+  fi
+  [ -f "$gtk_css" ] || return 0
+  if grep -Fqx "$begin" "$gtk_css" && grep -Fqx "$end" "$gtk_css"; then
+    mkdir -p "$gtk_dir"
+    [ -f "$SCRIPT_DIR/share/gtk-3.0/redstar-mate-user.css" ] &&
+      cp -f -- "$SCRIPT_DIR/share/gtk-3.0/redstar-mate-user.css" "$gtk_dir/redstar-mate-user.css"
+    [ -f "$SCRIPT_DIR/share/gtk-3.0/redstar-mate-user-24.css" ] &&
+      cp -f -- "$SCRIPT_DIR/share/gtk-3.0/redstar-mate-user-24.css" "$gtk_dir/redstar-mate-user-24.css"
+    local tmp
+    tmp="$(mktemp "${gtk_css}.redstar.XXXXXX")"
+    awk -v begin="$begin" -v end="$end" -v import_line="$import_line" '
+      $0 == begin { print begin; print import_line; print end; inside = 1; next }
+      inside && $0 == end { inside = 0; next }
+      !inside { print }
+    ' "$gtk_css" > "$tmp"
+    cat -- "$tmp" > "$gtk_css"
+    rm -f -- "$tmp"
+  fi
+}
+
+sync_restored_gtk_profile
 restart_mate_panel
 printf '已恢复面板布局: %s\n' "$SOURCE"

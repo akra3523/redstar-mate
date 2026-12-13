@@ -60,6 +60,7 @@ set_key() {
 
 set_key org.mate.interface gtk-theme "'RedStar-MATE'"
 set_key org.mate.interface icon-theme "'rss3-oxygen'"
+set_key org.mate.interface gtk-decoration-layout "'close,minimize,maximize:menu'"
 
 if has_schema org.mate.Marco.general; then
   set_key org.mate.Marco.general theme "'RedStar-MATE'"

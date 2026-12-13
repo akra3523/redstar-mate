@@ -28,6 +28,23 @@
   `stop_mate_panel()` to matching `HOME` and `XDG_CONFIG_HOME` sessions.
 - Added a bundled 24 px default MATE panel layout and updated the installer,
   uninstaller, and documentation for the new profile command.
+- Locked toolbar button padding and border geometry across normal, focus,
+  hover, active, checked, and disabled combinations (`.horizontal`,
+  `.primary-toolbar`, `.inline-toolbar`, `toolbutton`, Caja, Pluma, Pluma
+  print-preview, and `#ToolBar`) so hovering or clicking toolbar icons never
+  changes toolbar height.
+- Mapped GTK 3 CSD `.titlebutton` controls (`.close`, `.minimize`,
+  `.maximize`) to the Mac4Lin tri-color PNG spheres across normal, hover,
+  pressed, and `:backdrop` states, and set `org.mate.interface
+  gtk-decoration-layout` in `apply.sh` to match `close,minimize,maximize:menu`.
+- Preserved white `#ffffff` foreground text on `:backdrop:selected` list rows
+  and text selections, styled `popover modelbutton` hover/active states, fixed
+  `#clock-applet-button` / `#showdesktop-button` hover borders, added the soft
+  blue RSS3 `#caja-extra-view-widget` banner, and updated `GtkSwitch` to the
+  Glossy bevel style.
+- Updated `install.sh`, `panel-layout.sh`, and `restore-panel.sh` so 24 px vs
+  32 px user CSS overrides stay in sync across installs and panel restores
+  without restarting `mate-panel` twice.
 
 ## 0.3.22 - 2026-12-05
 

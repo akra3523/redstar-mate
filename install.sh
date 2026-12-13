@@ -99,19 +99,48 @@ cp -a -- "$SCRIPT_DIR/README.md" "$SCRIPT_DIR/README.zh-CN.md" \
 install_user_gtk_override() {
   local begin='/* RedStar-MATE user overrides:begin */'
   local end='/* RedStar-MATE user overrides:end */'
+  local active_file="$CONFIG_HOME/redstar-mate/active-panel-profile"
+  local profile='24' import_file='redstar-mate-user-24.css' import_line
+  if [ "$APPLY_PANEL" -eq 1 ]; then
+    profile='32'
+  elif [ -f "$active_file" ]; then
+    case "$(tr -d '[:space:]' < "$active_file" 2>/dev/null || true)" in
+      32) profile='32' ;;
+      24) profile='24' ;;
+    esac
+  elif command -v dconf >/dev/null 2>&1; then
+    local dump
+    dump="$(dconf dump /org/mate/panel/ 2>/dev/null || true)"
+    if printf '%s\n' "$dump" | grep -Fq 'size=32' &&
+       ! printf '%s\n' "$dump" | grep -Eq "toplevel-id-list=\['(top|bottom)', '(bottom|top)'\]"; then
+      profile='32'
+    fi
+  fi
+  [ "$profile" = '32' ] && import_file='redstar-mate-user.css'
+  import_line="@import url(\"$import_file\");"
+
   cp -a -- "$SCRIPT_DIR/share/gtk-3.0/redstar-mate-user.css" "$GTK_USER_CSS"
   cp -a -- "$SCRIPT_DIR/share/gtk-3.0/redstar-mate-user-24.css" "$GTK_USER_CSS_24"
   if [ ! -e "$GTK_CSS" ]; then
     {
       printf '%s\n' "$begin"
-      printf '%s\n' '@import url("redstar-mate-user.css");'
+      printf '%s\n' "$import_line"
       printf '%s\n' "$end"
     } > "$GTK_CSS"
+  elif grep -Fqx "$begin" "$GTK_CSS" && grep -Fqx "$end" "$GTK_CSS"; then
+    tmp="$GTK_CSS.redstar-mate.tmp"
+    awk -v begin="$begin" -v end="$end" -v import_line="$import_line" '
+      $0 == begin { print begin; print import_line; print end; inside = 1; next }
+      inside && $0 == end { inside = 0; next }
+      !inside { print }
+    ' "$GTK_CSS" > "$tmp"
+    cat -- "$tmp" > "$GTK_CSS"
+    rm -f -- "$tmp"
   elif ! grep -Fqx "$begin" "$GTK_CSS"; then
     tmp="$GTK_CSS.redstar-mate.tmp"
     {
       printf '%s\n' "$begin"
-      printf '%s\n' '@import url("redstar-mate-user.css");'
+      printf '%s\n' "$import_line"
       printf '%s\n' "$end"
       cat -- "$GTK_CSS"
     } > "$tmp"
